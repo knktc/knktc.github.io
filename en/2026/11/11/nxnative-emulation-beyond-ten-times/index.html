@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.4.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/en/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/en/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/en/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/en/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/en/css/main.css">
+
+
+<link rel="stylesheet" href="/en/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"knktc.com","root":"/en/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="Starting with the old claim that emulation needs ten times the original hardware&#39;s performance, I explore how traditional emulators handle different CPU architectures and how nxnative runs Switch game">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Does Emulation Really Need Ten Times the Power? A Look at nxnative">
+<meta property="og:url" content="https://knktc.com/en/2026/11/11/nxnative-emulation-beyond-ten-times/">
+<meta property="og:site_name" content="knktc&#39;s Notes">
+<meta property="og:description" content="Starting with the old claim that emulation needs ten times the original hardware&#39;s performance, I explore how traditional emulators handle different CPU architectures and how nxnative runs Switch game">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://knktc.com/en/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-gameplay.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-build.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-app.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-launcher.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-metal-hud.webp">
+<meta property="article:published_time" content="2026-11-10T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-15T12:16:34.443Z">
+<meta property="article:author" content="knktc">
+<meta property="article:tag" content="emulation">
+<meta property="article:tag" content="nxnative">
+<meta property="article:tag" content="switch">
+<meta property="article:tag" content="arm64">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://knktc.com/en/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-gameplay.webp">
+
+<link rel="canonical" href="https://knktc.com/en/2026/11/11/nxnative-emulation-beyond-ten-times/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'en'
+  };
+</script>
+<link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2026&#x2F;11&#x2F;11&#x2F;nxnative-emulation-beyond-ten-times&#x2F;">
+<link rel="alternate" hreflang="zh-CN" href="&#x2F;2026&#x2F;11&#x2F;11&#x2F;nxnative-emulation-beyond-ten-times&#x2F;">
+<link rel="alternate" hreflang="x-default" href="&#x2F;2026&#x2F;11&#x2F;11&#x2F;nxnative-emulation-beyond-ten-times&#x2F;">
+
+  <title>Does Emulation Really Need Ten Times the Power? A Look at nxnative | knktc's Notes</title>
+  
+
+
+
+
+<script>
+!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3RjPWBsCvGU6y84k",ck:"3RjPWBsCvGU6y84k"});
+</script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/en/atom.xml" title="knktc's Notes" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/en/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">knktc's Notes</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">python, cloud, linux...</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/en/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/en/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/en/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/en/images/sonic_avatar.png">
+      <meta itemprop="name" content="knktc">
+      <meta itemprop="description" content="Notes on Python, Linux, and cloud infrastructure.">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="knktc's Notes">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Does Emulation Really Need Ten Times the Power? A Look at nxnative
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">Posted on</span>
+
+              <time title="Created: 2026-11-11 00:00:00" itemprop="dateCreated datePublished" datetime="2026-11-11T00:00:00+08:00">2026-11-11</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">Edited on</span>
+                <time title="Modified: 2026-11-15 20:16:34" itemprop="dateModified" datetime="2026-11-15T20:16:34+08:00">2026-11-15</time>
+              </span>
+
+          
+            <div class="post-description">Starting with the old claim that emulation needs ten times the original hardware's performance, I explore how traditional emulators handle different CPU architectures and how nxnative runs Switch games through ARM64 code rewriting, system compatibility, and graphics translation.</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>Recently, I came across an interesting project: <a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative">nxnative</a>. It takes Switch game files supplied by the user and builds an app for iPhone, iPad, or Mac.</p>
+<p>The project emphasizes that the game’s own code runs directly on Apple silicon.</p>
+<p>I tried <em>Captain Toad: Treasure Tracker</em> on my Mac too. Here’s a screenshot of it running.</p>
+<p><img src="captain-toad-gameplay.webp" alt="Captain Toad: Treasure Tracker running in a Mac window"></p>
+<p>I’ve played games through emulators for quite a few consoles, but I’ve never studied how those emulators work. I’ve always been curious about what makes a game run on a completely different device. This time, with help from AI and the project’s documentation and code, I started learning a little about what’s going on. This post is a record of the questions I asked and what I learned along the way.</p>
+<p>It reminded me of something I used to hear: to emulate a console smoothly, your computer needs ten times the original machine’s performance.</p>
+<p>If that’s the case, how can a phone run Switch games? Have phones become powerful enough to emulate consoles with ease, or is that ten-times claim missing something?</p>
+<p>While working through nxnative with AI, I found myself wondering: when a console and the device running its games share the same CPU instruction set, what does the emulator still need to emulate?</p>
+<span id="more"></span>
+
+<h2 id="People-Really-Did-Say-“Ten-Times-the-Power”"><a href="#People-Really-Did-Say-“Ten-Times-the-Power”" class="headerlink" title="People Really Did Say “Ten Times the Power”"></a>People Really Did Say “Ten Times the Power”</h2><p>I wasn’t imagining it.</p>
+<p>Bodo Wenzel, the author of the PalmOS Game Boy emulator Phoinix, wrote in the <a target="_blank" rel="noopener" href="https://phoinix.sourceforge.io/notes.html">project notes</a> that the machine doing the emulation needs roughly ten times the power of the machine being emulated.</p>
+<p>He was explaining a specific problem. The Game Boy had dedicated hardware for sprites and sound. Palm devices organized display memory differently and lacked equivalent sprite hardware. Software had to make up the difference, so a higher CPU clock alone didn’t guarantee that games would run fast enough.</p>
+<p>Chapter 18, page 718 of the English tenth edition of <em>Operating System Concepts</em> gives a similar explanation: reading, parsing, and simulating one instruction from an older system might take ten instructions on the new one, potentially making instruction-set emulation an order of magnitude slower.</p>
+<p>So that ten-times claim really was something people said.</p>
+<h2 id="How-Does-a-Computer-Run-Games-Written-for-a-Different-CPU"><a href="#How-Does-a-Computer-Run-Games-Written-for-a-Different-CPU" class="headerlink" title="How Does a Computer Run Games Written for a Different CPU?"></a>How Does a Computer Run Games Written for a Different CPU?</h2><p>Older consoles used a wider variety of CPUs than we tend to see today. The NES used a 6502-based processor, the original PlayStation used MIPS, and the GameCube and Wii used PowerPC. These took a different path from the x86 processors common in PCs at the time. Console makers also customized processors and supporting hardware around their games’ needs.</p>
+<p>A game gives the CPU a stream of machine instructions. CPUs with different architectures may understand entirely different instructions, a bit like people speaking different languages. Copying a game onto a computer doesn’t mean its CPU can execute the code inside.</p>
+<p>An emulator has to make those instructions produce their intended effects on the computer.</p>
+<p>One straightforward approach is to build a “virtual CPU” in software. Variables keep track of its registers—the places where a CPU temporarily holds numbers—and a block of memory holds the game code and its working data.</p>
+<p>The emulator then repeats a few steps: fetch the next game instruction, work out what it means, carry out that operation using code on the computer, and update the virtual CPU’s state.</p>
+<p>Suppose an instruction means “add one to the number in this register.” The emulator finds the variable representing that register and adds one. If an instruction says “jump somewhere else and keep executing,” it changes the recorded location of the next instruction. Step by step, the game logic starts working. This approach is called interpretation.</p>
+<p>The overhead is easy to see. An action performed directly by the original hardware now involves fetching, decoding, and maintaining state. When a game executes a large number of instructions every second, those extra steps add up.</p>
+<p>To go faster, an emulator can translate a whole block of code into machine instructions that the computer’s CPU can execute directly, then keep the result. The next time the game reaches that block, it reuses the translation. This is called dynamic recompilation, often referred to as JIT.</p>
+<p>Games repeat a lot of work, such as updating character positions every frame. Translating that code once and reusing it saves work. Dolphin, which emulates the GameCube and Wii, includes a <a target="_blank" rel="noopener" href="https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/PowerPC/Jit64/Jit.cpp">PowerPC-to-x86-64 JIT implementation</a>.</p>
+<p>Beyond the CPU, games need graphics, sound, and controller input. Developers have to understand how those parts of the original machine behave, then reproduce that behavior using software or the computer’s existing hardware.</p>
+<p>Those parts also have to stay in sync. The NES, for example, generates its picture line by line. A game can change the scroll position partway through a frame to produce different effects in the top and bottom sections. Drawing the entire frame from its final state can give the wrong result. The <a target="_blank" rel="noopener" href="https://www.nesdev.org/wiki/PPU_frame_timing">NESdev timing documentation</a> describes these interactions between the CPU and the graphics chip.</p>
+<p>Writing an emulator therefore involves both executing code written for another CPU and building the graphics, sound, and input environment that the game expects. That’s where the extra work comes from.</p>
+<h2 id="What-Work-Does-nxnative-Avoid"><a href="#What-Work-Does-nxnative-Avoid" class="headerlink" title="What Work Does nxnative Avoid?"></a>What Work Does nxnative Avoid?</h2><p>An important starting point for nxnative is that the Switch game code it handles uses AArch64, usually called ARM64. Apple silicon can execute that instruction set too.</p>
+<p>Many ordinary calculations, branches, and memory operations in the game can therefore run directly on the Apple CPU.</p>
+<p>Sharing an instruction set doesn’t make programs interchangeable between platforms, though. Switch executable modules, system calls, threading, and graphics interfaces differ from their iOS counterparts.</p>
+<p>nxnative handles three areas.</p>
+<h3 id="1-Rewrite-Incompatible-CPU-Instructions-Ahead-of-Time"><a href="#1-Rewrite-Incompatible-CPU-Instructions-Ahead-of-Time" class="headerlink" title="1. Rewrite Incompatible CPU Instructions Ahead of Time"></a>1. Rewrite Incompatible CPU Instructions Ahead of Time</h3><p>Its <a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative/blob/main/dm/tools/patch_nso.py">NSO rewriter</a> processes the game’s binary modules and finds the locations that need adaptation.</p>
+<p>For example, Apple’s use of the <code>x18</code> register conflicts with assumptions in the game code. The rewriter redirects those reads and writes to dedicated thread storage slots. Instructions accessing thread-local information also need adaptation, while <code>svc</code> instructions that would enter the Switch kernel are redirected to a Host handler.</p>
+<p>There are smaller differences too, including stack alignment and synchronization operations that need stronger memory ordering.</p>
+<p>This is selective rewriting of existing machine code. It doesn’t require recovering the game’s complete source code, or translating every ARM64 instruction into another instruction set.</p>
+<h3 id="2-Provide-the-System-Environment-the-Game-Expects"><a href="#2-Provide-the-System-Environment-the-Game-Expects" class="headerlink" title="2. Provide the System Environment the Game Expects"></a>2. Provide the System Environment the Game Expects</h3><p>Games create threads, wait for events, allocate memory, read files, get input, and play sound. On the Switch, these requests are handled by Horizon, the console’s operating system.</p>
+<p>nxnative’s Host layer provides the corresponding services. The <a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative/blob/main/docs/development.md#how-it-works">development documentation</a> describes how threading, synchronization, files, input, and audio are handled.</p>
+<p>Rather than booting a complete Switch system, it implements the behavior the game needs inside the app’s process. Returning a value from an interface isn’t enough: waits and thread wakeups also have to behave as the game expects.</p>
+<h3 id="3-Move-the-Graphics-Work-to-Metal"><a href="#3-Move-the-Graphics-Work-to-Metal" class="headerlink" title="3. Move the Graphics Work to Metal"></a>3. Move the Graphics Work to Metal</h3><p>The CPU code may run directly, but the GPU is still different.</p>
+<p>Programs written for the Switch’s NVIDIA GPU can’t execute directly on an Apple GPU. nxnative implements the NVN graphics interface on Metal and translates the game’s shaders. Its toolchain includes the Ryujinx shader translator and SPIRV-Cross, following roughly this path:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Switch GPU shaders → SPIR-V → Metal Shading Language → Apple toolchain compilation</span><br></pre></td></tr></table></figure>
+
+<p>These components are listed in the <a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative#acknowledgements">project acknowledgements</a>. Graphics adaptation also involves texture layouts, resource bindings, and synchronization. There’s more to it than swapping one drawing function for another.</p>
+<h2 id="Why-Build-an-App-First"><a href="#Why-Build-an-App-First" class="headerlink" title="Why Build an App First?"></a>Why Build an App First?</h2><p>Doing this preparation in advance is an important part of nxnative’s approach.</p>
+<p>Starting with the game’s code and assets, it rewrites executable modules and prepares shaders, then packages them with the Host and graphics layers. The <a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative/blob/main/dm/host/loader.c">loader source</a> explicitly notes that on iOS, the original code and patch areas must be embedded as signed code segments.</p>
+<p>Much of the CPU code is ready before you start playing, reducing the need to generate CPU machine code at runtime.</p>
+<p>Building an app doesn’t guarantee that any game will work, however. The <a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative/blob/main/docs/agents/README.md">porting guide</a> still calls for checking modules, system interfaces, shaders, and game versions, followed by tests on actual devices. The current native-execution approach also has no instruction translator for 32-bit ARM games.</p>
+<h2 id="Trying-It-on-My-Mac"><a href="#Trying-It-on-My-Mac" class="headerlink" title="Trying It on My Mac"></a>Trying It on My Mac</h2><p>For this test, I used <em>Captain Toad: Treasure Tracker</em> version 1.3.0 and chose the Mac App build target.</p>
+<p>The log makes the steps above quite tangible: extract the game files, rewrite the code, extract and compile shaders, build the Host, and package the app. This build processed 7,258 shaders and took about six minutes from the start to completion.</p>
+<p><img src="captain-toad-build.webp" alt="The complete build log, from game files to a Mac app"></p>
+<p><em>The log shows code rewriting, shader compilation, and app packaging. My game version differed from the version registered in the project, so the script used a derived profile.</em></p>
+<p>The result was an app in Finder, complete with the game’s icon. Finder showed a size of about 2.7 GB.</p>
+<p><img src="captain-toad-app.webp" alt="The generated game app in Finder, showing a size of about 2.7 GB"></p>
+<p>Opening it brings up a settings window where you can choose the console mode, game language, and display mode, then click Play to start the game.</p>
+<p><img src="captain-toad-launcher.webp" alt="The game app&#39;s launch settings"></p>
+<p>It felt pretty smooth on my M5 Mac. I opened the Metal performance HUD, which showed 60 FPS when I took this screenshot.</p>
+<p><img src="captain-toad-metal-hud.webp" alt="The game running on a Mac, with the Metal performance HUD showing 60 FPS"></p>
+<p><em>This was a brief test on my Mac. I haven’t tested it on a phone.</em></p>
+<h2 id="Is-It-an-Emulator"><a href="#Is-It-an-Emulator" class="headerlink" title="Is It an Emulator?"></a>Is It an Emulator?</h2><p>The project’s “not an emulator” description emphasizes direct execution of the game’s CPU code.</p>
+<p>System services still need new implementations, and graphics interfaces and shaders still need translation. I find it more useful to look at the individual parts:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What nxnative does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Most game CPU code</td>
+<td>Executes it directly</td>
+</tr>
+<tr>
+<td>Incompatible instructions and code locations</td>
+<td>Rewrites them during the build</td>
+</tr>
+<tr>
+<td>Horizon system services</td>
+<td>Provides compatible implementations in the Host</td>
+</tr>
+<tr>
+<td>NVN graphics and GPU programs</td>
+<td>Adapts and translates them for Metal</td>
+</tr>
+</tbody></table>
+<p>Native execution isn’t something nxnative invented, either.</p>
+<p>The <a target="_blank" rel="noopener" href="https://github.com/shadps4-emu/shadPS4/wiki/VI.-Emulator-Design-%5BDevs%5D">shadPS4 design documentation</a> explicitly describes executing PS4 CPU code natively on x86-64, reimplementing system libraries, and emulating GPU commands to render through Vulkan.</p>
+<p>Native execution and emulation can exist in the same project. What affects performance and compatibility is the work done at each layer, regardless of the name the project uses.</p>
+<h2 id="What’s-Changed-Behind-the-Ten-Times-Claim"><a href="#What’s-Changed-Behind-the-Ten-Times-Claim" class="headerlink" title="What’s Changed Behind the Ten-Times Claim"></a>What’s Changed Behind the Ten-Times Claim</h2><p>The intuition behind that old claim still makes sense: replacing dedicated hardware with software can involve a lot of extra work.</p>
+<p>But the overhead isn’t a fixed tax.</p>
+<p>Dynamic recompilation spreads out the cost of interpreting instructions. A shared instruction set lets much of the code run directly. Ahead-of-time rewriting moves some work into the build, while compatibility layers use the host platform’s capabilities to provide what a game needs.</p>
+<p>When I used emulators before, I mostly found a game, configured the buttons, and started playing. I rarely thought about what was happening inside. Following the questions raised by nxnative showed me how many different ways there are to get game code running.</p>
+<p>Seeing <em>Captain Toad</em> become a Mac app that I could just open and play still felt pretty novel. Emulators used to seem like magic to me. With some help from AI, I finally understand a little of what’s behind them.</p>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>如果我的文字帮到了您，那么可不可以请我喝罐可乐？</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    Donate
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/en/images/wechat.png" alt="knktc WeChat Pay">
+        <p>WeChat Pay</p>
+      </div>
+      
+      <div style="display: inline-block;">
+        <img src="/en/images/alipay.jpg" alt="knktc Alipay">
+        <p>Alipay</p>
+      </div>
+
+  </div>
+</div>
+
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6959365962327411"
+     data-ad-slot="4588493450"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>Post author:  </strong>knktc
+  </li>
+  <li class="post-copyright-link">
+    <strong>Post link: </strong>
+    <a href="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/" title="Does Emulation Really Need Ten Times the Power? A Look at nxnative">https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+        
+
+  <div class="followme">
+    <p>Welcome to my other publishing channels</p>
+
+    <div class="social-list">
+
+        <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+        </div>
+    </div>
+  </div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/en/tags/emulation/" rel="tag"># emulation</a>
+              <a href="/en/tags/nxnative/" rel="tag"># nxnative</a>
+              <a href="/en/tags/switch/" rel="tag"># switch</a>
+              <a href="/en/tags/arm64/" rel="tag"># arm64</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/en/2026/11/09/elink2-web-development/" rel="prev" title="Bringing an Old Flash Cart Back to Life with Codex — Building elink2-web">
+      <i class="fa fa-chevron-left"></i> Bringing an Old Flash Cart Back to Life with Codex — Building elink2-web
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#People-Really-Did-Say-%E2%80%9CTen-Times-the-Power%E2%80%9D"><span class="nav-number">1.</span> <span class="nav-text">People Really Did Say “Ten Times the Power”</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#How-Does-a-Computer-Run-Games-Written-for-a-Different-CPU"><span class="nav-number">2.</span> <span class="nav-text">How Does a Computer Run Games Written for a Different CPU?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#What-Work-Does-nxnative-Avoid"><span class="nav-number">3.</span> <span class="nav-text">What Work Does nxnative Avoid?</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Rewrite-Incompatible-CPU-Instructions-Ahead-of-Time"><span class="nav-number">3.1.</span> <span class="nav-text">1. Rewrite Incompatible CPU Instructions Ahead of Time</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Provide-the-System-Environment-the-Game-Expects"><span class="nav-number">3.2.</span> <span class="nav-text">2. Provide the System Environment the Game Expects</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-Move-the-Graphics-Work-to-Metal"><span class="nav-number">3.3.</span> <span class="nav-text">3. Move the Graphics Work to Metal</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Why-Build-an-App-First"><span class="nav-number">4.</span> <span class="nav-text">Why Build an App First?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Trying-It-on-My-Mac"><span class="nav-number">5.</span> <span class="nav-text">Trying It on My Mac</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Is-It-an-Emulator"><span class="nav-number">6.</span> <span class="nav-text">Is It an Emulator?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#What%E2%80%99s-Changed-Behind-the-Ten-Times-Claim"><span class="nav-number">7.</span> <span class="nav-text">What’s Changed Behind the Ten-Times Claim</span></a></li></ol></div>
+          <div class="post-sidebar-wechat motion-element">
+            <img
+              class="post-sidebar-wechat-image"
+              src="/images/wechat-mp-qrcode.png"
+              alt="微信扫码关注我的公众号"
+              loading="lazy"
+            >
+            <p class="post-sidebar-wechat-name">中年工程师苟活指南</p>
+            <p class="post-sidebar-wechat-desc">微信扫码关注，获取更多新文章和实战折腾记录。</p>
+          </div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="knktc"
+      src="/en/images/sonic_avatar.png">
+  <p class="site-author-name" itemprop="name">knktc</p>
+  <div class="site-description" itemprop="description">Notes on Python, Linux, and cloud infrastructure.</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/en/archives/">
+        
+          <span class="site-state-item-count">85</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">242</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/knktc" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/knktc" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+  </div>
+
+<div class="wechat-mp-widget motion-element">
+  <img
+    class="wechat-mp-widget-image"
+    src="/images/wechat-mp-qrcode.png"
+    alt="微信扫码关注我的公众号"
+    loading="lazy"
+  >
+  <p class="wechat-mp-widget-name">中年工程师苟活指南</p>
+  <p class="wechat-mp-widget-desc">微信扫码关注，第一时间看到新文章和折腾记录。</p>
+</div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/en/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+  <div class="beian"><a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">鄂ICP备2021019593号-1 </a>
+      <img src="/en/images/beian.png" style="display: inline-block;"><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502005554" rel="noopener" target="_blank">鄂公网安备 42018502005554号 </a>
+  </div>
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">knktc</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a>
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/en/lib/anime.min.js"></script>
+
+<script src="/en/js/utils.js"></script>
+
+
+<script src="/en/js/schemes/pisces.js"></script>
+
+
+<script src="/en/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

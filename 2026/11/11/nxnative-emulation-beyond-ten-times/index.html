@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.4.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="从“模拟主机需要原机十倍性能”的旧说法出发，看看传统模拟器如何运行不同 CPU 架构的游戏，以及 nxnative 如何通过 ARM64 代码改写、系统兼容和图形转换运行 Switch 游戏。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="模拟器一定要十倍性能吗？从 nxnative 说起">
+<meta property="og:url" content="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/">
+<meta property="og:site_name" content="knktc的杂乱空间">
+<meta property="og:description" content="从“模拟主机需要原机十倍性能”的旧说法出发，看看传统模拟器如何运行不同 CPU 架构的游戏，以及 nxnative 如何通过 ARM64 代码改写、系统兼容和图形转换运行 Switch 游戏。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-gameplay.webp">
+<meta property="og:image" content="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-build.webp">
+<meta property="og:image" content="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-app.webp">
+<meta property="og:image" content="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-launcher.webp">
+<meta property="og:image" content="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-metal-hud.webp">
+<meta property="article:published_time" content="2026-11-10T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-15T12:16:56.638Z">
+<meta property="article:author" content="knktc">
+<meta property="article:tag" content="emulation">
+<meta property="article:tag" content="nxnative">
+<meta property="article:tag" content="switch">
+<meta property="article:tag" content="arm64">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/captain-toad-gameplay.webp">
+
+<link rel="canonical" href="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+<link rel="alternate" hreflang="zh-CN" href="&#x2F;2026&#x2F;11&#x2F;11&#x2F;nxnative-emulation-beyond-ten-times&#x2F;">
+<link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2026&#x2F;11&#x2F;11&#x2F;nxnative-emulation-beyond-ten-times&#x2F;">
+<link rel="alternate" hreflang="x-default" href="&#x2F;2026&#x2F;11&#x2F;11&#x2F;nxnative-emulation-beyond-ten-times&#x2F;">
+
+  <title>模拟器一定要十倍性能吗？从 nxnative 说起 | knktc的杂乱空间</title>
+  
+
+
+
+
+<script>
+!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3RjPWBsCvGU6y84k",ck:"3RjPWBsCvGU6y84k"});
+</script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/atom.xml" title="knktc的杂乱空间" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">knktc的杂乱空间</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">python,cloud,linux...</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/sonic_avatar.png">
+      <meta itemprop="name" content="knktc">
+      <meta itemprop="description" content="关注linux,云计算,python，杂乱之地...">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="knktc的杂乱空间">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          模拟器一定要十倍性能吗？从 nxnative 说起
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-11-11 00:00:00" itemprop="dateCreated datePublished" datetime="2026-11-11T00:00:00+08:00">2026-11-11</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-11-15 20:16:56" itemprop="dateModified" datetime="2026-11-15T20:16:56+08:00">2026-11-15</time>
+              </span>
+
+          
+            <div class="post-description">从“模拟主机需要原机十倍性能”的旧说法出发，看看传统模拟器如何运行不同 CPU 架构的游戏，以及 nxnative 如何通过 ARM64 代码改写、系统兼容和图形转换运行 Switch 游戏。</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>最近看到一个挺有意思的项目：<a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative">nxnative</a>。它能把用户提供的 Switch 游戏文件构建成 iPhone、iPad 或 Mac 上的应用。</p>
+<p>项目强调，游戏自己的代码直接在苹果芯片上运行。</p>
+<p>我也在 Mac 上试了一下《奇诺比奥队长：宝藏追踪者》，先放一张实际运行的画面。</p>
+<p><img src="captain-toad-gameplay.webp" alt="《奇诺比奥队长：宝藏追踪者》在 Mac 窗口中运行"></p>
+<p>我以前玩过不少主机的模拟器，但没有研究过它们的实现。游戏能在另一种设备上跑起来，背后究竟做了些什么，我一直挺好奇。这次借助 AI，结合项目文档和代码，才开始了解其中的一些细节。这篇文章也算是把自己一路问下来、慢慢弄明白的东西记一记。</p>
+<p>这让我想起以前经常听到的一个说法：想流畅模拟一台游戏主机，电脑得有原机十倍的性能。</p>
+<p>如果是这样，为什么手机能跑 Switch 游戏？是手机已经强到可以随便模拟主机，还是“十倍性能”这个说法漏掉了什么？</p>
+<p>借助 AI 梳理 nxnative 的实现时，我觉得更有意思的问题是：当主机和运行游戏的设备采用相同的 CPU 指令集，模拟器究竟还需要模拟哪些东西？</p>
+<span id="more"></span>
+
+<h2 id="“十倍性能”还真有人说过"><a href="#“十倍性能”还真有人说过" class="headerlink" title="“十倍性能”还真有人说过"></a>“十倍性能”还真有人说过</h2><p>这不是凭空记出来的说法。</p>
+<p>PalmOS 上的 Game Boy 模拟器 Phoinix，作者 Bodo Wenzel 就在<a target="_blank" rel="noopener" href="https://phoinix.sourceforge.io/notes.html">项目说明</a>中写过，运行模拟器的机器，大约需要被模拟机器十倍的性能。</p>
+<p>他的语境很具体：Game Boy 有专门处理精灵显示和声音的硬件，Palm 的显示内存组织不同，也没有对应的精灵硬件。这些工作需要软件补上，因此即使处理器时钟更高，也可能跑得慢。</p>
+<p>《Operating System Concepts》第十版的第 18 章、书内第 718 页，也用过类似的解释：读取、解析并模拟旧系统的一条指令，可能需要新系统执行十条指令，因此指令集模拟可能产生一个数量级的性能损失。</p>
+<p>看来，以前听过的“十倍性能”，确实有这么个说法。</p>
+<h2 id="CPU-不同，电脑怎么跑主机游戏"><a href="#CPU-不同，电脑怎么跑主机游戏" class="headerlink" title="CPU 不同，电脑怎么跑主机游戏"></a>CPU 不同，电脑怎么跑主机游戏</h2><p>以前的游戏主机，CPU 的选择比今天更五花八门。红白机用的是基于 6502 的处理器，初代 PlayStation 用 MIPS，GameCube 和 Wii 则用 PowerPC，和当时常见的 x86 电脑走的是不同路线。厂商还会围绕游戏需求，对处理器和配套硬件做定制，形成各自的设计。</p>
+<p>游戏交给 CPU 执行的，是一串机器指令。不同架构的 CPU，认识的指令可能完全不同，就像两个人说着不同的语言。把游戏文件复制到电脑上，电脑的 CPU 也未必能直接执行里面的代码。</p>
+<p>模拟器要做的，就是让这些指令在电脑上产生原本的效果。</p>
+<p>一种比较直观的写法，是用软件做出一颗“虚拟 CPU”：用变量记录它的寄存器，也就是 CPU 暂存数字的位置；再准备一块内存，装下游戏代码和运行时的数据。</p>
+<p>然后，模拟器不断重复几件事：取出下一条游戏指令，看懂它要做什么，用电脑上的代码完成这个操作，再更新虚拟 CPU 的状态。</p>
+<p>比如，游戏里有一条指令，意思是“把某个寄存器里的数字加一”。模拟器就找到代表这个寄存器的变量，把它加一。遇到“跳到另一处继续执行”，就修改虚拟 CPU 记录的下一条指令位置。这样一步步执行下去，游戏逻辑就能运转起来。这种方式叫解释执行。</p>
+<p>代价也容易理解：原机直接执行的一个动作，在模拟器里多了读取、判断和维护状态的工作。游戏每秒要执行大量指令，这些开销就积累起来了。</p>
+<p>为了更快，还可以一次翻译一段代码，把它变成电脑 CPU 能直接执行的机器码，并保存下来。游戏再次运行到这段代码时，就能使用已经翻译好的结果。这叫动态重编译，也常被称为 JIT。</p>
+<p>游戏里有很多反复执行的逻辑，比如每一帧都要更新角色位置。这种代码只翻译一次、后面反复使用，就能省下不少工作。模拟 GameCube 和 Wii 的 Dolphin，就有 <a target="_blank" rel="noopener" href="https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/PowerPC/Jit64/Jit.cpp">PowerPC 到 x86-64 的 JIT 实现</a>。</p>
+<p>CPU 之外，还要让游戏能画图、发声、读取手柄。开发者需要弄清原机这些部件的行为，再用软件或电脑现有的硬件实现出来。</p>
+<p>而且，这些部件还得配合好。比如红白机的画面是一行行生成的，游戏可能在画到一半时改变滚动位置，做出上下两部分不同的效果。如果模拟器只在整帧结束后画一次，就可能画错。<a target="_blank" rel="noopener" href="https://www.nesdev.org/wiki/PPU_frame_timing">NESdev 的时序资料</a>记录的，就是这类 CPU 与图形芯片如何配合的细节。</p>
+<p>所以，编写模拟器既要解决“另一种 CPU 的代码怎么执行”，也要把游戏依赖的图形、声音和输入环境搭起来。前面说的额外性能开销，就花在这些工作里。</p>
+<h2 id="nxnative-省掉了哪部分工作"><a href="#nxnative-省掉了哪部分工作" class="headerlink" title="nxnative 省掉了哪部分工作"></a>nxnative 省掉了哪部分工作</h2><p>nxnative 的一个重要前提，是它处理的 Switch 游戏代码使用 AArch64，也就是通常说的 ARM64，而苹果芯片同样能执行这套指令。</p>
+<p>于是，游戏中大量普通的计算、分支和内存访问指令，可以直接在苹果 CPU 上执行。</p>
+<p>但同一套指令集，并不意味着两种平台的程序可以直接互换。Switch 的可执行模块格式、系统调用、线程环境和图形接口，都与 iOS 不同。</p>
+<p>因此，nxnative 要完成三类工作。</p>
+<h3 id="一、提前改写不兼容的-CPU-指令"><a href="#一、提前改写不兼容的-CPU-指令" class="headerlink" title="一、提前改写不兼容的 CPU 指令"></a>一、提前改写不兼容的 CPU 指令</h3><p>它的 <a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative/blob/main/dm/tools/patch_nso.py">NSO 改写器</a>会处理游戏的二进制模块，找到需要适配的位置。</p>
+<p>例如，苹果系统对 <code>x18</code> 寄存器的使用与游戏原先的假设存在冲突，改写器会把相关读写转移到专门的线程存储槽。读取线程局部信息的指令也要适配，原先进入 Switch 内核的 <code>svc</code> 则被改成进入 Host 处理入口。</p>
+<p>还有更细的差异，包括栈对齐，以及需要补强内存访问顺序的同步操作。</p>
+<p>这里做的是已有机器码上的选择性改写。它既不需要恢复游戏的完整源代码，也不是把每一条 ARM64 指令都翻译成另一套指令集。</p>
+<h3 id="二、为游戏提供系统环境"><a href="#二、为游戏提供系统环境" class="headerlink" title="二、为游戏提供系统环境"></a>二、为游戏提供系统环境</h3><p>游戏要创建线程、等待事件、申请内存，也要读取文件、获取输入和播放声音。这些请求原本由 Switch 的 Horizon 系统处理。</p>
+<p>nxnative 的 Host 层承担对应职责。在<a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative/blob/main/docs/development.md#how-it-works">开发文档</a>中，可以看到线程、同步、文件、输入、音频等服务的分工。</p>
+<p>这不是启动一套完整的 Switch 系统，而是在应用进程里实现游戏需要的行为。接口有返回值还不够，等待什么时候结束、事件怎样唤醒线程，也必须符合游戏的预期。</p>
+<h3 id="三、把图形工作交给-Metal"><a href="#三、把图形工作交给-Metal" class="headerlink" title="三、把图形工作交给 Metal"></a>三、把图形工作交给 Metal</h3><p>CPU 能直接运行，GPU 仍然不同。</p>
+<p>Switch 的 NVIDIA GPU 程序不能直接交给苹果 GPU 执行。nxnative 在 Metal 上实现 NVN 图形接口，并转换游戏的着色器。项目采用的转换链包括 Ryujinx 着色器翻译器与 SPIRV-Cross，大致经过：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Switch GPU 着色器 → SPIR-V → Metal Shading Language → 苹果工具链编译</span><br></pre></td></tr></table></figure>
+
+<p>这些组件可以在<a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative#acknowledgements">项目的依赖说明</a>中找到。图形适配还需要处理纹理布局、资源绑定和同步，不能把整个过程理解为把一个绘图函数换成另一个。</p>
+<h2 id="为什么要先构建成一个-App"><a href="#为什么要先构建成一个-App" class="headerlink" title="为什么要先构建成一个 App"></a>为什么要先构建成一个 App</h2><p>把这些准备工作提前做，是 nxnative 路线的重要部分。</p>
+<p>从游戏代码和资源出发，先改写可执行模块、准备着色器，再和 Host、图形层一起组成应用。其 <a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative/blob/main/dm/host/loader.c">loader 源码</a>明确指出，iOS 上的原始代码区和补丁代码区，需要作为签名代码段嵌入。</p>
+<p>这样，大量 CPU 代码在开始玩之前就已经准备好了，减少了运行时生成 CPU 机器码的需求。</p>
+<p>不过，这不等于构建一次就能保证任意游戏正常运行。<a target="_blank" rel="noopener" href="https://github.com/seedds/nxnative/blob/main/docs/agents/README.md">适配指南</a>仍要求逐步检查模块、系统接口、着色器和游戏版本，并进行实机验证；当前原生执行路线也没有为 32 位 ARM 游戏提供指令翻译器。</p>
+<h2 id="自己在-Mac-上试了一下"><a href="#自己在-Mac-上试了一下" class="headerlink" title="自己在 Mac 上试了一下"></a>自己在 Mac 上试了一下</h2><p>这次试用的是《奇诺比奥队长：宝藏追踪者》1.3.0，构建目标选了 Mac App。</p>
+<p>跑完脚本后，前面说的几个步骤就能在日志里对上了：提取游戏文件、改写代码、拆分并编译着色器、构建 Host，最后打包成应用。这次一共处理了 7,258 个着色器，从日志里的开始到完成，大约用了 6 分钟。</p>
+<p><img src="captain-toad-build.webp" alt="从游戏文件到 Mac App 的完整构建日志"></p>
+<p><em>日志中可以看到代码改写、着色器编译和应用打包的过程。这次的游戏版本与项目登记的版本不同，脚本使用了派生配置。</em></p>
+<p>生成的结果就是 Finder 里能看到的应用，带着游戏图标，截图中显示的大小约为 2.7 GB。</p>
+<p><img src="captain-toad-app.webp" alt="Finder 中生成的游戏应用，显示大小约 2.7 GB"></p>
+<p>打开后，会先出现一个启动设置窗口，可以选择主机模式、游戏语言和窗口显示方式，再点 Play 进入游戏。</p>
+<p><img src="captain-toad-launcher.webp" alt="游戏 App 的启动设置窗口"></p>
+<p>在 M5 Mac 上运行起来还挺流畅。我打开了 Metal 性能面板，截图时显示 60 FPS。</p>
+<p><img src="captain-toad-metal-hud.webp" alt="Mac 上的游戏运行画面，Metal 性能面板显示 60 FPS"></p>
+<p><em>这次只做了 Mac 上的简单试用，手机上还没有测试。</em></p>
+<h2 id="它到底算不算模拟器"><a href="#它到底算不算模拟器" class="headerlink" title="它到底算不算模拟器"></a>它到底算不算模拟器</h2><p>项目强调“不是模拟器”，主要是在突出游戏 CPU 代码的直接执行。</p>
+<p>但系统服务需要重新实现，图形接口和着色器也要转换。从技术分析的角度，我更愿意分别看它的各个部分：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>nxnative 的做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>大部分 CPU 游戏代码</td>
+<td>直接执行</td>
+</tr>
+<tr>
+<td>不兼容的指令和代码位置</td>
+<td>构建阶段改写</td>
+</tr>
+<tr>
+<td>Horizon 系统服务</td>
+<td>Host 提供兼容实现</td>
+</tr>
+<tr>
+<td>NVN 图形与 GPU 程序</td>
+<td>在 Metal 上适配并转换</td>
+</tr>
+</tbody></table>
+<p>而且，原生执行并非它首创。</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/shadps4-emu/shadPS4/wiki/VI.-Emulator-Design-%5BDevs%5D">shadPS4 的设计文档</a>就明确说明，在 x86-64 平台上直接执行 PS4 游戏 CPU 代码，重新实现系统库，同时模拟 GPU 命令并通过 Vulkan 绘制。</p>
+<p>“原生执行”和“模拟器”可以出现在同一个项目里。真正影响性能和兼容性的，是每一层具体做了什么，而不是项目选择哪个名字。</p>
+<h2 id="“十倍性能”背后的前提变了"><a href="#“十倍性能”背后的前提变了" class="headerlink" title="“十倍性能”背后的前提变了"></a>“十倍性能”背后的前提变了</h2><p>现在再看那句旧说法，它表达的直觉并没有完全失效：软件替代专用硬件，确实可能产生很大的额外开销。</p>
+<p>但这个开销不是固定税率。</p>
+<p>动态重编译可以摊薄指令解释的成本；相同指令集可以让大量代码直接运行；提前改写可以把部分工作移到构建阶段；系统兼容层可以用宿主平台的能力实现游戏所需的行为。</p>
+<p>以前用模拟器，我基本就是找游戏、调按键，然后开始玩，很少想过里面是怎么工作的。这次从 nxnative 一路问下来，才知道光是让游戏里的代码跑起来，就有这么多不同的办法。</p>
+<p>最后看到《奇诺比奥队长》变成一个 Mac App，点开就能玩，还是挺新鲜的。以前只是觉得模拟器很神奇，这次借助 AI，总算看懂了一点背后的门道。</p>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>如果我的文字帮到了您，那么可不可以请我喝罐可乐？</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    打赏
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/images/wechat.png" alt="knktc 微信支付">
+        <p>微信支付</p>
+      </div>
+      
+      <div style="display: inline-block;">
+        <img src="/images/alipay.jpg" alt="knktc 支付宝">
+        <p>支付宝</p>
+      </div>
+
+  </div>
+</div>
+
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6959365962327411"
+     data-ad-slot="4588493450"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>本文作者： </strong>knktc
+  </li>
+  <li class="post-copyright-link">
+    <strong>本文链接：</strong>
+    <a href="https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/" title="模拟器一定要十倍性能吗？从 nxnative 说起">https://knktc.com/2026/11/11/nxnative-emulation-beyond-ten-times/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+        
+
+  <div class="followme">
+    <p>欢迎关注我的其它发布渠道</p>
+
+    <div class="social-list">
+
+        <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+        </div>
+    </div>
+  </div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/emulation/" rel="tag"># emulation</a>
+              <a href="/tags/nxnative/" rel="tag"># nxnative</a>
+              <a href="/tags/switch/" rel="tag"># switch</a>
+              <a href="/tags/arm64/" rel="tag"># arm64</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/11/09/elink2-web-development/" rel="prev" title="用 Codex 给老烧录卡续命：elink2-web 开发记录">
+      <i class="fa fa-chevron-left"></i> 用 Codex 给老烧录卡续命：elink2-web 开发记录
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E2%80%9C%E5%8D%81%E5%80%8D%E6%80%A7%E8%83%BD%E2%80%9D%E8%BF%98%E7%9C%9F%E6%9C%89%E4%BA%BA%E8%AF%B4%E8%BF%87"><span class="nav-number">1.</span> <span class="nav-text">“十倍性能”还真有人说过</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#CPU-%E4%B8%8D%E5%90%8C%EF%BC%8C%E7%94%B5%E8%84%91%E6%80%8E%E4%B9%88%E8%B7%91%E4%B8%BB%E6%9C%BA%E6%B8%B8%E6%88%8F"><span class="nav-number">2.</span> <span class="nav-text">CPU 不同，电脑怎么跑主机游戏</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#nxnative-%E7%9C%81%E6%8E%89%E4%BA%86%E5%93%AA%E9%83%A8%E5%88%86%E5%B7%A5%E4%BD%9C"><span class="nav-number">3.</span> <span class="nav-text">nxnative 省掉了哪部分工作</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%8F%90%E5%89%8D%E6%94%B9%E5%86%99%E4%B8%8D%E5%85%BC%E5%AE%B9%E7%9A%84-CPU-%E6%8C%87%E4%BB%A4"><span class="nav-number">3.1.</span> <span class="nav-text">一、提前改写不兼容的 CPU 指令</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA%E6%B8%B8%E6%88%8F%E6%8F%90%E4%BE%9B%E7%B3%BB%E7%BB%9F%E7%8E%AF%E5%A2%83"><span class="nav-number">3.2.</span> <span class="nav-text">二、为游戏提供系统环境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%8A%8A%E5%9B%BE%E5%BD%A2%E5%B7%A5%E4%BD%9C%E4%BA%A4%E7%BB%99-Metal"><span class="nav-number">3.3.</span> <span class="nav-text">三、把图形工作交给 Metal</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%85%88%E6%9E%84%E5%BB%BA%E6%88%90%E4%B8%80%E4%B8%AA-App"><span class="nav-number">4.</span> <span class="nav-text">为什么要先构建成一个 App</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%87%AA%E5%B7%B1%E5%9C%A8-Mac-%E4%B8%8A%E8%AF%95%E4%BA%86%E4%B8%80%E4%B8%8B"><span class="nav-number">5.</span> <span class="nav-text">自己在 Mac 上试了一下</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%83%E5%88%B0%E5%BA%95%E7%AE%97%E4%B8%8D%E7%AE%97%E6%A8%A1%E6%8B%9F%E5%99%A8"><span class="nav-number">6.</span> <span class="nav-text">它到底算不算模拟器</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E2%80%9C%E5%8D%81%E5%80%8D%E6%80%A7%E8%83%BD%E2%80%9D%E8%83%8C%E5%90%8E%E7%9A%84%E5%89%8D%E6%8F%90%E5%8F%98%E4%BA%86"><span class="nav-number">7.</span> <span class="nav-text">“十倍性能”背后的前提变了</span></a></li></ol></div>
+          <div class="post-sidebar-wechat motion-element">
+            <img
+              class="post-sidebar-wechat-image"
+              src="/images/wechat-mp-qrcode.png"
+              alt="微信扫码关注我的公众号"
+              loading="lazy"
+            >
+            <p class="post-sidebar-wechat-name">中年工程师苟活指南</p>
+            <p class="post-sidebar-wechat-desc">微信扫码关注，获取更多新文章和实战折腾记录。</p>
+          </div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="knktc"
+      src="/images/sonic_avatar.png">
+  <p class="site-author-name" itemprop="name">knktc</p>
+  <div class="site-description" itemprop="description">关注linux,云计算,python，杂乱之地...</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">263</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/knktc" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/knktc" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+  </div>
+
+<div class="wechat-mp-widget motion-element">
+  <img
+    class="wechat-mp-widget-image"
+    src="/images/wechat-mp-qrcode.png"
+    alt="微信扫码关注我的公众号"
+    loading="lazy"
+  >
+  <p class="wechat-mp-widget-name">中年工程师苟活指南</p>
+  <p class="wechat-mp-widget-desc">微信扫码关注，第一时间看到新文章和折腾记录。</p>
+</div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+  <div class="beian"><a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">鄂ICP备2021019593号-1 </a>
+      <img src="/images/beian.png" style="display: inline-block;"><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502005554" rel="noopener" target="_blank">鄂公网安备 42018502005554号 </a>
+  </div>
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">knktc</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
