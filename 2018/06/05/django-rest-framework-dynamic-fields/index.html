@@ -20,25 +20,23 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="我写获取数据的API的时候，喜欢在URL中加入一个查询字段fields，用来过滤返回数据的字段，这样就可以做到我想返回哪些字段的数据就返回哪些字段的数据，减少网络传输的数据。但在使用Django Rest Framework的时候却发现框架默认并没有带有这样的功能。在网上进行搜索后在github上发现了一个名为“drf-dynamic-fields”的库，试用后发现问题完美解决了。">
+  <meta name="description" content="Use drf-dynamic-fields to let API callers choose which serializer fields to include or omit through query parameters.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Django Rest Framework 动态获取字段">
+<meta property="og:title" content="Dynamic Fields in Django REST Framework">
 <meta property="og:url" content="https://knktc.com/2018/06/05/django-rest-framework-dynamic-fields/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="我写获取数据的API的时候，喜欢在URL中加入一个查询字段fields，用来过滤返回数据的字段，这样就可以做到我想返回哪些字段的数据就返回哪些字段的数据，减少网络传输的数据。但在使用Django Rest Framework的时候却发现框架默认并没有带有这样的功能。在网上进行搜索后在github上发现了一个名为“drf-dynamic-fields”的库，试用后发现问题完美解决了。">
+<meta property="og:description" content="Use drf-dynamic-fields to let API callers choose which serializer fields to include or omit through query parameters.">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2018-06-05T13:58:55.000Z">
-<meta property="article:modified_time" content="2019-05-26T05:17:12.000Z">
+<meta property="article:modified_time" content="2026-04-29T01:41:14.767Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="django">
-<meta property="article:tag" content="动态">
 <meta property="article:tag" content="rest">
 <meta property="article:tag" content="framework">
 <meta property="article:tag" content="drf">
 <meta property="article:tag" content="dynamic">
 <meta property="article:tag" content="fields">
 <meta property="article:tag" content="API">
-<meta property="article:tag" content="字段">
 <meta name="twitter:card" content="summary">
 
 <link rel="canonical" href="https://knktc.com/2018/06/05/django-rest-framework-dynamic-fields/">
@@ -57,7 +55,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2018&#x2F;06&#x2F;05&#x2F;django-rest-framework-dynamic-fields&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2018&#x2F;06&#x2F;05&#x2F;django-rest-framework-dynamic-fields&#x2F;">
 
-  <title>Django Rest Framework 动态获取字段 | knktc的杂乱空间</title>
+  <title>Dynamic Fields in Django REST Framework | knktc的杂乱空间</title>
   
 
 
@@ -188,7 +186,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Django Rest Framework 动态获取字段
+          Dynamic Fields in Django REST Framework
         </h1>
 
         <div class="post-meta">
@@ -205,10 +203,11 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
+                <time title="修改时间：2026-04-29 09:41:14" itemprop="dateModified" datetime="2026-04-29T09:41:14+08:00">2026-04-29</time>
               </span>
 
           
+            <div class="post-description">Use drf-dynamic-fields to let API callers choose which serializer fields to include or omit through query parameters.</div>
 
         </div>
       </header>
@@ -219,31 +218,34 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>我写获取数据的API的时候，喜欢在URL中加入一个查询字段fields，用来过滤返回数据的字段，这样就可以做到我想返回哪些字段的数据就返回哪些字段的数据，减少网络传输的数据。但在使用Django Rest Framework的时候却发现框架默认并没有带有这样的功能。在网上进行搜索后在github上发现了一个名为“drf-dynamic-fields”的库，试用后发现问题完美解决了。</p>
+        <p>When I build data APIs, I like adding a <code>fields</code> query parameter so the client can choose exactly which fields to return. That reduces unnecessary network traffic. But when I started using Django REST Framework, I found that this feature was not included by default.</p>
+<p>After searching around, I found a GitHub project called <code>drf-dynamic-fields</code>, and it solved the problem nicely.</p>
 <span id="more"></span>
 
-<h1 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h1><p>项目名称：drf-dynamic-fields</p>
-<p>项目描述：本项目提供了一个mixin，用于serializer，实现动态配置返回字段的效果。</p>
-<p>github地址：<a target="_blank" rel="noopener" href="https://github.com/dbrgn/drf-dynamic-fields">https://github.com/dbrgn/drf-dynamic-fields</a></p>
-<p>安装起来很简单，直接使用pip执行以下命令即可：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install drf-dynamic-fields</span><br></pre></td></tr></table></figure>
+<h2 id="Install"><a href="#Install" class="headerlink" title="Install"></a>Install</h2><p>Project name: <code>drf-dynamic-fields</code></p>
+<p>Description: a mixin for DRF serializers that makes returned fields configurable dynamically.</p>
+<p>GitHub:</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/dbrgn/drf-dynamic-fields">https://github.com/dbrgn/drf-dynamic-fields</a></p>
+<p>Installation is straightforward:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install drf-dynamic-fields</span><br></pre></td></tr></table></figure>
 
-<p>如果不想在项目中多加一个库，也可以直接将项目中drf_dynamic_fields目录下的__init__.py文件中的类直接复制出来到自己的项目中。 <a target="_blank" rel="noopener" href="http://suo.im/5kAhoN">点击此处</a> 直接下载init文件。</p>
-<h1 id="配置"><a href="#配置" class="headerlink" title="配置"></a>配置</h1><p>在创建serializer的时候，把DynamicFieldsMixin这个mixin加上即可。</p>
-<p>下面的代码是一个示例，我们创建了一个BookSerializer，加入了DynamicFieldsMixin。</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">from rest_framework import serializers</span><br><span class="line">from drf_dynamic_fields import DynamicFieldsMixin</span><br><span class="line">from .models import Book</span><br><span class="line"></span><br><span class="line">class BookSerializer(DynamicFieldsMixin, serializers.ModelSerializer):</span><br><span class="line">    class Meta:</span><br><span class="line">        model &#x3D; Book</span><br><span class="line">        fields &#x3D; &#39;__all__&#39;</span><br></pre></td></tr></table></figure>
+<p>If you do not want to add a dependency, you can also copy the class directly from the project’s <code>drf_dynamic_fields/__init__.py</code> file into your own project.</p>
+<h2 id="Configure"><a href="#Configure" class="headerlink" title="Configure"></a>Configure</h2><p>To use it, just add <code>DynamicFieldsMixin</code> to your serializer.</p>
+<p>Example:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> rest_framework <span class="keyword">import</span> serializers</span><br><span class="line"><span class="keyword">from</span> drf_dynamic_fields <span class="keyword">import</span> DynamicFieldsMixin</span><br><span class="line"><span class="keyword">from</span> .models <span class="keyword">import</span> Book</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">BookSerializer</span>(<span class="params">DynamicFieldsMixin, serializers.ModelSerializer</span>):</span></span><br><span class="line">    <span class="class"><span class="keyword">class</span> <span class="title">Meta</span>:</span></span><br><span class="line">        model = Book</span><br><span class="line">        fields = <span class="string">&#x27;__all__&#x27;</span></span><br></pre></td></tr></table></figure>
 
-<p>然后，就可以直接用了~</p>
-<h1 id="使用"><a href="#使用" class="headerlink" title="使用"></a>使用</h1><p>我们可以在url中使用fields来指定要返回的字段，例如我们在查询中仅需要获取图书的书名(name)和作者(author),那么URL可以写成这个样子，多个字段间使用逗号分隔即可：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">GET https:&#x2F;&#x2F;knktc.com&#x2F;book&#x2F;?fields&#x3D;name,author</span><br></pre></td></tr></table></figure>
+<p>That is all you need.</p>
+<h2 id="Usage"><a href="#Usage" class="headerlink" title="Usage"></a>Usage</h2><p>You can now use <code>fields</code> in the URL to specify which fields should be returned. For example, if you only want the book name and author:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">GET https://knktc.com/book/?fields=name,author</span><br></pre></td></tr></table></figure>
 
-<p>当然对于获取单条信息的查询也同样好使：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">GET https:&#x2F;&#x2F;knktc.com&#x2F;book&#x2F;666&#x2F;?fields&#x3D;name,author</span><br></pre></td></tr></table></figure>
+<p>This also works when querying a single object:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">GET https://knktc.com/book/666/?fields=name,author</span><br></pre></td></tr></table></figure>
 
-<p>如果我们仅仅需要某些字段不显示，则可以使用omit参数省略一些字段，例如我们在查询中其他的信息都要，但是图书描述信息字段(description)不要，那么我们可以把URL写成这个样子：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">GET https:&#x2F;&#x2F;knktc.com&#x2F;book&#x2F;?omit&#x3D;description</span><br></pre></td></tr></table></figure>
+<p>If you instead want to exclude a few fields, you can use <code>omit</code>. For example, if you want everything except the description:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">GET https://knktc.com/book/?omit=description</span><br></pre></td></tr></table></figure>
 
-<h1 id="参考信息"><a href="#参考信息" class="headerlink" title="参考信息"></a>参考信息</h1><p>作者在github项目中实际上说到为了保持项目的简单，实际上已经不再接受新需求的添加了，如果需要更强大的字段动态获取功能，则可以参考这个项目<a target="_blank" rel="noopener" href="https://github.com/rsinger86/drf-flex-fields">https://github.com/rsinger86/drf-flex-fields</a>。 </p>
+<h2 id="Reference"><a href="#Reference" class="headerlink" title="Reference"></a>Reference</h2><p>The project author mentions on GitHub that the library is intentionally kept simple and is not expected to grow many more features. If you need something more powerful, take a look at:</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/rsinger86/drf-flex-fields">https://github.com/rsinger86/drf-flex-fields</a></p>
 
     </div>
 
@@ -290,7 +292,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2018/06/05/django-rest-framework-dynamic-fields/" title="Django Rest Framework 动态获取字段">https://knktc.com/2018/06/05/django-rest-framework-dynamic-fields/</a>
+    <a href="https://knktc.com/2018/06/05/django-rest-framework-dynamic-fields/" title="Dynamic Fields in Django REST Framework">https://knktc.com/2018/06/05/django-rest-framework-dynamic-fields/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -321,14 +323,12 @@
       <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/django/" rel="tag"># django</a>
-              <a href="/tags/%E5%8A%A8%E6%80%81/" rel="tag"># 动态</a>
               <a href="/tags/rest/" rel="tag"># rest</a>
               <a href="/tags/framework/" rel="tag"># framework</a>
               <a href="/tags/drf/" rel="tag"># drf</a>
               <a href="/tags/dynamic/" rel="tag"># dynamic</a>
               <a href="/tags/fields/" rel="tag"># fields</a>
               <a href="/tags/API/" rel="tag"># API</a>
-              <a href="/tags/%E5%AD%97%E6%AE%B5/" rel="tag"># 字段</a>
           </div>
 
         
@@ -337,12 +337,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2018/06/03/postman-set-token/" rel="prev" title="postman自动设置token(csrf及authorization token)">
-      <i class="fa fa-chevron-left"></i> postman自动设置token(csrf及authorization token)
+    <a href="/2018/06/03/postman-set-token/" rel="prev" title="Let Postman Set CSRF and Authorization Tokens Automatically">
+      <i class="fa fa-chevron-left"></i> Let Postman Set CSRF and Authorization Tokens Automatically
     </a></div>
       <div class="post-nav-item">
-    <a href="/2018/06/07/install-android-x86-emulator-in-kvm/" rel="next" title="在KVM虚拟机中安装安卓X86模拟器">
-      在KVM虚拟机中安装安卓X86模拟器 <i class="fa fa-chevron-right"></i>
+    <a href="/2018/06/07/install-android-x86-emulator-in-kvm/" rel="next" title="Install an Android x86 Emulator Inside a KVM Virtual Machine">
+      Install an Android x86 Emulator Inside a KVM Virtual Machine <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -402,7 +402,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AE%89%E8%A3%85"><span class="nav-number">1.</span> <span class="nav-text">安装</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE"><span class="nav-number">2.</span> <span class="nav-text">配置</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8"><span class="nav-number">3.</span> <span class="nav-text">使用</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%82%E8%80%83%E4%BF%A1%E6%81%AF"><span class="nav-number">4.</span> <span class="nav-text">参考信息</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Install"><span class="nav-number">1.</span> <span class="nav-text">Install</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Configure"><span class="nav-number">2.</span> <span class="nav-text">Configure</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Usage"><span class="nav-number">3.</span> <span class="nav-text">Usage</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Reference"><span class="nav-number">4.</span> <span class="nav-text">Reference</span></a></li></ol></div>
           <div class="post-sidebar-wechat motion-element">
             <img
               class="post-sidebar-wechat-image"
@@ -433,7 +433,7 @@
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">263</span>
+        <span class="site-state-item-count">247</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

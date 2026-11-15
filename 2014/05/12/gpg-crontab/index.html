@@ -20,19 +20,19 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="我最近写个每天自动加密文件的shell脚本时才发现，平时在命令行下直接可用的gpg加密语句放到脚本中，再加入到crontab中定时执行可能会失败。研究了下才发现，想在crontab中调用gpg加密还需要两个额外的参数才可以。">
+  <meta name="description" content="When GPG works in a shell but fails in cron, adding --no-tty and --homedir usually fixes it.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="解决gpg加密无法加入到crontab中的问题">
+<meta property="og:title" content="Fix GPG Encryption Failures in Crontab">
 <meta property="og:url" content="https://knktc.com/2014/05/12/gpg-crontab/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="我最近写个每天自动加密文件的shell脚本时才发现，平时在命令行下直接可用的gpg加密语句放到脚本中，再加入到crontab中定时执行可能会失败。研究了下才发现，想在crontab中调用gpg加密还需要两个额外的参数才可以。">
+<meta property="og:description" content="When GPG works in a shell but fails in cron, adding --no-tty and --homedir usually fixes it.">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2014-05-12T15:06:08.000Z">
-<meta property="article:modified_time" content="2019-05-26T05:17:12.000Z">
+<meta property="article:modified_time" content="2026-04-29T00:47:51.737Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="crontab">
 <meta property="article:tag" content="gpg">
-<meta property="article:tag" content="加密">
+<meta property="article:tag" content="encryption">
 <meta name="twitter:card" content="summary">
 
 <link rel="canonical" href="https://knktc.com/2014/05/12/gpg-crontab/">
@@ -51,7 +51,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2014&#x2F;05&#x2F;12&#x2F;gpg-crontab&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2014&#x2F;05&#x2F;12&#x2F;gpg-crontab&#x2F;">
 
-  <title>解决gpg加密无法加入到crontab中的问题 | knktc的杂乱空间</title>
+  <title>Fix GPG Encryption Failures in Crontab | knktc的杂乱空间</title>
   
 
 
@@ -182,7 +182,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          解决gpg加密无法加入到crontab中的问题
+          Fix GPG Encryption Failures in Crontab
         </h1>
 
         <div class="post-meta">
@@ -199,10 +199,11 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
+                <time title="修改时间：2026-04-29 08:47:51" itemprop="dateModified" datetime="2026-04-29T08:47:51+08:00">2026-04-29</time>
               </span>
 
           
+            <div class="post-description">When GPG works in a shell but fails in cron, adding --no-tty and --homedir usually fixes it.</div>
 
         </div>
       </header>
@@ -213,17 +214,23 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>我最近写个每天自动加密文件的shell脚本时才发现，平时在命令行下直接可用的gpg加密语句放到脚本中，再加入到crontab中定时执行可能会失败。研究了下才发现，想在crontab中调用gpg加密还需要两个额外的参数才可以。  </p>
-<span id="more"></span> 
-<p>如果是平时在命令行下加密文件，例如给邮件名为<a href="mailto:test@knktc.com">test@knktc.com</a>的公钥用户加密一个testfile.txt的文件，那我会使用以下的命令： </p>
-<blockquote>
-<p>gpg -ear <a href="mailto:&#116;&#101;&#115;&#x74;&#x40;&#x6b;&#x6e;&#107;&#116;&#x63;&#46;&#99;&#x6f;&#109;">&#116;&#101;&#115;&#x74;&#x40;&#x6b;&#x6e;&#107;&#116;&#x63;&#46;&#99;&#x6f;&#109;</a> –trust-model always –yes .testfile.txt</p>
-</blockquote>
-<p>本来以为这样的命令写入脚本后再加入到crontab中是没有什么问题的，但几分钟后我却发现加入到crontab中的脚本没有执行gpg加密的功能。对此，上网上查了些资料，发现如果想让cron服务来执行gpg的加密，还需要两个参数: –no-tty和—homedir， 修改完成后的命令应该是： </p>
-<blockquote>
-<p>gpg –homedir=/root/.gnupg –no-tty -ear <a href="mailto:&#116;&#101;&#x73;&#x74;&#x40;&#x6b;&#x6e;&#x6b;&#116;&#x63;&#x2e;&#x63;&#111;&#x6d;">&#116;&#101;&#x73;&#x74;&#x40;&#x6b;&#x6e;&#x6b;&#116;&#x63;&#x2e;&#x63;&#111;&#x6d;</a> –trust-model always –yes .testfile.txt</p>
-</blockquote>
-<p>这样的话，cron在执行定时的加密任务时就可以找到存放公钥的目录，同时也可以在cron自己的环境下完成加密任务了。</p>
+        <p>I ran into this while writing a shell script that encrypts files automatically every day. A <code>gpg</code> command that worked perfectly in an interactive shell failed once I put it into a script and scheduled it with <code>crontab</code>.</p>
+<p>After digging into it a bit, I found that running GPG from cron usually requires two extra arguments.</p>
+<span id="more"></span>
+
+<p>For example, if I want to encrypt <code>testfile.txt</code> for the public key belonging to <code>test@knktc.com</code>, I would normally use a command like this from the shell:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gpg -ear <span class="built_in">test</span>@knktc.com --trust-model always --yes ./testfile.txt</span><br></pre></td></tr></table></figure>
+
+<p>At first I assumed that dropping the same command into a cron-triggered script would work the same way. A few minutes later it was clear that it did not.</p>
+<p>Looking around, I found that if you want cron to execute GPG encryption correctly, you should also provide <code>--no-tty</code> and <code>--homedir</code>. The fixed command looks like this:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gpg --homedir=/root/.gnupg --no-tty -ear <span class="built_in">test</span>@knktc.com --trust-model always --yes ./testfile.txt</span><br></pre></td></tr></table></figure>
+
+<p>With these two arguments:</p>
+<ul>
+<li>Cron can find the correct GPG home directory where the keys are stored.</li>
+<li>GPG can run non-interactively in cron’s execution environment.</li>
+</ul>
+<p>After that, the scheduled encryption task works as expected.</p>
 
     </div>
 
@@ -270,7 +277,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2014/05/12/gpg-crontab/" title="解决gpg加密无法加入到crontab中的问题">https://knktc.com/2014/05/12/gpg-crontab/</a>
+    <a href="https://knktc.com/2014/05/12/gpg-crontab/" title="Fix GPG Encryption Failures in Crontab">https://knktc.com/2014/05/12/gpg-crontab/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -302,7 +309,7 @@
           <div class="post-tags">
               <a href="/tags/crontab/" rel="tag"># crontab</a>
               <a href="/tags/gpg/" rel="tag"># gpg</a>
-              <a href="/tags/%E5%8A%A0%E5%AF%86/" rel="tag"># 加密</a>
+              <a href="/tags/encryption/" rel="tag"># encryption</a>
           </div>
 
         
@@ -311,12 +318,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2014/05/12/hive-in-not-in/" rel="prev" title="hive中的in和not in">
-      <i class="fa fa-chevron-left"></i> hive中的in和not in
+    <a href="/2014/05/12/hive-in-not-in/" rel="prev" title="How to Replace IN and NOT IN in Hive">
+      <i class="fa fa-chevron-left"></i> How to Replace IN and NOT IN in Hive
     </a></div>
       <div class="post-nav-item">
-    <a href="/2014/05/15/insecure-pssh/" rel="next" title="insecure_pssh:支持密码列表的并行ssh">
-      insecure_pssh:支持密码列表的并行ssh <i class="fa fa-chevron-right"></i>
+    <a href="/2014/05/15/insecure-pssh/" rel="next" title="insecure_pssh: Parallel SSH with Per-Host Passwords">
+      insecure_pssh: Parallel SSH with Per-Host Passwords <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -406,7 +413,7 @@
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">263</span>
+        <span class="site-state-item-count">247</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

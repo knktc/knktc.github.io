@@ -20,15 +20,15 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="近期在努力把自己的项目从python2转到python3上，因为生产环境无法抛弃centos7，所以只好在centos7上安装了python3。装好了python3，将python命令软连接改成python3的，同时也将pip指向了python3版本的pip。一切都很顺利，但在用uwsgi启动一个django的web服务时才发现出了问题：服务是启动了，但是一访问接口就返回500，再一看uwsgi这">
+  <meta name="description" content="On systems where Python 2 and Python 3 coexist, uWSGI may start with the wrong interpreter and fail to import Django.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="uwsgi no python application found错误的解决(python3+centos7)">
+<meta property="og:title" content="Fix uWSGI &quot;no python application found&quot; on Python 3 and CentOS 7">
 <meta property="og:url" content="https://knktc.com/2018/06/10/python3-uwsgi-no-python-application-found/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="近期在努力把自己的项目从python2转到python3上，因为生产环境无法抛弃centos7，所以只好在centos7上安装了python3。装好了python3，将python命令软连接改成python3的，同时也将pip指向了python3版本的pip。一切都很顺利，但在用uwsgi启动一个django的web服务时才发现出了问题：服务是启动了，但是一访问接口就返回500，再一看uwsgi这">
+<meta property="og:description" content="On systems where Python 2 and Python 3 coexist, uWSGI may start with the wrong interpreter and fail to import Django.">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2018-06-10T09:43:32.000Z">
-<meta property="article:modified_time" content="2019-05-26T05:17:12.000Z">
+<meta property="article:modified_time" content="2026-04-29T00:56:08.861Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="python">
 <meta property="article:tag" content="django">
@@ -54,7 +54,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2018&#x2F;06&#x2F;10&#x2F;python3-uwsgi-no-python-application-found&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2018&#x2F;06&#x2F;10&#x2F;python3-uwsgi-no-python-application-found&#x2F;">
 
-  <title>uwsgi no python application found错误的解决(python3+centos7) | knktc的杂乱空间</title>
+  <title>Fix uWSGI "no python application found" on Python 3 and CentOS 7 | knktc的杂乱空间</title>
   
 
 
@@ -185,7 +185,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          uwsgi no python application found错误的解决(python3+centos7)
+          Fix uWSGI "no python application found" on Python 3 and CentOS 7
         </h1>
 
         <div class="post-meta">
@@ -202,10 +202,11 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
+                <time title="修改时间：2026-04-29 08:56:08" itemprop="dateModified" datetime="2026-04-29T08:56:08+08:00">2026-04-29</time>
               </span>
 
           
+            <div class="post-description">On systems where Python 2 and Python 3 coexist, uWSGI may start with the wrong interpreter and fail to import Django.</div>
 
         </div>
       </header>
@@ -216,33 +217,40 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>近期在努力把自己的项目从python2转到python3上，因为生产环境无法抛弃centos7，所以只好在centos7上安装了python3。装好了python3，将python命令软连接改成python3的，同时也将pip指向了python3版本的pip。一切都很顺利，但在用uwsgi启动一个django的web服务时才发现出了问题：服务是启动了，但是一访问接口就返回500，再一看uwsgi这边的日志，显示：no python application found 。</p>
+        <p>I have been moving one of my projects from Python 2 to Python 3. Since the production environment still depends on CentOS 7, I installed Python 3 there and pointed both <code>python</code> and <code>pip</code> at the Python 3 versions. Everything looked fine at first.</p>
+<p>The problem only showed up when I tried to start a Django service with uWSGI. The service appeared to start, but every request returned <code>500</code>, and the uWSGI log showed this:</p>
+<p><code>no python application found</code></p>
 <span id="more"></span>
 
-<p>nginx+uwsgi+django的模式在之前多次配过，都没有出现问题啊，为啥一到了python3的环境下就出问题了？我的环境应该配置得差不多了啊，而且所有的模块也都是在python3的环境下装的啊。</p>
-<p>再次检查了我的配置文件：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">[uwsgi]</span><br><span class="line">socket &#x3D; 127.0.0.1:3031</span><br><span class="line">chdir &#x3D; &#x2F;opt&#x2F;testproj&#x2F;</span><br><span class="line">wsgi-file &#x3D; testproj&#x2F;wsgi.py</span><br><span class="line">processes &#x3D; 4</span><br><span class="line">threads &#x3D; 2</span><br></pre></td></tr></table></figure>
+<p>At first the configuration looked perfectly normal:</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[uwsgi]</span></span><br><span class="line"><span class="attr">socket</span> = <span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">3031</span></span><br><span class="line"><span class="attr">chdir</span> = /opt/testproj/</span><br><span class="line"><span class="attr">wsgi-file</span> = testproj/wsgi.py</span><br><span class="line"><span class="attr">processes</span> = <span class="number">4</span></span><br><span class="line"><span class="attr">threads</span> = <span class="number">2</span></span><br></pre></td></tr></table></figure>
 
-<p>感觉也没有啥问题啊。于是又开始仔细查看uwsgi这边输出的日志，再往前看看，才看到了这么个报错：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">*** Operational MODE: preforking+threaded ***</span><br><span class="line">Traceback (most recent call last):</span><br><span class="line">  File &quot;testproj&#x2F;wsgi.py&quot;, line 12, in &lt;module&gt;</span><br><span class="line">    from django.core.wsgi import get_wsgi_application</span><br><span class="line">ModuleNotFoundError: No module named &#39;django&#39;</span><br><span class="line">unable to load app 0 (mountpoint&#x3D;&#39;&#39;) (callable not found or import error)</span><br><span class="line">*** no app loaded. going in full dynamic mode ***</span><br></pre></td></tr></table></figure>
+<p>So I looked more carefully at the earlier log output and found the real error:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">*** Operational MODE: preforking+threaded ***</span><br><span class="line">Traceback (most recent call last):</span><br><span class="line">  File &quot;testproj/wsgi.py&quot;, line 12, in &lt;module&gt;</span><br><span class="line">    from django.core.wsgi import get_wsgi_application</span><br><span class="line">ModuleNotFoundError: No module named &#x27;django&#x27;</span><br><span class="line">unable to load app 0 (mountpoint=&#x27;&#x27;) (callable not found or import error)</span><br><span class="line">*** no app loaded. going in full dynamic mode ***</span><br></pre></td></tr></table></figure>
 
-<p>没有找到django模块？原来成功启动只是一个假象，实际上现在uwsgi没找到django这个模块，一提供服务肯定就500了。</p>
-<p>但是为啥会没有找到django模块呢？uwsgi和django都是用python3的pip来装的啊，虽然这个centos7上还有python2，但也只是为了让yum还能正常使用而保留的啊。</p>
-<p>在网上一顿找，才发现，uwsgi还真是有点特殊，在python2和python3共存的系统上就会有点问题，这次启动时无法找到django模块是因为uwsgi命令使用python2的环境来进行了启动。需要在配置文件中指定所需要的库环境才可以。</p>
-<p>于是开始找django的环境，使用pip show可以看到django安装的location：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[root@knktc testproj]# pip show django|grep -i location</span><br><span class="line">Location: &#x2F;usr&#x2F;local&#x2F;lib64&#x2F;python3.6&#x2F;site-packages</span><br></pre></td></tr></table></figure>
+<p>The key point is that Django was not found. So the successful startup was only an illusion: uWSGI was running, but it was not loading the actual app, which is why every request failed with <code>500</code>.</p>
+<p>Why could it not find Django if both uWSGI and Django had been installed with Python 3’s <code>pip</code>?</p>
+<p>After more searching, I found that uWSGI can be tricky on systems where Python 2 and Python 3 coexist. In this case, uWSGI was starting with the Python 2 environment, so it could not see the Django installation from Python 3. The fix was to explicitly tell uWSGI where the Python 3 packages were installed.</p>
+<p>You can find Django’s install location with:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip show django | grep -i location</span><br></pre></td></tr></table></figure>
 
-<p>顺便把pytz的路径也找下：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[root@knktc testproj]# pip show pytz|grep -i location  </span><br><span class="line">Location: &#x2F;usr&#x2F;local&#x2F;lib&#x2F;python3.6&#x2F;site-packages</span><br></pre></td></tr></table></figure>
+<p>Example output:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Location: /usr/local/lib64/python3.6/site-packages</span><br></pre></td></tr></table></figure>
 
-<p>把这两个路径使用pythonpath参数加入到配置文件中，修改后的uwsgi配置文件是下面的这个样子的：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">[uwsgi]</span><br><span class="line">socket &#x3D; 127.0.0.1:3031</span><br><span class="line">chdir &#x3D; &#x2F;opt&#x2F;testproj&#x2F;</span><br><span class="line">wsgi-file &#x3D; testproj&#x2F;wsgi.py</span><br><span class="line">processes &#x3D; 4</span><br><span class="line">threads &#x3D; 2</span><br><span class="line">pythonpath &#x3D; &#x2F;usr&#x2F;local&#x2F;lib64&#x2F;python3.6&#x2F;site-packages</span><br><span class="line">pythonpath &#x3D; &#x2F;usr&#x2F;local&#x2F;lib&#x2F;python3.6&#x2F;site-packages</span><br></pre></td></tr></table></figure>
+<p>I also checked the path for <code>pytz</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip show pytz | grep -i location</span><br></pre></td></tr></table></figure>
 
-<p>再启动一次试试：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uwsgi --ini uwsgi.ini</span><br></pre></td></tr></table></figure>
+<p>Example output:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Location: /usr/local/lib/python3.6/site-packages</span><br></pre></td></tr></table></figure>
 
-<p>一切正常！</p>
-<p>看来python2和python3共存的系统上，还是会有不少问题啊，即使是用docker单独做个环境可能也会存在各种问题，用venv进行环境的隔离才是真正的解决方案啊。</p>
+<p>Then add both paths with <code>pythonpath</code> in the uWSGI configuration:</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[uwsgi]</span></span><br><span class="line"><span class="attr">socket</span> = <span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">3031</span></span><br><span class="line"><span class="attr">chdir</span> = /opt/testproj/</span><br><span class="line"><span class="attr">wsgi-file</span> = testproj/wsgi.py</span><br><span class="line"><span class="attr">processes</span> = <span class="number">4</span></span><br><span class="line"><span class="attr">threads</span> = <span class="number">2</span></span><br><span class="line"><span class="attr">pythonpath</span> = /usr/local/lib64/python3.<span class="number">6</span>/site-packages</span><br><span class="line"><span class="attr">pythonpath</span> = /usr/local/lib/python3.<span class="number">6</span>/site-packages</span><br></pre></td></tr></table></figure>
+
+<p>Start it again:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uwsgi --ini uwsgi.ini</span><br></pre></td></tr></table></figure>
+
+<p>After that, everything worked normally.</p>
+<p>This was a good reminder that a system with both Python 2 and Python 3 can still cause subtle problems. Even if Docker helps isolate an environment, using <code>venv</code> is still the cleaner long-term solution.</p>
 
     </div>
 
@@ -289,7 +297,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2018/06/10/python3-uwsgi-no-python-application-found/" title="uwsgi no python application found错误的解决(python3+centos7)">https://knktc.com/2018/06/10/python3-uwsgi-no-python-application-found/</a>
+    <a href="https://knktc.com/2018/06/10/python3-uwsgi-no-python-application-found/" title="Fix uWSGI &quot;no python application found&quot; on Python 3 and CentOS 7">https://knktc.com/2018/06/10/python3-uwsgi-no-python-application-found/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -333,12 +341,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2018/06/07/install-android-x86-emulator-in-kvm/" rel="prev" title="在KVM虚拟机中安装安卓X86模拟器">
-      <i class="fa fa-chevron-left"></i> 在KVM虚拟机中安装安卓X86模拟器
+    <a href="/2018/06/07/install-android-x86-emulator-in-kvm/" rel="prev" title="Install an Android x86 Emulator Inside a KVM Virtual Machine">
+      <i class="fa fa-chevron-left"></i> Install an Android x86 Emulator Inside a KVM Virtual Machine
     </a></div>
       <div class="post-nav-item">
-    <a href="/2018/06/12/how-to-duplicate-kvm-snapshot/" rel="next" title="如何复制KVM虚拟机的快照">
-      如何复制KVM虚拟机的快照 <i class="fa fa-chevron-right"></i>
+    <a href="/2018/06/12/how-to-duplicate-kvm-snapshot/" rel="next" title="How to Duplicate a KVM Snapshot">
+      How to Duplicate a KVM Snapshot <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -428,7 +436,7 @@
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">263</span>
+        <span class="site-state-item-count">247</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

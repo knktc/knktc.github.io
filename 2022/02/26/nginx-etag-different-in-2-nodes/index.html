@@ -20,15 +20,15 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="最近用nginx来提供一些静态文件作为配置。nginx从1.3.3版起就支持etag了，默认就可以生效，配置文件更改后可以通过etag的变化来让浏览器拉取新的配置，还是挺方便的。但是在测试环境部署后，却发现了问题：测试环境的nginx有两个节点，前面再放个负载均衡器，轮询访问到不同的服务器上，此时发现请求相同的静态文件时，返回的etag却不同，浏览器每次请求都会返回个200，而不是304，没有缓存">
+  <meta name="description" content="If identical static files return different ETags on different Nginx nodes, check and normalize their modification timestamps.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="解决Nginx多节点上相同静态文件的etag不同的问题">
+<meta property="og:title" content="Fix Different ETags for the Same Static File Across Nginx Nodes">
 <meta property="og:url" content="https://knktc.com/2022/02/26/nginx-etag-different-in-2-nodes/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="最近用nginx来提供一些静态文件作为配置。nginx从1.3.3版起就支持etag了，默认就可以生效，配置文件更改后可以通过etag的变化来让浏览器拉取新的配置，还是挺方便的。但是在测试环境部署后，却发现了问题：测试环境的nginx有两个节点，前面再放个负载均衡器，轮询访问到不同的服务器上，此时发现请求相同的静态文件时，返回的etag却不同，浏览器每次请求都会返回个200，而不是304，没有缓存">
+<meta property="og:description" content="If identical static files return different ETags on different Nginx nodes, check and normalize their modification timestamps.">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-02-25T16:06:05.000Z">
-<meta property="article:modified_time" content="2022-02-25T16:30:40.000Z">
+<meta property="article:modified_time" content="2026-04-29T00:56:08.841Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="nginx">
 <meta property="article:tag" content="etag">
@@ -50,7 +50,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2022&#x2F;02&#x2F;26&#x2F;nginx-etag-different-in-2-nodes&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2022&#x2F;02&#x2F;26&#x2F;nginx-etag-different-in-2-nodes&#x2F;">
 
-  <title>解决Nginx多节点上相同静态文件的etag不同的问题 | knktc的杂乱空间</title>
+  <title>Fix Different ETags for the Same Static File Across Nginx Nodes | knktc的杂乱空间</title>
   
 
 
@@ -181,7 +181,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          解决Nginx多节点上相同静态文件的etag不同的问题
+          Fix Different ETags for the Same Static File Across Nginx Nodes
         </h1>
 
         <div class="post-meta">
@@ -190,12 +190,19 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
-              
 
-              <time title="创建时间：2022-02-26 00:06:05 / 修改时间：00:30:40" itemprop="dateCreated datePublished" datetime="2022-02-26T00:06:05+08:00">2022-02-26</time>
+              <time title="创建时间：2022-02-26 00:06:05" itemprop="dateCreated datePublished" datetime="2022-02-26T00:06:05+08:00">2022-02-26</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-04-29 08:56:08" itemprop="dateModified" datetime="2026-04-29T08:56:08+08:00">2026-04-29</time>
+              </span>
 
           
+            <div class="post-description">If identical static files return different ETags on different Nginx nodes, check and normalize their modification timestamps.</div>
 
         </div>
       </header>
@@ -206,34 +213,30 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>最近用nginx来提供一些静态文件作为配置。nginx从1.3.3版起就支持etag了，默认就可以生效，配置文件更改后可以通过etag的变化来让浏览器拉取新的配置，还是挺方便的。但是在测试环境部署后，却发现了问题：测试环境的nginx有两个节点，前面再放个负载均衡器，轮询访问到不同的服务器上，此时发现请求相同的静态文件时，返回的etag却不同，浏览器每次请求都会返回个200，而不是304，没有缓存的效果了。</p>
+        <p>I was recently using Nginx to serve some static files as configuration payloads. Since Nginx has supported ETags by default since version 1.3.3, it is convenient to let browsers fetch a new file automatically when the configuration changes.</p>
+<p>But after deploying to a test environment, I ran into a problem. There were two Nginx nodes behind a load balancer, and the same static file returned different ETags depending on which node handled the request. As a result, the browser kept receiving <code>200</code> responses instead of <code>304</code>, so caching was effectively broken.</p>
 <span id="more"></span>
 
-
-
-<p>到网上查了下nginx etag的算法，才发现，nginx是通过文件的大小和文件的修改时间来计算etag的，nginx的源码中<strong>ngx_http_set_etag</strong>函数中有这样的代码：</p>
+<p>After looking into how Nginx calculates ETags, I found that Nginx uses the file size and the file modification time. The <code>ngx_http_set_etag</code> function in the Nginx source contains code like this:</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">etag-&gt;value.len = ngx_sprintf(etag-&gt;value.data, <span class="string">&quot;\&quot;%xT-%xO\&quot;&quot;</span>,</span><br><span class="line">                                  r-&gt;headers_out.last_modified_time,</span><br><span class="line">                                  r-&gt;headers_out.content_length_n)</span><br><span class="line">                      - etag-&gt;value.data;</span><br><span class="line"></span><br><span class="line">    r-&gt;headers_out.etag = etag;</span><br></pre></td></tr></table></figure>
 
-<p>完整的源码可参考：<a target="_blank" rel="noopener" href="https://github.com/nginx/nginx/blob/1f01183b9e6658749934313fd72f7f16c1918b54/src/http/ngx_http_core_module.c#L1673">https://github.com/nginx/nginx/blob/1f01183b9e6658749934313fd72f7f16c1918b54/src/http/ngx_http_core_module.c#L1673</a></p>
-<p>这样看来，两个nginx返回的etag不同，可能就是因为两边文件的修改时间不同。</p>
-<p>变更文件的修改时间还是挺容易的，可以直接用touch命令。在touch命令的man文档中描述了-t参数的用法：</p>
+<p>Full source reference:</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/nginx/nginx/blob/1f01183b9e6658749934313fd72f7f16c1918b54/src/http/ngx_http_core_module.c#L1673">https://github.com/nginx/nginx/blob/1f01183b9e6658749934313fd72f7f16c1918b54/src/http/ngx_http_core_module.c#L1673</a></p>
+<p>That makes it pretty clear: if two Nginx nodes return different ETags, the file modification time is probably different on each node.</p>
+<p>Fortunately, changing file modification times is easy. You can use <code>touch</code>. The <code>-t</code> option is documented like this:</p>
 <blockquote>
-<p>-t STAMP<br>              use [[CC]YY]MMDDhhmm[.ss] instead of current time</p>
+<p><code>-t STAMP</code><br>use <code>[[CC]YY]MMDDhhmm[.ss]</code> instead of current time</p>
 </blockquote>
-<p>那么在两个节点上都用以下的命令就可以将文件的修改时间都设置为2022年2月25日13:13分了：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">touch -t 202202251313 myconf.json</span><br></pre></td></tr></table></figure>
+<p>So on both nodes, the following command sets the file timestamp to <code>2022-02-25 13:13</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">touch -t 202202251313 myconf.json</span><br></pre></td></tr></table></figure>
 
-
-
-<p>如果要用python写代码的话，可以用os.utime来设置文件的修改时间：</p>
+<p>If you want to do the same thing in Python, you can use <code>os.utime</code>:</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> os</span><br><span class="line">os.utime(<span class="string">&#x27;myconf.json&#x27;</span>, (<span class="number">1645806368</span>, <span class="number">1645806368</span>))</span><br></pre></td></tr></table></figure>
 
-
-
-<p>此时再进行下测试，两个节点上nginx返回的etag就一致了，第二次请求的时候就可以看到响应是304而不是200了。</p>
-<p>参考文档：</p>
+<p>After doing that, both Nginx nodes returned the same ETag, and the second request correctly came back as <code>304</code> instead of <code>200</code>.</p>
+<p>Reference:</p>
 <ul>
-<li><a target="_blank" rel="noopener" href="https://serverfault.com/questions/690341/algorithm-behind-nginx-etag-generation">serverfault上对nginx etag算法的讨论</a></li>
+<li><a target="_blank" rel="noopener" href="https://serverfault.com/questions/690341/algorithm-behind-nginx-etag-generation">Discussion of the Nginx ETag algorithm on Server Fault</a></li>
 </ul>
 
     </div>
@@ -281,7 +284,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2022/02/26/nginx-etag-different-in-2-nodes/" title="解决Nginx多节点上相同静态文件的etag不同的问题">https://knktc.com/2022/02/26/nginx-etag-different-in-2-nodes/</a>
+    <a href="https://knktc.com/2022/02/26/nginx-etag-different-in-2-nodes/" title="Fix Different ETags for the Same Static File Across Nginx Nodes">https://knktc.com/2022/02/26/nginx-etag-different-in-2-nodes/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -321,12 +324,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2022/02/17/add-jira-charts-to-confluence-macro/" rel="prev" title="在Confluence中使用Jira的图表">
-      <i class="fa fa-chevron-left"></i> 在Confluence中使用Jira的图表
+    <a href="/2022/02/17/add-jira-charts-to-confluence-macro/" rel="prev" title="Use Jira Charts Inside Confluence">
+      <i class="fa fa-chevron-left"></i> Use Jira Charts Inside Confluence
     </a></div>
       <div class="post-nav-item">
-    <a href="/2022/02/27/submit-baidu-sitemap-by-github-actions/" rel="next" title="Hexo博客使用GitHub Actions自动提交百度Sitemap">
-      Hexo博客使用GitHub Actions自动提交百度Sitemap <i class="fa fa-chevron-right"></i>
+    <a href="/2022/02/27/submit-baidu-sitemap-by-github-actions/" rel="next" title="Submit a Hexo Sitemap to Baidu with GitHub Actions">
+      Submit a Hexo Sitemap to Baidu with GitHub Actions <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -416,7 +419,7 @@
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">263</span>
+        <span class="site-state-item-count">247</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

@@ -20,15 +20,15 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="最近看着Django 3.2 LTS发布了，就想着啥时候把当前项目用的Django 2.2版本给升级下。结果一升级，发现项目直接无法启动了，界面上在报类似下面的错误：  django.core.exceptions.ImproperlyConfigured: Cannot import ‘myapp’. Check that ‘apps.myapp.apps.MyappConfig.name’ i">
+  <meta name="description" content="Django 3.2 changed AppConfig discovery, which can break projects that keep apps under a shared apps package unless AppConfig.name is updated.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Django 3.2加载子目录下的app报错">
+<meta property="og:title" content="Fix Django 3.2 App Import Errors for Apps in a Subdirectory">
 <meta property="og:url" content="https://knktc.com/2021/05/05/django-3-2-cannot-import-check-that-name-is-correct/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="最近看着Django 3.2 LTS发布了，就想着啥时候把当前项目用的Django 2.2版本给升级下。结果一升级，发现项目直接无法启动了，界面上在报类似下面的错误：  django.core.exceptions.ImproperlyConfigured: Cannot import ‘myapp’. Check that ‘apps.myapp.apps.MyappConfig.name’ i">
+<meta property="og:description" content="Django 3.2 changed AppConfig discovery, which can break projects that keep apps under a shared apps package unless AppConfig.name is updated.">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-05-05T00:48:11.000Z">
-<meta property="article:modified_time" content="2021-05-05T03:19:26.000Z">
+<meta property="article:modified_time" content="2026-04-29T01:36:04.207Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="django">
 <meta property="article:tag" content="3.2">
@@ -52,7 +52,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2021&#x2F;05&#x2F;05&#x2F;django-3-2-cannot-import-check-that-name-is-correct&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2021&#x2F;05&#x2F;05&#x2F;django-3-2-cannot-import-check-that-name-is-correct&#x2F;">
 
-  <title>Django 3.2加载子目录下的app报错 | knktc的杂乱空间</title>
+  <title>Fix Django 3.2 App Import Errors for Apps in a Subdirectory | knktc的杂乱空间</title>
   
 
 
@@ -183,7 +183,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Django 3.2加载子目录下的app报错
+          Fix Django 3.2 App Import Errors for Apps in a Subdirectory
         </h1>
 
         <div class="post-meta">
@@ -192,12 +192,19 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
-              
 
-              <time title="创建时间：2021-05-05 08:48:11 / 修改时间：11:19:26" itemprop="dateCreated datePublished" datetime="2021-05-05T08:48:11+08:00">2021-05-05</time>
+              <time title="创建时间：2021-05-05 08:48:11" itemprop="dateCreated datePublished" datetime="2021-05-05T08:48:11+08:00">2021-05-05</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-04-29 09:36:04" itemprop="dateModified" datetime="2026-04-29T09:36:04+08:00">2026-04-29</time>
+              </span>
 
           
+            <div class="post-description">Django 3.2 changed AppConfig discovery, which can break projects that keep apps under a shared apps package unless AppConfig.name is updated.</div>
 
         </div>
       </header>
@@ -208,28 +215,28 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>最近看着Django 3.2 LTS发布了，就想着啥时候把当前项目用的Django 2.2版本给升级下。结果一升级，发现项目直接无法启动了，界面上在报类似下面的错误：</p>
+        <p>When Django 3.2 LTS came out, I started thinking about upgrading a project from Django 2.2. As soon as I tried, the project would not even start. It failed with an error like this:</p>
 <blockquote>
 <p>django.core.exceptions.ImproperlyConfigured: Cannot import ‘myapp’. Check that ‘apps.myapp.apps.MyappConfig.name’ is correct.</p>
 </blockquote>
-<p>我在写这个项目的时候，习惯把自己创建的app都放到了项目src下的apps目录下，一个app一个目录，要import也应该是import apps.myapp啊，这里的import myapp失败是个啥问题？难道是这个写法到Django 3.2已经不支持了？</p>
+<p>I usually organize my own apps under an <code>apps</code> directory inside the project source tree, so imports look like <code>apps.myapp</code>. Seeing Django try to import just <code>myapp</code> was surprising.</p>
 <span id="more"></span>
 
-<h2 id="问题在哪里？"><a href="#问题在哪里？" class="headerlink" title="问题在哪里？"></a>问题在哪里？</h2><p>查了下Django 3.2的<a target="_blank" rel="noopener" href="https://docs.djangoproject.com/zh-hans/3.2/releases/3.2/">release note</a>，第一个就是”Automatic AppConfig discovery“的变更，看来加载app的部分确实是做了修改。</p>
-<p>对比了下Django 2.2和Django 3.2的源码，django/apps/config.py的代码变更还不少，在2.2中，如果app下面没有配置default_app_config属性(我们的app很简单，都直接这么写的)，则代码非常简单，直接用INSTALLED_APPS中配置的路径进行import即可。在3.2中，default_app_config属性被废除掉了，app的发现模块加了很多行，加了一堆代码去支持在app的config子类中通过配置default参数来指定默认的app_config，这个时候原来省事儿的方法就不好使了，代码里面要求app config子类中的name必须是可以import的，否则就会报错。</p>
-<p>感觉这已经算是很breaking change了，但是看网上的说法就是：你原来正规点做就没问题，出问题了肯定是因为之前就没正规地写做过这个配置。(但是我们都是老实地用startapp创建的app啊)</p>
-<h2 id="正规做法"><a href="#正规做法" class="headerlink" title="正规做法"></a>正规做法</h2><p>一般的做法，遵从文档的描述，应该把app目录下的apps.py中配置子类的name给写好，可直接进行import：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">MyappConfig</span>(<span class="params">AppConfig</span>):</span></span><br><span class="line">    default_auto_field = <span class="string">&#x27;django.db.models.BigAutoField&#x27;</span></span><br><span class="line">    name = <span class="string">&#x27;apps.myapp&#x27;</span>  <span class="comment"># 原来直接是myapp，现在写成apps.myapp就可以成功import了</span></span><br></pre></td></tr></table></figure>
+<h2 id="Where-is-the-problem"><a href="#Where-is-the-problem" class="headerlink" title="Where is the problem?"></a>Where is the problem?</h2><p>Looking at the Django 3.2 <a target="_blank" rel="noopener" href="https://docs.djangoproject.com/zh-hans/3.2/releases/3.2/">release notes</a>, the first relevant change is “Automatic AppConfig discovery”. That is where the behavior changed.</p>
+<p>Comparing the source between Django 2.2 and 3.2, the logic in <code>django/apps/config.py</code> changed quite a bit. In Django 2.2, if an app did not define <code>default_app_config</code>, Django simply imported the app path listed in <code>INSTALLED_APPS</code>.</p>
+<p>In Django 3.2, <code>default_app_config</code> was deprecated, and app discovery gained new logic to support selecting a default AppConfig class through a <code>default</code> attribute. That means the <code>name</code> attribute in the AppConfig class must now be a valid import path, otherwise Django raises an error.</p>
+<p>This feels like a fairly breaking change in practice, although the usual answer online is that if you had configured AppConfig more explicitly in the first place, you would not hit the problem.</p>
+<h2 id="The-proper-fix"><a href="#The-proper-fix" class="headerlink" title="The proper fix"></a>The proper fix</h2><p>The documented approach is to make sure the <code>name</code> attribute in <code>apps.py</code> uses the real import path:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">MyappConfig</span>(<span class="params">AppConfig</span>):</span></span><br><span class="line">    default_auto_field = <span class="string">&#x27;django.db.models.BigAutoField&#x27;</span></span><br><span class="line">    name = <span class="string">&#x27;apps.myapp&#x27;</span></span><br></pre></td></tr></table></figure>
 
-<p>这种写法对第三方专门用来复用的app倒是无所谓，如果是给一个项目下写的特定的app那就不太友好了，需要挨个改掉这个name，而且后期如果apps目录改个名字，这里的修改又要重新进行一次。</p>
-<h2 id="Hacky-way"><a href="#Hacky-way" class="headerlink" title="Hacky way"></a>Hacky way</h2><p>从源码的逻辑来看，恢复原来AppConfig discovery的方法其实还有，就是直接在配置子类中指定default类变量是False，这样代码的逻辑会和2.2版本时候差不多。</p>
-<p>一种改法：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">MyappConfig</span>(<span class="params">AppConfig</span>):</span></span><br><span class="line">    default_auto_field = <span class="string">&#x27;django.db.models.BigAutoField&#x27;</span></span><br><span class="line">    name = <span class="string">&#x27;myapp&#x27;</span></span><br><span class="line">    default = <span class="literal">False</span>  <span class="comment"># 这里加了这么一个类变量</span></span><br></pre></td></tr></table></figure>
+<p>This is fine for reusable third-party apps, but for internal project apps it is a bit annoying. You have to update every app, and if the parent package name changes later, you have to update them again.</p>
+<h2 id="A-hacky-alternative"><a href="#A-hacky-alternative" class="headerlink" title="A hacky alternative"></a>A hacky alternative</h2><p>Reading through the source code suggests that it is still possible to get behavior closer to Django 2.2 by explicitly setting <code>default = False</code> in the AppConfig subclass:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">MyappConfig</span>(<span class="params">AppConfig</span>):</span></span><br><span class="line">    default_auto_field = <span class="string">&#x27;django.db.models.BigAutoField&#x27;</span></span><br><span class="line">    name = <span class="string">&#x27;myapp&#x27;</span></span><br><span class="line">    default = <span class="literal">False</span></span><br></pre></td></tr></table></figure>
 
-<p>还有一种改法更简单，但是需要慎用，因为我也没测试这个变更对Django内置的一些app会有什么影响：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 修改项目的settings.py加入以下的配置</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">from</span> django.apps <span class="keyword">import</span> AppConfig</span><br><span class="line">AppConfig.default = <span class="literal">False</span></span><br></pre></td></tr></table></figure>
+<p>There is also an even simpler approach, though it should be used carefully because I did not test its impact on Django’s built-in apps:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> django.apps <span class="keyword">import</span> AppConfig</span><br><span class="line">AppConfig.default = <span class="literal">False</span></span><br></pre></td></tr></table></figure>
 
-<p>观察下后续官方有啥变更吧。</p>
+<p>For now, I am watching to see whether Django changes this behavior again in later releases.</p>
 
     </div>
 
@@ -276,7 +283,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2021/05/05/django-3-2-cannot-import-check-that-name-is-correct/" title="Django 3.2加载子目录下的app报错">https://knktc.com/2021/05/05/django-3-2-cannot-import-check-that-name-is-correct/</a>
+    <a href="https://knktc.com/2021/05/05/django-3-2-cannot-import-check-that-name-is-correct/" title="Fix Django 3.2 App Import Errors for Apps in a Subdirectory">https://knktc.com/2021/05/05/django-3-2-cannot-import-check-that-name-is-correct/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -318,12 +325,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2021/04/04/python-trust-self-signed-ssl-certicates/" rel="prev" title="Python信任SSL自签名证书">
-      <i class="fa fa-chevron-left"></i> Python信任SSL自签名证书
+    <a href="/2021/04/04/python-trust-self-signed-ssl-certicates/" rel="prev" title="Make Python Trust a Self-Signed SSL Certificate">
+      <i class="fa fa-chevron-left"></i> Make Python Trust a Self-Signed SSL Certificate
     </a></div>
       <div class="post-nav-item">
-    <a href="/2021/05/27/docusaurus-disable-edit-url/" rel="next" title="Docusaurus禁用“编辑此页面”链接">
-      Docusaurus禁用“编辑此页面”链接 <i class="fa fa-chevron-right"></i>
+    <a href="/2021/05/27/docusaurus-disable-edit-url/" rel="next" title="Disable the "Edit this page" Link in Docusaurus">
+      Disable the "Edit this page" Link in Docusaurus <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -383,7 +390,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E5%9C%A8%E5%93%AA%E9%87%8C%EF%BC%9F"><span class="nav-number">1.</span> <span class="nav-text">问题在哪里？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A3%E8%A7%84%E5%81%9A%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">正规做法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Hacky-way"><span class="nav-number">3.</span> <span class="nav-text">Hacky way</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Where-is-the-problem"><span class="nav-number">1.</span> <span class="nav-text">Where is the problem?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#The-proper-fix"><span class="nav-number">2.</span> <span class="nav-text">The proper fix</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#A-hacky-alternative"><span class="nav-number">3.</span> <span class="nav-text">A hacky alternative</span></a></li></ol></div>
           <div class="post-sidebar-wechat motion-element">
             <img
               class="post-sidebar-wechat-image"
@@ -414,7 +421,7 @@
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">263</span>
+        <span class="site-state-item-count">247</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

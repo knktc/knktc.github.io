@@ -176,7 +176,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/08/10/nginx-not-found-log-off/" class="post-title-link" itemprop="url">Nginx忽略404错误日志</a>
+            <a href="/2022/08/10/nginx-not-found-log-off/" class="post-title-link" itemprop="url">Ignore 404 not found logs in Nginx</a>
         </h2>
 
         <div class="post-meta">
@@ -185,10 +185,16 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
-              
 
-              <time title="创建时间：2022-08-10 21:42:44 / 修改时间：21:52:07" itemprop="dateCreated datePublished" datetime="2022-08-10T21:42:44+08:00">2022-08-10</time>
+              <time title="创建时间：2022-08-10 21:42:44" itemprop="dateCreated datePublished" datetime="2022-08-10T21:42:44+08:00">2022-08-10</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-04-22 09:34:32" itemprop="dateModified" datetime="2026-04-22T09:34:32+08:00">2026-04-22</time>
+              </span>
 
           
 
@@ -201,11 +207,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>最近尝试使用nginx来提供一些静态的json文件来作为配置，最为简单的做法就是提供下面这样的配置了：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">location ~ ^&#x2F;myconf&#x2F;(?&lt;filename&gt;.*)$ &#123;</span><br><span class="line">    alias &#x2F;home&#x2F;knktc&#x2F;myconf&#x2F;$filename;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+          <p>How to return an empty JSON object for missing static files in Nginx and suppress the related not-found error log entries.</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2022/08/10/nginx-not-found-log-off/#more" rel="contents">
+              <a class="btn" href="/2022/08/10/nginx-not-found-log-off/">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -243,7 +248,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/06/16/certbot-on-ubuntu-cheatsheet/" class="post-title-link" itemprop="url">使用Certbot自动化生成https证书(ubuntu系统+cloudflare+nginx)</a>
+            <a href="/2022/06/16/certbot-on-ubuntu-cheatsheet/" class="post-title-link" itemprop="url">Automating HTTPS certificates with Certbot on Ubuntu, Cloudflare, and Nginx</a>
         </h2>
 
         <div class="post-meta">
@@ -252,10 +257,16 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
-              
 
-              <time title="创建时间：2022-06-16 21:45:36 / 修改时间：22:21:53" itemprop="dateCreated datePublished" datetime="2022-06-16T21:45:36+08:00">2022-06-16</time>
+              <time title="创建时间：2022-06-16 21:45:36" itemprop="dateCreated datePublished" datetime="2022-06-16T21:45:36+08:00">2022-06-16</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-04-22 10:02:38" itemprop="dateModified" datetime="2026-04-22T10:02:38+08:00">2026-04-22</time>
+              </span>
 
           
 
@@ -268,11 +279,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>用Certbot来自动生成Let’s Encrypt证书这件事儿，虽然官方和网上已经有了很详实的文档了，但是我还是想自己记录下，留作以后备查吧。</p>
-<p>本文用的操作系统是ubuntu 20.04，DNS的话用的是Cloudflare的服务，web服务使用nginx来提供。然后，按照以下步骤进行就可以了。</p>
+          <p>A practical walkthrough for issuing and renewing Let's Encrypt certificates on Ubuntu with Certbot, Cloudflare DNS, and Nginx.</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2022/06/16/certbot-on-ubuntu-cheatsheet/#more" rel="contents">
+              <a class="btn" href="/2022/06/16/certbot-on-ubuntu-cheatsheet/">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -310,7 +320,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/04/22/set-mirror-when-installing-poerty/" class="post-title-link" itemprop="url">使用镜像来加快Poetry的安装</a>
+            <a href="/2022/04/22/set-mirror-when-installing-poerty/" class="post-title-link" itemprop="url">Using a mirror to speed up Poetry installation</a>
         </h2>
 
         <div class="post-meta">
@@ -327,7 +337,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2022-04-25 13:03:15" itemprop="dateModified" datetime="2022-04-25T13:03:15+08:00">2022-04-25</time>
+                <time title="修改时间：2026-04-22 09:34:32" itemprop="dateModified" datetime="2026-04-22T09:34:32+08:00">2026-04-22</time>
               </span>
 
           
@@ -341,19 +351,15 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>首先添加下全局的pip代理：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip config --user setglobal.index-url https:&#x2F;&#x2F;pypi.tuna.tsinghua.edu.cn&#x2F;simple</span><br></pre></td></tr></table></figure>
-
-<p>然后下载安装脚本到本地(比如保存成install-poetry.py文件)：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -sSL https:&#x2F;&#x2F;install.python-poetry.org -o install-poetry.py</span><br></pre></td></tr></table></figure>
-
-<p>打开脚本进行编辑，找到如下这段代码：</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">def pip(self, *args, **kwargs) -&gt; subprocess.CompletedProcess:</span><br><span class="line">        return self.python(&quot;-m&quot;, &quot;pip&quot;, &quot;--isolated&quot;, *args, **kwargs)</span><br></pre></td></tr></table></figure>
-
-<p>把里面的”–isolated”删除掉，然后安装脚本使用pip时就会自动使用之前配置好的镜像了:</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python3 install install-poetry.py</span><br></pre></td></tr></table></figure>
-
-
+          <p>A simple workaround to make the Poetry installer use a configured pip mirror instead of isolated mode.</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2022/04/22/set-mirror-when-installing-poerty/">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
       
     </div>
 
@@ -386,7 +392,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/03/26/use-celery-broadcast-queue/" class="post-title-link" itemprop="url">使用Celery来广播任务</a>
+            <a href="/2022/03/26/use-celery-broadcast-queue/" class="post-title-link" itemprop="url">Using Celery broadcast tasks</a>
         </h2>
 
         <div class="post-meta">
@@ -395,10 +401,16 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
-              
 
-              <time title="创建时间：2022-03-26 21:35:13 / 修改时间：23:15:15" itemprop="dateCreated datePublished" datetime="2022-03-26T21:35:13+08:00">2022-03-26</time>
+              <time title="创建时间：2022-03-26 21:35:13" itemprop="dateCreated datePublished" datetime="2022-03-26T21:35:13+08:00">2022-03-26</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-04-22 10:02:38" itemprop="dateModified" datetime="2026-04-22T10:02:38+08:00">2026-04-22</time>
+              </span>
 
           
 
@@ -411,10 +423,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>最近琢磨给自己的系统加上个Agent来实现配置变更和监控信息采集等任务，因为这个系统是多实例部署的，所以这些Agent可能需要同时运行相同的任务。因为我们正好在用celery，celery支持广播任务，所有的worker都能收到相同的任务，正好就能用这个特性来实现Agent的功能了。</p>
+          <p>How to use Celery broadcast queues so multiple workers can receive and run the same task at the same time.</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2022/03/26/use-celery-broadcast-queue/#more" rel="contents">
+              <a class="btn" href="/2022/03/26/use-celery-broadcast-queue/">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -452,7 +464,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/03/23/where-to-place-mib-files-in-ubuntu/" class="post-title-link" itemprop="url">Ubuntu系统中如何导入SNMP MIB库文件</a>
+            <a href="/2022/03/23/where-to-place-mib-files-in-ubuntu/" class="post-title-link" itemprop="url">How to import SNMP MIB files on Ubuntu</a>
         </h2>
 
         <div class="post-meta">
@@ -461,10 +473,16 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
-              
 
-              <time title="创建时间：2022-03-23 22:39:41 / 修改时间：23:10:08" itemprop="dateCreated datePublished" datetime="2022-03-23T22:39:41+08:00">2022-03-23</time>
+              <time title="创建时间：2022-03-23 22:39:41" itemprop="dateCreated datePublished" datetime="2022-03-23T22:39:41+08:00">2022-03-23</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-04-22 09:34:32" itemprop="dateModified" datetime="2026-04-22T09:34:32+08:00">2026-04-22</time>
+              </span>
 
           
 
@@ -477,10 +495,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>我这边的一个系统用了telegraf的snmp_trap插件来采集snmp trap告警，然后再转换为http格式吐出进入下一个环节。这个插件配置起来倒是简单，但是其中对于OID的翻译依赖于snmptranslate命令的结果，而如果让snmptranslate命令能正常翻译，又依赖于MIB库文件的正确放置和配置。最近在用这套东西来采集H3C交换机设备的告警，正好记录下在ubuntu环境下导入MIB库文件的方法。</p>
+          <p>How to place and enable third-party SNMP MIB files on Ubuntu so tools like snmptranslate can resolve vendor-specific OIDs correctly.</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2022/03/23/where-to-place-mib-files-in-ubuntu/#more" rel="contents">
+              <a class="btn" href="/2022/03/23/where-to-place-mib-files-in-ubuntu/">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -518,7 +536,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/03/21/git-use-different-ssh-key/" class="post-title-link" itemprop="url">Git命令使用不同的SSH密钥</a>
+            <a href="/2022/03/21/git-use-different-ssh-key/" class="post-title-link" itemprop="url">Using a different SSH key for Git commands</a>
         </h2>
 
         <div class="post-meta">
@@ -535,7 +553,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2022-03-23 22:34:28" itemprop="dateModified" datetime="2022-03-23T22:34:28+08:00">2022-03-23</time>
+                <time title="修改时间：2026-04-22 09:34:32" itemprop="dateModified" datetime="2026-04-22T09:34:32+08:00">2026-04-22</time>
               </span>
 
           
@@ -549,10 +567,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>最近要在自动构建中加入个打tag的操作，却发现可能是gitlab的bug，之前加过的默认deploy key怎么都找不到了。没办法，只好在打包服务器上再创建一个SSH密钥对，让执行git命令时使用这个新的SSH密钥。</p>
+          <p>How to make Git use a separate SSH key for a specific Git server by adding an entry to your SSH config.</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2022/03/21/git-use-different-ssh-key/#more" rel="contents">
+              <a class="btn" href="/2022/03/21/git-use-different-ssh-key/">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -590,7 +608,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/03/12/celery-beat-standby-mode/" class="post-title-link" itemprop="url">使用Monkey Patch让Celery Beat支持“待命”模式</a>
+            <a href="/2022/03/12/celery-beat-standby-mode/" class="post-title-link" itemprop="url">Add a Standby Mode to Celery Beat with a Monkey Patch</a>
         </h2>
 
         <div class="post-meta">
@@ -599,10 +617,16 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
-              
 
-              <time title="创建时间：2022-03-12 17:24:03 / 修改时间：17:52:26" itemprop="dateCreated datePublished" datetime="2022-03-12T17:24:03+08:00">2022-03-12</time>
+              <time title="创建时间：2022-03-12 17:24:03" itemprop="dateCreated datePublished" datetime="2022-03-12T17:24:03+08:00">2022-03-12</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-04-29 09:36:04" itemprop="dateModified" datetime="2026-04-29T09:36:04+08:00">2026-04-29</time>
+              </span>
 
           
 
@@ -615,10 +639,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>我一直用Celery Beat来做定时任务，Beat这东西简单易用，但一直有个问题就是同时启动多个Beat实例时任务就会重复发起。我们之前用uwsgi的legion模式来控制同一时间只能有一个beat实例运行，这个其实依赖于一个靠谱的网络连接。最近遇到一个问题：两个跑beat的节点的网络连接可能不稳定，那uwsgi legion可能就不太稳妥了。对此只好看看如何手动来设置，让celery beat能进入待命的模式：虽然服务在跑，但是不生成定时任务。</p>
+          <p>Monkey-patch Celery Beat so it stays running but temporarily stops generating scheduled tasks when a standby flag is present.</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2022/03/12/celery-beat-standby-mode/#more" rel="contents">
+              <a class="btn" href="/2022/03/12/celery-beat-standby-mode/">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -656,7 +680,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/02/27/submit-baidu-sitemap-by-github-actions/" class="post-title-link" itemprop="url">Hexo博客使用GitHub Actions自动提交百度Sitemap</a>
+            <a href="/2022/02/27/submit-baidu-sitemap-by-github-actions/" class="post-title-link" itemprop="url">Submit a Hexo Sitemap to Baidu with GitHub Actions</a>
         </h2>
 
         <div class="post-meta">
@@ -673,7 +697,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2022-02-28 23:20:14" itemprop="dateModified" datetime="2022-02-28T23:20:14+08:00">2022-02-28</time>
+                <time title="修改时间：2026-04-29 08:35:33" itemprop="dateModified" datetime="2026-04-29T08:35:33+08:00">2026-04-29</time>
               </span>
 
           
@@ -687,11 +711,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>当我看到我的博客可怜的PV时，我开始学习SEO，这才第一次登陆<a target="_blank" rel="noopener" href="https://ziyuan.baidu.com/">https://ziyuan.baidu.com/</a>，然后发现我的博客在百度的索引量仅仅只有8个！</p>
-<p>怪不得我的blog来源基本都是google和bing，合着百度完全没收录过我的文章~那就只好主动提交咯，但是查了半天，百度也没有google这种主动提交sitemap的接口，只有一个接口来接收url。只好边吐槽百度资源站的原始，边写点东西，让这个博客可以通过github actions来给百度提交sitemap。</p>
+          <p>Use a small Python script and a scheduled GitHub Actions workflow to submit your Hexo sitemap URLs to Baidu automatically.</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2022/02/27/submit-baidu-sitemap-by-github-actions/#more" rel="contents">
+              <a class="btn" href="/2022/02/27/submit-baidu-sitemap-by-github-actions/">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -729,7 +752,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/02/26/nginx-etag-different-in-2-nodes/" class="post-title-link" itemprop="url">解决Nginx多节点上相同静态文件的etag不同的问题</a>
+            <a href="/2022/02/26/nginx-etag-different-in-2-nodes/" class="post-title-link" itemprop="url">Fix Different ETags for the Same Static File Across Nginx Nodes</a>
         </h2>
 
         <div class="post-meta">
@@ -738,10 +761,16 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
-              
 
-              <time title="创建时间：2022-02-26 00:06:05 / 修改时间：00:30:40" itemprop="dateCreated datePublished" datetime="2022-02-26T00:06:05+08:00">2022-02-26</time>
+              <time title="创建时间：2022-02-26 00:06:05" itemprop="dateCreated datePublished" datetime="2022-02-26T00:06:05+08:00">2022-02-26</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-04-29 08:56:08" itemprop="dateModified" datetime="2026-04-29T08:56:08+08:00">2026-04-29</time>
+              </span>
 
           
 
@@ -754,10 +783,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>最近用nginx来提供一些静态文件作为配置。nginx从1.3.3版起就支持etag了，默认就可以生效，配置文件更改后可以通过etag的变化来让浏览器拉取新的配置，还是挺方便的。但是在测试环境部署后，却发现了问题：测试环境的nginx有两个节点，前面再放个负载均衡器，轮询访问到不同的服务器上，此时发现请求相同的静态文件时，返回的etag却不同，浏览器每次请求都会返回个200，而不是304，没有缓存的效果了。</p>
+          <p>If identical static files return different ETags on different Nginx nodes, check and normalize their modification timestamps.</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2022/02/26/nginx-etag-different-in-2-nodes/#more" rel="contents">
+              <a class="btn" href="/2022/02/26/nginx-etag-different-in-2-nodes/">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -795,7 +824,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/02/17/add-jira-charts-to-confluence-macro/" class="post-title-link" itemprop="url">在Confluence中使用Jira的图表</a>
+            <a href="/2022/02/17/add-jira-charts-to-confluence-macro/" class="post-title-link" itemprop="url">Use Jira Charts Inside Confluence</a>
         </h2>
 
         <div class="post-meta">
@@ -804,10 +833,16 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
-              
 
-              <time title="创建时间：2022-02-17 22:56:53 / 修改时间：23:13:38" itemprop="dateCreated datePublished" datetime="2022-02-17T22:56:53+08:00">2022-02-17</time>
+              <time title="创建时间：2022-02-17 22:56:53" itemprop="dateCreated datePublished" datetime="2022-02-17T22:56:53+08:00">2022-02-17</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-04-29 09:36:04" itemprop="dateModified" datetime="2026-04-29T09:36:04+08:00">2026-04-29</time>
+              </span>
 
           
 
@@ -820,10 +855,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>最近在confluence中搞周报，希望能把Jira中的燃尽图在confluence页面中展示出来。但confluence自带的宏中却没有相关的图表可以用，只好查了下，发现其实官方支持把jira面板中的小工具作为confluence的宏来使用。</p>
+          <p>Add Jira dashboard gadgets such as burndown charts to Confluence by registering them as external gadgets.</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2022/02/17/add-jira-charts-to-confluence-macro/#more" rel="contents">
+              <a class="btn" href="/2022/02/17/add-jira-charts-to-confluence-macro/">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -919,7 +954,7 @@
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">263</span>
+        <span class="site-state-item-count">247</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>
