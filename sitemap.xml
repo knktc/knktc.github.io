@@ -349,7 +349,19 @@
     
   </url>
 <url>
+    <loc>https://knktc.com/2014/08/16/docker-use-dnsmasq-as-hosts/</loc>
+    
+    <lastmod>2019-05-26</lastmod>
+    
+  </url>
+<url>
     <loc>https://knktc.com/2014/08/09/docker-registry-install/</loc>
+    
+    <lastmod>2019-05-26</lastmod>
+    
+  </url>
+<url>
+    <loc>https://knktc.com/2014/06/05/easy_install-google-protobuf/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
@@ -379,25 +391,19 @@
     
   </url>
 <url>
-    <loc>https://knktc.com/2014/05/04/hello-hexo/</loc>
-    
-    <lastmod>2019-05-26</lastmod>
-    
-  </url>
-<url>
     <loc>https://knktc.com/2014/05/04/hello-world/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
   </url>
 <url>
-    <loc>https://knktc.com/2014/05/12/hive-in-not-in/</loc>
+    <loc>https://knktc.com/2014/05/04/hello-hexo/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
   </url>
 <url>
-    <loc>https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/</loc>
+    <loc>https://knktc.com/2014/05/12/hive-in-not-in/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
@@ -415,7 +421,7 @@
     
   </url>
 <url>
-    <loc>https://knktc.com/2014/08/16/docker-use-dnsmasq-as-hosts/</loc>
+    <loc>https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
@@ -433,13 +439,13 @@
     
   </url>
 <url>
-    <loc>https://knktc.com/2015/02/21/pg_dump-password/</loc>
+    <loc>https://knktc.com/2014/05/18/mapreduce-streaming-python-library/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
   </url>
 <url>
-    <loc>https://knktc.com/2014/08/31/powershell-parallel-script/</loc>
+    <loc>https://knktc.com/2015/02/21/pg_dump-password/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
@@ -451,7 +457,7 @@
     
   </url>
 <url>
-    <loc>https://knktc.com/2014/06/05/easy_install-google-protobuf/</loc>
+    <loc>https://knktc.com/2014/08/31/powershell-parallel-script/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
@@ -469,6 +475,12 @@
     
   </url>
 <url>
+    <loc>https://knktc.com/2014/05/17/python-segmentation-fault/</loc>
+    
+    <lastmod>2019-05-26</lastmod>
+    
+  </url>
+<url>
     <loc>https://knktc.com/2018/06/10/python3-uwsgi-no-python-application-found/</loc>
     
     <lastmod>2019-05-26</lastmod>
@@ -481,19 +493,13 @@
     
   </url>
 <url>
-    <loc>https://knktc.com/2014/05/17/python-segmentation-fault/</loc>
+    <loc>https://knktc.com/2014/06/03/resulting-partition-is-not-properly-aligned-for-best-performance/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
   </url>
 <url>
     <loc>https://knktc.com/2014/06/14/remove-clean-dmraid/</loc>
-    
-    <lastmod>2019-05-26</lastmod>
-    
-  </url>
-<url>
-    <loc>https://knktc.com/2014/06/03/resulting-partition-is-not-properly-aligned-for-best-performance/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
@@ -518,12 +524,6 @@
   </url>
 <url>
     <loc>https://knktc.com/2018/07/24/uwsgi-spooler-as-async-queue/</loc>
-    
-    <lastmod>2019-05-26</lastmod>
-    
-  </url>
-<url>
-    <loc>https://knktc.com/2014/05/18/mapreduce-streaming-python-library/</loc>
     
     <lastmod>2019-05-26</lastmod>
     
@@ -607,6 +607,24 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/tags/%E6%89%B9%E9%87%8F/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E7%A6%81%E7%94%A8/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/selenium/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/tags/celery/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -637,48 +655,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/%E6%89%B9%E9%87%8F/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E7%A6%81%E7%94%A8/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/selenium/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/ai/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/blender/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E5%BC%80%E6%BA%90/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/artcraft/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/tags/rabbitmq/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -703,121 +679,25 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/codex/</loc>
+    <loc>https://knktc.com/tags/ai/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/vibe-coding/</loc>
+    <loc>https://knktc.com/tags/blender/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/tauri/</loc>
+    <loc>https://knktc.com/tags/%E5%BC%80%E6%BA%90/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/rust/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/nintendo-3ds/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/ciaforge/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/chrome/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/youtube/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/music/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E6%89%A9%E5%B1%95/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/broker/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/redis/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E5%8D%A1%E6%AD%BB/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/crontab/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/linux/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/failed/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/django/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/3-2/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/app/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/ImproperlyConfigured/</loc>
+    <loc>https://knktc.com/tags/artcraft/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -865,13 +745,79 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/choices/</loc>
+    <loc>https://knktc.com/tags/chrome/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/%E5%8A%A8%E6%80%81/</loc>
+    <loc>https://knktc.com/tags/youtube/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/music/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E6%89%A9%E5%B1%95/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/broker/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/redis/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E5%8D%A1%E6%AD%BB/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/codex/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/vibe-coding/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/tauri/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/rust/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/nintendo-3ds/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/ciaforge/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -901,19 +847,55 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/pgpool/</loc>
+    <loc>https://knktc.com/tags/crontab/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/pgpool2/</loc>
+    <loc>https://knktc.com/tags/linux/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/client-idle-limit/</loc>
+    <loc>https://knktc.com/tags/failed/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/django/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/3-2/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/app/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/ImproperlyConfigured/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/choices/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E5%8A%A8%E6%80%81/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -973,6 +955,36 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/tags/pgpool/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/pgpool2/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/client-idle-limit/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/script/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E8%84%9A%E6%9C%AC/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/tags/layer/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -980,18 +992,6 @@
   </url>
 <url>
     <loc>https://knktc.com/tags/%E5%90%AF%E5%8A%A8/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/docker-registry/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E9%83%A8%E7%BD%B2/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1015,13 +1015,55 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/script/</loc>
+    <loc>https://knktc.com/tags/hosts/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/%E8%84%9A%E6%9C%AC/</loc>
+    <loc>https://knktc.com/tags/dnsmasq/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/docker-registry/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E9%83%A8%E7%BD%B2/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/easy-install/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/protobuf/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/google/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/elasticsearch/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E8%BF%90%E7%BB%B4/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1057,30 +1099,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/elasticsearch/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E8%BF%90%E7%BB%B4/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/fedora/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/network-manager/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/tags/macos/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -1111,13 +1129,13 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/memcached/</loc>
+    <loc>https://knktc.com/tags/fedora/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/SyntaxWarning/</loc>
+    <loc>https://knktc.com/tags/network-manager/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1136,6 +1154,18 @@
   </url>
 <url>
     <loc>https://knktc.com/tags/key/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/memcached/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/SyntaxWarning/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1267,72 +1297,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/kvm/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E5%BF%AB%E7%85%A7/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/libvirt/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/snapshot/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E8%99%9A%E6%8B%9F%E6%9C%BA/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/qcow2/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E5%8D%9A%E4%B8%96/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E7%83%AD%E6%B0%B4%E5%99%A8/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E6%B3%84%E5%8E%8B/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/bosch/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E6%BC%8F%E6%B0%B4/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/tags/pssh/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -1346,6 +1310,12 @@
   </url>
 <url>
     <loc>https://knktc.com/tags/nested/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/kvm/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1369,6 +1339,12 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/tags/%E8%99%9A%E6%8B%9F%E6%9C%BA/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -1376,24 +1352,6 @@
   </url>
 <url>
     <loc>https://knktc.com/tags/%E5%AE%89%E5%8D%93/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/headless/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/hosts/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/dnsmasq/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1447,6 +1405,78 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/tags/%E5%8D%9A%E4%B8%96/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E7%83%AD%E6%B0%B4%E5%99%A8/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E6%B3%84%E5%8E%8B/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/bosch/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E6%BC%8F%E6%B0%B4/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/headless/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E5%BF%AB%E7%85%A7/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/libvirt/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/snapshot/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/qcow2/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/kftray/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/port-forward/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/tags/kibana/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -1460,18 +1490,6 @@
   </url>
 <url>
     <loc>https://knktc.com/tags/%E7%9B%91%E6%8E%A7/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/traffic/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/shell/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1495,31 +1513,37 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/kftray/</loc>
+    <loc>https://knktc.com/tags/traffic/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/port-forward/</loc>
+    <loc>https://knktc.com/tags/shell/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/mapreduce/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/hadoop/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/streaming/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
     <loc>https://knktc.com/tags/etag/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E8%AE%A4%E8%AF%81/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E4%BB%A3%E7%90%86/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1538,6 +1562,24 @@
   </url>
 <url>
     <loc>https://knktc.com/tags/json/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/postgresql/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E8%AE%A4%E8%AF%81/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E4%BB%A3%E7%90%86/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1562,18 +1604,6 @@
   </url>
 <url>
     <loc>https://knktc.com/tags/arm64/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/postgresql/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/powershell/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1609,19 +1639,7 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/proxybridge/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/gemini/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/proxy/</loc>
+    <loc>https://knktc.com/tags/powershell/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1651,19 +1669,19 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/easy-install/</loc>
+    <loc>https://knktc.com/tags/proxybridge/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/protobuf/</loc>
+    <loc>https://knktc.com/tags/gemini/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/google/</loc>
+    <loc>https://knktc.com/tags/proxy/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1724,6 +1742,42 @@
   </url>
 <url>
     <loc>https://knktc.com/tags/%E8%BF%9B%E7%A8%8B%E6%B1%A0/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/c%E8%AF%AD%E8%A8%80/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/segmentation-fault/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E6%AE%B5%E9%94%99%E8%AF%AF/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/requests/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E8%87%AA%E7%AD%BE%E5%90%8D/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E4%BF%A1%E4%BB%BB/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1795,84 +1849,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/c%E8%AF%AD%E8%A8%80/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/segmentation-fault/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E6%AE%B5%E9%94%99%E8%AF%AF/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/lvm/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/dmraid/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E6%B8%85%E9%99%A4/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/raid/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/requests/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E8%87%AA%E7%AD%BE%E5%90%8D/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E4%BF%A1%E4%BB%BB/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/openvpn/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/vpn/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E8%B7%AF%E7%94%B1/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/tags/parted/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -1903,19 +1879,25 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/bash/</loc>
+    <loc>https://knktc.com/tags/lvm/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/prompt/</loc>
+    <loc>https://knktc.com/tags/dmraid/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/%E4%BF%AE%E6%94%B9/</loc>
+    <loc>https://knktc.com/tags/%E6%B8%85%E9%99%A4/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/raid/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -1951,6 +1933,24 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/tags/bash/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/prompt/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E4%BF%AE%E6%94%B9/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/tags/%E5%9B%BE%E7%89%87/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -1964,6 +1964,24 @@
   </url>
 <url>
     <loc>https://knktc.com/tags/%E6%8A%A5%E9%94%99/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/tools/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/nextjs/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/golang/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -2017,25 +2035,19 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/hadoop/</loc>
+    <loc>https://knktc.com/tags/openvpn/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/tools/</loc>
+    <loc>https://knktc.com/tags/vpn/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/nextjs/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/golang/</loc>
+    <loc>https://knktc.com/tags/%E8%B7%AF%E7%94%B1/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -2065,6 +2077,18 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/tags/spooler/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/tags/%E5%BC%82%E6%AD%A5/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/tags/mib/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -2089,18 +2113,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/tags/spooler/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/%E5%BC%82%E6%AD%A5/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/tags/yapi/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -2114,18 +2126,6 @@
   </url>
 <url>
     <loc>https://knktc.com/tags/%E8%A7%92%E8%89%B2/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/mapreduce/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/tags/streaming/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -2689,54 +2689,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/bulk/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/disable/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/selenium/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/celery/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/beat/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/standby/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/monkey/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/patch/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/en/tags/audit/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -2767,6 +2719,24 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/en/tags/bulk/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/disable/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/selenium/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/en/tags/ai/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -2791,25 +2761,31 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/chrome/</loc>
+    <loc>https://knktc.com/en/tags/celery/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/youtube/</loc>
+    <loc>https://knktc.com/en/tags/beat/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/music/</loc>
+    <loc>https://knktc.com/en/tags/standby/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/extension/</loc>
+    <loc>https://knktc.com/en/tags/monkey/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/patch/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -2876,6 +2852,30 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/nginx/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/chrome/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/youtube/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/music/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/extension/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -2983,6 +2983,24 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/en/tags/pgpool/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/pgpool2/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/client-idle-limit/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/en/tags/3-2/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -2996,18 +3014,6 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/ImproperlyConfigured/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/choices/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/dynamic/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3031,6 +3037,12 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/en/tags/dynamic/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/en/tags/fields/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -3043,31 +3055,13 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/en/tags/script/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/en/tags/docker/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/cheatsheet/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/pgpool/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/pgpool2/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/client-idle-limit/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3085,6 +3079,12 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/en/tags/cheatsheet/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/en/tags/docker-registry/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -3092,42 +3092,6 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/deployment/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/script/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/hosts/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/dnsmasq/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/easy-install/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/protobuf/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/google/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3151,6 +3115,24 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/en/tags/choices/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/hosts/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/dnsmasq/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/en/tags/elasticsearch/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -3158,6 +3140,24 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/operations/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/easy-install/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/protobuf/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/google/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3181,7 +3181,13 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/envmate/</loc>
+    <loc>https://knktc.com/en/tags/fedora/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/network-manager/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3217,13 +3223,19 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/fedora/</loc>
+    <loc>https://knktc.com/en/tags/gpg/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/network-manager/</loc>
+    <loc>https://knktc.com/en/tags/encryption/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/gnupg/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3247,13 +3259,7 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/gpg/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/encryption/</loc>
+    <loc>https://knktc.com/en/tags/envmate/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3266,36 +3272,6 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/SyntaxWarning/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/gnupg/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/kubernetes/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/headlamp/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/search/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/fuse-js/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3385,30 +3361,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/bosch/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/water-heater/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/pressure-relief/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/leak/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/en/tags/kvm/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -3428,6 +3380,54 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/qcow2/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/kubernetes/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/headlamp/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/search/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/fuse-js/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/bosch/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/water-heater/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/pressure-relief/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/leak/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3529,6 +3529,18 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/en/tags/swap/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/monitoring/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/en/tags/kftray/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -3542,36 +3554,6 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/kibana/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/swap/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/monitoring/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/lftp/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/ftps/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/solution/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3613,6 +3595,24 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/en/tags/lftp/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/ftps/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/solution/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/en/tags/authentication/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -3637,12 +3637,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/postgresql/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/en/tags/emulation/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -3662,6 +3656,18 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/arm64/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/postgresql/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/powershell/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3697,7 +3703,13 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/powershell/</loc>
+    <loc>https://knktc.com/en/tags/proxybridge/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/gemini/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3727,18 +3739,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/proxybridge/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/gemini/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/en/tags/memcache/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -3758,48 +3758,6 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/exception/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/requests/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/self-signed/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/trust/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/uwsgi/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/application/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/python3/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/centos7/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3835,13 +3793,43 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/c/</loc>
+    <loc>https://knktc.com/en/tags/uwsgi/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/segmentation-fault/</loc>
+    <loc>https://knktc.com/en/tags/application/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/python3/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/centos7/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/requests/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/self-signed/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/trust/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3883,37 +3871,31 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/en/tags/c/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/segmentation-fault/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/mirror/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/en/tags/poetry/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/bash/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/prompt/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/customize/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/mac/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/UnicodeDecodeError/</loc>
+    <loc>https://knktc.com/en/tags/pip/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -3949,6 +3931,36 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://knktc.com/en/tags/mac/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/UnicodeDecodeError/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/bash/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/prompt/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/customize/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://knktc.com/en/tags/baidu/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -3961,25 +3973,7 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/mirror/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/pip/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/400/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/error/</loc>
+    <loc>https://knktc.com/en/tags/image/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -4003,7 +3997,31 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/image/</loc>
+    <loc>https://knktc.com/en/tags/400/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/error/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/tools/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/nextjs/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/golang/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -4033,24 +4051,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/tools/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/nextjs/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/golang/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/en/tags/broadcast/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -4069,12 +4069,6 @@
     <priority>0.6</priority>
   </url>
 <url>
-    <loc>https://knktc.com/en/tags/pyhs2/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
     <loc>https://knktc.com/en/tags/yapi/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
@@ -4088,12 +4082,6 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/role/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-<url>
-    <loc>https://knktc.com/en/tags/expiry/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -4118,6 +4106,18 @@
   </url>
 <url>
     <loc>https://knktc.com/en/tags/telegraf/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/pyhs2/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
+    <loc>https://knktc.com/en/tags/expiry/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>

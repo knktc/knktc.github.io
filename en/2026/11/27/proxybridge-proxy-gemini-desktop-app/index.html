@@ -33,8 +33,9 @@
 <meta property="og:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/edit-proxy-socks5.webp">
 <meta property="og:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/edit-rule-gemini.webp">
 <meta property="og:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/connections-verify-gemini.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/clash-verge-disable-ipv6.webp">
 <meta property="article:published_time" content="2026-11-26T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-27T04:00:55.778Z">
+<meta property="article:modified_time" content="2026-11-27T11:45:23.961Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="macos">
 <meta property="article:tag" content="proxy">
@@ -201,7 +202,7 @@
               <span class="post-meta-item-text">Posted on</span>
               
 
-              <time title="Created: 2026-11-27 00:00:00 / Modified: 12:00:55" itemprop="dateCreated datePublished" datetime="2026-11-27T00:00:00+08:00">2026-11-27</time>
+              <time title="Created: 2026-11-27 00:00:00 / Modified: 19:45:23" itemprop="dateCreated datePublished" datetime="2026-11-27T00:00:00+08:00">2026-11-27</time>
             </span>
 
           
@@ -254,6 +255,8 @@
 <h2 id="Verify-That-Traffic-Goes-Through-the-Proxy"><a href="#Verify-That-Traffic-Goes-Through-the-Proxy" class="headerlink" title="Verify That Traffic Goes Through the Proxy"></a>Verify That Traffic Goes Through the Proxy</h2><p>Open (or restart) the Gemini desktop app, then switch to the <strong>Connections</strong> tab in ProxyBridge’s main window and filter by <code>gemini</code>:</p>
 <p><img src="connections-verify-gemini.webp" alt="Verify Gemini traffic through SOCKS5 in Connections"></p>
 <p>If you see <code>Gemini</code> connections (such as <code>www.googleapis.com:443</code> and DNS queries) being forwarded to <code>SOCKS5 127.0.0.1:7890</code>, the proxy rule is working.</p>
+<h2 id="Note-Disable-IPv6-in-Clash-Verge"><a href="#Note-Disable-IPv6-in-Clash-Verge" class="headerlink" title="Note: Disable IPv6 in Clash Verge"></a>Note: Disable IPv6 in Clash Verge</h2><p>One small caveat from actual use: if you use Clash Verge as your local proxy and have <strong>IPv6</strong> enabled, the Gemini desktop app may occasionally fail to connect. If ProxyBridge shows traffic matching the rule but Gemini still won’t load, go to <strong>Settings → Clash Settings</strong> in Clash Verge and turn <strong>IPv6</strong> off:</p>
+<p><img src="clash-verge-disable-ipv6.webp" alt="Disable IPv6 in Clash Verge settings"></p>
 <h2 id="Wrapping-Up"><a href="#Wrapping-Up" class="headerlink" title="Wrapping Up"></a>Wrapping Up</h2><p>The whole setup only takes a few minutes. You don’t have to turn on global TUN mode or buy Proxifier—just route the Gemini desktop app’s traffic to your local proxy and leave ProxyBridge running quietly in the background. If you run into similar per-app proxy issues on macOS, it’s worth a try.</p>
 
     </div>
@@ -405,7 +408,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Install-and-Enable-the-Network-Extension"><span class="nav-number">1.</span> <span class="nav-text">Install and Enable the Network Extension</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Add-a-Local-Proxy"><span class="nav-number">2.</span> <span class="nav-text">Add a Local Proxy</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Add-a-Rule-for-the-Gemini-Desktop-App"><span class="nav-number">3.</span> <span class="nav-text">Add a Rule for the Gemini Desktop App</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Verify-That-Traffic-Goes-Through-the-Proxy"><span class="nav-number">4.</span> <span class="nav-text">Verify That Traffic Goes Through the Proxy</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Wrapping-Up"><span class="nav-number">5.</span> <span class="nav-text">Wrapping Up</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Install-and-Enable-the-Network-Extension"><span class="nav-number">1.</span> <span class="nav-text">Install and Enable the Network Extension</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Add-a-Local-Proxy"><span class="nav-number">2.</span> <span class="nav-text">Add a Local Proxy</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Add-a-Rule-for-the-Gemini-Desktop-App"><span class="nav-number">3.</span> <span class="nav-text">Add a Rule for the Gemini Desktop App</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Verify-That-Traffic-Goes-Through-the-Proxy"><span class="nav-number">4.</span> <span class="nav-text">Verify That Traffic Goes Through the Proxy</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Note-Disable-IPv6-in-Clash-Verge"><span class="nav-number">5.</span> <span class="nav-text">Note: Disable IPv6 in Clash Verge</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Wrapping-Up"><span class="nav-number">6.</span> <span class="nav-text">Wrapping Up</span></a></li></ol></div>
           <div class="post-sidebar-wechat motion-element">
             <img
               class="post-sidebar-wechat-image"
