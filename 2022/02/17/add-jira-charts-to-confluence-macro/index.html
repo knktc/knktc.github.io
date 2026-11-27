@@ -20,24 +20,26 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="Add Jira dashboard gadgets such as burndown charts to Confluence by registering them as external gadgets.">
+  <meta name="description" content="最近在confluence中搞周报，希望能把Jira中的燃尽图在confluence页面中展示出来。但confluence自带的宏中却没有相关的图表可以用，只好查了下，发现其实官方支持把jira面板中的小工具作为confluence的宏来使用。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Use Jira Charts Inside Confluence">
+<meta property="og:title" content="在Confluence中使用Jira的图表">
 <meta property="og:url" content="https://knktc.com/2022/02/17/add-jira-charts-to-confluence-macro/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="Add Jira dashboard gadgets such as burndown charts to Confluence by registering them as external gadgets.">
+<meta property="og:description" content="最近在confluence中搞周报，希望能把Jira中的燃尽图在confluence页面中展示出来。但confluence自带的宏中却没有相关的图表可以用，只好查了下，发现其实官方支持把jira面板中的小工具作为confluence的宏来使用。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://s4.ax1x.com/2022/02/17/HIqk0P.png">
 <meta property="og:image" content="https://s4.ax1x.com/2022/02/17/HIqATf.md.png">
 <meta property="og:image" content="https://s4.ax1x.com/2022/02/17/HIqZtS.md.png">
 <meta property="og:image" content="https://s4.ax1x.com/2022/02/17/HIqVk8.md.png">
 <meta property="article:published_time" content="2022-02-17T14:56:53.000Z">
-<meta property="article:modified_time" content="2026-04-29T01:36:04.080Z">
+<meta property="article:modified_time" content="2022-02-17T15:13:38.000Z">
 <meta property="article:author" content="knktc">
-<meta property="article:tag" content="confluence">
 <meta property="article:tag" content="jira">
+<meta property="article:tag" content="confluence">
 <meta property="article:tag" content="wiki">
 <meta property="article:tag" content="macro">
+<meta property="article:tag" content="宏">
+<meta property="article:tag" content="图表">
 <meta property="article:tag" content="gadgets">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://s4.ax1x.com/2022/02/17/HIqk0P.png">
@@ -58,7 +60,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2022&#x2F;02&#x2F;17&#x2F;add-jira-charts-to-confluence-macro&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2022&#x2F;02&#x2F;17&#x2F;add-jira-charts-to-confluence-macro&#x2F;">
 
-  <title>Use Jira Charts Inside Confluence | knktc的杂乱空间</title>
+  <title>在Confluence中使用Jira的图表 | knktc的杂乱空间</title>
   
 
 
@@ -189,7 +191,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Use Jira Charts Inside Confluence
+          在Confluence中使用Jira的图表
         </h1>
 
         <div class="post-meta">
@@ -198,19 +200,12 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
+              
 
-              <time title="创建时间：2022-02-17 22:56:53" itemprop="dateCreated datePublished" datetime="2022-02-17T22:56:53+08:00">2022-02-17</time>
+              <time title="创建时间：2022-02-17 22:56:53 / 修改时间：23:13:38" itemprop="dateCreated datePublished" datetime="2022-02-17T22:56:53+08:00">2022-02-17</time>
             </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:36:04" itemprop="dateModified" datetime="2026-04-29T09:36:04+08:00">2026-04-29</time>
-              </span>
 
           
-            <div class="post-description">Add Jira dashboard gadgets such as burndown charts to Confluence by registering them as external gadgets.</div>
 
         </div>
       </header>
@@ -221,22 +216,24 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>I recently wanted to build a weekly report in Confluence and embed a Jira burndown chart directly into the page. Confluence’s built-in macros did not include the chart I needed, so I looked into it and found that Atlassian actually supports using Jira dashboard gadgets as Confluence macros.</p>
+        <p>最近在confluence中搞周报，希望能把Jira中的燃尽图在confluence页面中展示出来。但confluence自带的宏中却没有相关的图表可以用，只好查了下，发现其实官方支持把jira面板中的小工具作为confluence的宏来使用。</p>
 <span id="more"></span>
 
-<p>Since Jira dashboards can already display a burndown chart, the idea is to make that same gadget available in Confluence.</p>
-<p>First, open the Jira home page. If you already have a dashboard, there should be an “Add gadget” button somewhere near the top right:</p>
-<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/HIqk0P"><img src="https://s4.ax1x.com/2022/02/17/HIqk0P.png" alt="Jira add gadget"></a></p>
-<p>After clicking it, a gadget dialog will appear. Choose the gadget you want, click “View XML”, and copy the XML URL:</p>
-<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/HIqATf"><img src="https://s4.ax1x.com/2022/02/17/HIqATf.md.png" alt="Copy gadget XML URL"></a></p>
-<p>Next, log in to Confluence as an administrator and open the site administration page. Under the “External Gadgets” section, on the gadget specification tab, paste the XML URL you copied and click “Add”:</p>
-<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/HIqZtS"><img src="https://s4.ax1x.com/2022/02/17/HIqZtS.md.png" alt="Add external gadget in Confluence"></a></p>
-<p>After that, when you add a macro to a Confluence page, you should see the registered gadgets in the macro picker. At that point you can insert the same gadget that exists on the Jira dashboard:</p>
-<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/HIqVk8"><img src="https://s4.ax1x.com/2022/02/17/HIqVk8.md.png" alt="Use Jira gadget as a macro"></a></p>
-<p>One thing to note is that these gadgets are implemented with iframes, so in practice users usually need Confluence and Jira authentication to be connected properly, typically through OAuth or a similar integration.</p>
-<p>Reference:</p>
+
+
+<p>因为jira面板中可以添加一个燃尽图的图表，所以可以尝试把这个图表也让confluence给用上。</p>
+<p>首先进入jira的首页，如果有一个面板的话，可以在面板的右上角看到“添加小程序”按钮(也可能是别的字样，总之官方汉化是比较烂的~ )：</p>
+<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/HIqk0P"><img src="https://s4.ax1x.com/2022/02/17/HIqk0P.png" alt="HIqk0P.png"></a></p>
+<p>点击后将会弹出“添加小程序”弹窗，此时可以选择需要的小程序，然后点击“显示XML链接”，选择复制下这个xml的URL：</p>
+<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/HIqATf"><img src="https://s4.ax1x.com/2022/02/17/HIqATf.md.png" alt="HIqATf.md.png"></a></p>
+<p>此时用管理员账号进入confluence的站点管理界面，在“外部小工具”页面的“小工具规范”标签页下，贴入刚才获取的URL地址，然后点击“添加”按钮，就可以添加一个小工具了(这里的翻译又变成小工具了~)：</p>
+<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/HIqZtS"><img src="https://s4.ax1x.com/2022/02/17/HIqZtS.md.png" alt="HIqZtS.md.png"></a></p>
+<p>然后在confluence的页面中添加一个宏，此时在宏选择器中的扩展内容部分就可以看到这些添加的小程序了，可以看到现在可以添加和jira面板一样的小程序了：</p>
+<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/HIqVk8"><img src="https://s4.ax1x.com/2022/02/17/HIqVk8.md.png" alt="HIqVk8.md.png"></a></p>
+<p>注意，这些小程序都是基于iframe来实现的，所以使用的时候其实要求用户在confluence和jira两边的可以通过oauth来打通的。</p>
+<p>参考：</p>
 <ul>
-<li><a target="_blank" rel="noopener" href="https://confluence.atlassian.com/doc/registering-external-gadgets-204050482.html">Atlassian official documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://confluence.atlassian.com/doc/registering-external-gadgets-204050482.html">Atlassian官方的文档</a></li>
 </ul>
 
     </div>
@@ -284,7 +281,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2022/02/17/add-jira-charts-to-confluence-macro/" title="Use Jira Charts Inside Confluence">https://knktc.com/2022/02/17/add-jira-charts-to-confluence-macro/</a>
+    <a href="https://knktc.com/2022/02/17/add-jira-charts-to-confluence-macro/" title="在Confluence中使用Jira的图表">https://knktc.com/2022/02/17/add-jira-charts-to-confluence-macro/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -314,10 +311,12 @@
 
       <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/confluence/" rel="tag"># confluence</a>
               <a href="/tags/jira/" rel="tag"># jira</a>
+              <a href="/tags/confluence/" rel="tag"># confluence</a>
               <a href="/tags/wiki/" rel="tag"># wiki</a>
               <a href="/tags/macro/" rel="tag"># macro</a>
+              <a href="/tags/%E5%AE%8F/" rel="tag"># 宏</a>
+              <a href="/tags/%E5%9B%BE%E8%A1%A8/" rel="tag"># 图表</a>
               <a href="/tags/gadgets/" rel="tag"># gadgets</a>
           </div>
 
@@ -327,12 +326,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2022/02/09/shorten-prompt-ps1-of-poetry-env/" rel="prev" title="Shorten Poetry Virtualenv Prompt Prefix">
-      <i class="fa fa-chevron-left"></i> Shorten Poetry Virtualenv Prompt Prefix
+    <a href="/2022/02/09/shorten-prompt-ps1-of-poetry-env/" rel="prev" title="缩短poetry虚拟环境的命令行提示符前缀">
+      <i class="fa fa-chevron-left"></i> 缩短poetry虚拟环境的命令行提示符前缀
     </a></div>
       <div class="post-nav-item">
-    <a href="/2022/02/26/nginx-etag-different-in-2-nodes/" rel="next" title="Fix Different ETags for the Same Static File Across Nginx Nodes">
-      Fix Different ETags for the Same Static File Across Nginx Nodes <i class="fa fa-chevron-right"></i>
+    <a href="/2022/02/26/nginx-etag-different-in-2-nodes/" rel="next" title="解决Nginx多节点上相同静态文件的etag不同的问题">
+      解决Nginx多节点上相同静态文件的etag不同的问题 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -417,12 +416,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

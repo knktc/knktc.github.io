@@ -20,24 +20,28 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="A practical walkthrough for issuing and renewing Let&#39;s Encrypt certificates on Ubuntu with Certbot, Cloudflare DNS, and Nginx.">
+  <meta name="description" content="用Certbot来自动生成Let’s Encrypt证书这件事儿，虽然官方和网上已经有了很详实的文档了，但是我还是想自己记录下，留作以后备查吧。 本文用的操作系统是ubuntu 20.04，DNS的话用的是Cloudflare的服务，web服务使用nginx来提供。然后，按照以下步骤进行就可以了。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Automating HTTPS certificates with Certbot on Ubuntu, Cloudflare, and Nginx">
+<meta property="og:title" content="使用Certbot自动化生成https证书(ubuntu系统+cloudflare+nginx)">
 <meta property="og:url" content="https://knktc.com/2022/06/16/certbot-on-ubuntu-cheatsheet/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="A practical walkthrough for issuing and renewing Let&#39;s Encrypt certificates on Ubuntu with Certbot, Cloudflare DNS, and Nginx.">
+<meta property="og:description" content="用Certbot来自动生成Let’s Encrypt证书这件事儿，虽然官方和网上已经有了很详实的文档了，但是我还是想自己记录下，留作以后备查吧。 本文用的操作系统是ubuntu 20.04，DNS的话用的是Cloudflare的服务，web服务使用nginx来提供。然后，按照以下步骤进行就可以了。">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://s1.ax1x.com/2022/06/16/XHvupd.png">
+<meta property="og:image" content="https://s1.ax1x.com/2022/06/16/XHvmfH.png">
+<meta property="og:image" content="https://s1.ax1x.com/2022/06/16/XHvete.png">
 <meta property="article:published_time" content="2022-06-16T13:45:36.000Z">
-<meta property="article:modified_time" content="2026-04-22T02:02:38.195Z">
+<meta property="article:modified_time" content="2022-06-16T14:21:53.000Z">
 <meta property="article:author" content="knktc">
+<meta property="article:tag" content="certbot">
 <meta property="article:tag" content="ubuntu">
 <meta property="article:tag" content="ssl">
 <meta property="article:tag" content="https">
-<meta property="article:tag" content="nginx">
-<meta property="article:tag" content="certbot">
 <meta property="article:tag" content="letsencrypt">
 <meta property="article:tag" content="cloudflare">
+<meta property="article:tag" content="nginx">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://s1.ax1x.com/2022/06/16/XHvupd.png">
 
 <link rel="canonical" href="https://knktc.com/2022/06/16/certbot-on-ubuntu-cheatsheet/">
 
@@ -55,7 +59,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2022&#x2F;06&#x2F;16&#x2F;certbot-on-ubuntu-cheatsheet&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2022&#x2F;06&#x2F;16&#x2F;certbot-on-ubuntu-cheatsheet&#x2F;">
 
-  <title>Automating HTTPS certificates with Certbot on Ubuntu, Cloudflare, and Nginx | knktc的杂乱空间</title>
+  <title>使用Certbot自动化生成https证书(ubuntu系统+cloudflare+nginx) | knktc的杂乱空间</title>
   
 
 
@@ -186,7 +190,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Automating HTTPS certificates with Certbot on Ubuntu, Cloudflare, and Nginx
+          使用Certbot自动化生成https证书(ubuntu系统+cloudflare+nginx)
         </h1>
 
         <div class="post-meta">
@@ -195,19 +199,12 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
+              
 
-              <time title="创建时间：2022-06-16 21:45:36" itemprop="dateCreated datePublished" datetime="2022-06-16T21:45:36+08:00">2022-06-16</time>
+              <time title="创建时间：2022-06-16 21:45:36 / 修改时间：22:21:53" itemprop="dateCreated datePublished" datetime="2022-06-16T21:45:36+08:00">2022-06-16</time>
             </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-22 10:02:38" itemprop="dateModified" datetime="2026-04-22T10:02:38+08:00">2026-04-22</time>
-              </span>
 
           
-            <div class="post-description">A practical walkthrough for issuing and renewing Let's Encrypt certificates on Ubuntu with Certbot, Cloudflare DNS, and Nginx.</div>
 
         </div>
       </header>
@@ -218,52 +215,56 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>There is already plenty of documentation online for generating Let’s Encrypt certificates with Certbot, but I still wanted to keep my own notes here for future reference.</p>
-<p>In this setup, the operating system is Ubuntu 20.04, DNS is managed with Cloudflare, and Nginx is used as the web server.</p>
-<p>Following the steps below is enough to get it working.</p>
+        <p>用Certbot来自动生成Let’s Encrypt证书这件事儿，虽然官方和网上已经有了很详实的文档了，但是我还是想自己记录下，留作以后备查吧。</p>
+<p>本文用的操作系统是ubuntu 20.04，DNS的话用的是Cloudflare的服务，web服务使用nginx来提供。然后，按照以下步骤进行就可以了。</p>
 <span id="more"></span>
 
-<h2 id="Install-Certbot"><a href="#Install-Certbot" class="headerlink" title="Install Certbot"></a>Install Certbot</h2><p>You can install it with the following commands. In some environments, <code>snap install</code> can be slow and may need to be retried once or twice:</p>
+
+
+<h2 id="安装Certbot"><a href="#安装Certbot" class="headerlink" title="安装Certbot"></a>安装Certbot</h2><p>用以下命令安装就可以了，某些时候snap install的时候可能比较慢，有时候还可能需要重试几次：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">apt install snapd</span><br><span class="line">snap install core</span><br><span class="line">snap refresh core</span><br><span class="line">snap install --classic certbot</span><br></pre></td></tr></table></figure>
 
-<p>After installation, run <code>certbot --version</code>. If it prints a version number, the installation is successful.</p>
-<h2 id="Install-the-Cloudflare-plugin"><a href="#Install-the-Cloudflare-plugin" class="headerlink" title="Install the Cloudflare plugin"></a>Install the Cloudflare plugin</h2><p>To renew certificates automatically, you also need the plugin for your DNS provider. Since I use Cloudflare for DNS, I installed the Cloudflare plugin like this:</p>
+<p>安装完成后，运行下<code>certbot --version</code>命令，如果有版本号输出，就表明安装成功了。</p>
+<h2 id="安装Cloudflare插件"><a href="#安装Cloudflare插件" class="headerlink" title="安装Cloudflare插件"></a>安装Cloudflare插件</h2><p>为了实现自动化地续签证书，需要安装下对应DNS服务商的插件才可以。我使用Cloudflare来做DNS解析，所以可以使用以下的命令来安装Cloudflare插件：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">snap set certbot trust-plugin-with-root=ok</span><br><span class="line"></span><br><span class="line">snap install certbot-dns-cloudflare</span><br></pre></td></tr></table></figure>
 
-<h2 id="Create-a-Cloudflare-API-token"><a href="#Create-a-Cloudflare-API-token" class="headerlink" title="Create a Cloudflare API token"></a>Create a Cloudflare API token</h2><p>To use the Cloudflare plugin, first log in to Cloudflare and create an API token that is only allowed to manage DNS records.</p>
-<p>You can create it here after signing in:</p>
-<p><a target="_blank" rel="noopener" href="https://dash.cloudflare.com/profile/api-tokens">https://dash.cloudflare.com/profile/api-tokens</a></p>
-<p>Once the token is created, save it somewhere safe and then create the Certbot credentials file:</p>
+
+
+<h2 id="设置Cloudflare-API令牌"><a href="#设置Cloudflare-API令牌" class="headerlink" title="设置Cloudflare API令牌"></a>设置Cloudflare API令牌</h2><p>要使用Cloudflare插件，需要先登录到Cloudflare控制台来生成一个仅可操作DNS解析的API 令牌。可在登录Cloudflare后，跳转到这个地址来进行创建：<a href="">https://dash.cloudflare.com/profile/api-tokens</a></p>
+<p>以下是操作过程的简单演示：</p>
+<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/XHvupd"><img src="https://s1.ax1x.com/2022/06/16/XHvupd.png" alt="XHvupd.png"></a></p>
+<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/XHvmfH"><img src="https://s1.ax1x.com/2022/06/16/XHvmfH.png" alt="XHvmfH.png"></a></p>
+<p><a target="_blank" rel="noopener" href="https://imgtu.com/i/XHvete"><img src="https://s1.ax1x.com/2022/06/16/XHvete.png" alt="XHvete.png"></a></p>
+<p>创建完成后记得将出现的令牌复制下来。然后使用以下命令来创建配置文件：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">mkdir -p ~/.secrets/certbot</span><br><span class="line"></span><br><span class="line">vim ~/.secrets/certbot/cloudflare.ini</span><br></pre></td></tr></table></figure>
 
-<p>The file should contain:</p>
-<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">dns_cloudflare_api_token</span> = YOUR_API_TOKEN</span><br></pre></td></tr></table></figure>
+<p>填入如下格式的配置就可以了：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dns_cloudflare_api_token &#x3D; 刚才获取到的API令牌</span><br></pre></td></tr></table></figure>
 
-<p>After saving it, tighten the file permissions. Otherwise Certbot will warn that the credentials file is insecure:</p>
+<p>编辑完成后，可以修改下这个文件的权限，否则执行certbot命令时会报一个警告说文件权限不安全：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">chmod 600 ~/.secrets/certbot/cloudflare.ini</span><br></pre></td></tr></table></figure>
 
-<h2 id="Request-the-certificate"><a href="#Request-the-certificate" class="headerlink" title="Request the certificate"></a>Request the certificate</h2><p>Now you can generate the certificate Nginx will use:</p>
+<h2 id="获取证书"><a href="#获取证书" class="headerlink" title="获取证书"></a>获取证书</h2><p>现在通过运行以下的命令就可以生成nginx所需的证书了：</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">certbot certonly \</span><br><span class="line">  --dns-cloudflare \</span><br><span class="line">  --dns-cloudflare-credentials ~/.secrets/certbot/cloudflare.ini \</span><br><span class="line">  --dns-cloudflare-propagation-seconds 60 \</span><br><span class="line">  -d knktc.com</span><br></pre></td></tr></table></figure>
 
-<p>Note the use of <code>--dns-cloudflare-propagation-seconds 60</code>. I increased the wait time to 60 seconds because the default 10 seconds sometimes caused validation failures.</p>
-<p>The issued certificate and private key will be placed under:</p>
-<p><code>/etc/letsencrypt/live/YOUR_HOST/</code></p>
-<p>For reference, here is a related Nginx configuration snippet:</p>
-<figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="attribute">listen</span> <span class="number">443</span> ssl http2;</span><br><span class="line"><span class="attribute">server_name</span> knktc.com;</span><br><span class="line"><span class="attribute">ssl_certificate</span> /etc/letsencrypt/live/knktc.com/fullchain.pem; <span class="comment"># managed by Certbot</span></span><br><span class="line"><span class="attribute">ssl_certificate_key</span> /etc/letsencrypt/live/knktc.com/privkey.pem; <span class="comment"># managed by Certbot</span></span><br><span class="line"></span><br><span class="line"><span class="attribute">ssl_protocols</span>       TLSv1 TLSv1.<span class="number">1</span> TLSv1.<span class="number">2</span>;</span><br><span class="line"><span class="attribute">ssl_ciphers</span>         HIGH:!aNULL:!MD5;</span><br><span class="line"><span class="attribute">keepalive_timeout</span>   <span class="number">70</span>;</span><br><span class="line"><span class="attribute">ssl_session_timeout</span>  <span class="number">5m</span>;</span><br></pre></td></tr></table></figure>
+<p>注意，这里用了<code>--dns-cloudflare-propagation-seconds 60</code>把等待时间延长到了60秒，否则默认的10秒有些时候会导致校验失败。</p>
+<p>生成的证书和私钥会放到/etc/letsencrypt/live/YOUR_HOST目录下。</p>
+<p>贴一段nginx相关配置，备查：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">listen 443 ssl http2;</span><br><span class="line">server_name knktc.com;</span><br><span class="line">ssl_certificate /etc/letsencrypt/live/knktc.com/fullchain.pem; # managed by Certbot</span><br><span class="line">ssl_certificate_key /etc/letsencrypt/live/knktc.com/privkey.pem; # managed by Certbot</span><br><span class="line"></span><br><span class="line">ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;</span><br><span class="line">ssl_ciphers         HIGH:!aNULL:!MD5;</span><br><span class="line">keepalive_timeout   70;</span><br><span class="line">ssl_session_timeout  5m;</span><br></pre></td></tr></table></figure>
 
-<h2 id="Scheduled-renewal"><a href="#Scheduled-renewal" class="headerlink" title="Scheduled renewal"></a>Scheduled renewal</h2><p>You can verify whether Certbot’s scheduled renewal task has been added successfully with:</p>
-<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl list-timers</span><br></pre></td></tr></table></figure>
+<h2 id="定时任务"><a href="#定时任务" class="headerlink" title="定时任务"></a>定时任务</h2><p>通过以下命令可以查看certbot的定时任务是否添加成功了：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl list-timers</span><br></pre></td></tr></table></figure>
 
-<p>If you want Nginx to reload automatically whenever a new certificate is issued, add a renewal hook script:</p>
-<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vim /etc/letsencrypt/renewal-hooks/post/reload-nginx</span><br></pre></td></tr></table></figure>
+<p>如果要在每次生成新的证书后自动reload下nginx，可以加个hook脚本：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vim &#x2F;etc&#x2F;letsencrypt&#x2F;renewal-hooks&#x2F;post&#x2F;reload-nginx</span><br></pre></td></tr></table></figure>
 
-<p>Put the following into the file:</p>
-<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#</span><span class="bash">!/bin/sh</span></span><br><span class="line"></span><br><span class="line">systemctl reload nginx</span><br></pre></td></tr></table></figure>
+<p>加入以下的脚本：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">#!&#x2F;bin&#x2F;sh</span><br><span class="line"></span><br><span class="line">systemctl reload nginx</span><br></pre></td></tr></table></figure>
 
-<p>Then make it executable:</p>
-<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">chmod +x /etc/letsencrypt/renewal-hooks/post/reload-nginx</span><br></pre></td></tr></table></figure>
+<p>然后给这个脚本文件加上权限：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">chmod +x &#x2F;etc&#x2F;letsencrypt&#x2F;renewal-hooks&#x2F;post&#x2F;reload-nginx</span><br></pre></td></tr></table></figure>
 
-<p>With that in place, Nginx will automatically reload after every successful certificate renewal.</p>
+<p>这样的话，每次生成新的证书后，就会自动reload下nginx让新的证书生效了。</p>
 
     </div>
 
@@ -310,7 +311,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2022/06/16/certbot-on-ubuntu-cheatsheet/" title="Automating HTTPS certificates with Certbot on Ubuntu, Cloudflare, and Nginx">https://knktc.com/2022/06/16/certbot-on-ubuntu-cheatsheet/</a>
+    <a href="https://knktc.com/2022/06/16/certbot-on-ubuntu-cheatsheet/" title="使用Certbot自动化生成https证书(ubuntu系统+cloudflare+nginx)">https://knktc.com/2022/06/16/certbot-on-ubuntu-cheatsheet/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -340,13 +341,13 @@
 
       <footer class="post-footer">
           <div class="post-tags">
+              <a href="/tags/certbot/" rel="tag"># certbot</a>
               <a href="/tags/ubuntu/" rel="tag"># ubuntu</a>
               <a href="/tags/ssl/" rel="tag"># ssl</a>
               <a href="/tags/https/" rel="tag"># https</a>
-              <a href="/tags/nginx/" rel="tag"># nginx</a>
-              <a href="/tags/certbot/" rel="tag"># certbot</a>
               <a href="/tags/letsencrypt/" rel="tag"># letsencrypt</a>
               <a href="/tags/cloudflare/" rel="tag"># cloudflare</a>
+              <a href="/tags/nginx/" rel="tag"># nginx</a>
           </div>
 
         
@@ -355,12 +356,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2022/04/22/set-mirror-when-installing-poerty/" rel="prev" title="Using a mirror to speed up Poetry installation">
-      <i class="fa fa-chevron-left"></i> Using a mirror to speed up Poetry installation
+    <a href="/2022/04/22/set-mirror-when-installing-poerty/" rel="prev" title="使用镜像来加快Poetry的安装">
+      <i class="fa fa-chevron-left"></i> 使用镜像来加快Poetry的安装
     </a></div>
       <div class="post-nav-item">
-    <a href="/2022/08/10/nginx-not-found-log-off/" rel="next" title="Ignore 404 not found logs in Nginx">
-      Ignore 404 not found logs in Nginx <i class="fa fa-chevron-right"></i>
+    <a href="/2022/08/10/nginx-not-found-log-off/" rel="next" title="Nginx忽略404错误日志">
+      Nginx忽略404错误日志 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -420,7 +421,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Install-Certbot"><span class="nav-number">1.</span> <span class="nav-text">Install Certbot</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Install-the-Cloudflare-plugin"><span class="nav-number">2.</span> <span class="nav-text">Install the Cloudflare plugin</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Create-a-Cloudflare-API-token"><span class="nav-number">3.</span> <span class="nav-text">Create a Cloudflare API token</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Request-the-certificate"><span class="nav-number">4.</span> <span class="nav-text">Request the certificate</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Scheduled-renewal"><span class="nav-number">5.</span> <span class="nav-text">Scheduled renewal</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%85Certbot"><span class="nav-number">1.</span> <span class="nav-text">安装Certbot</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%85Cloudflare%E6%8F%92%E4%BB%B6"><span class="nav-number">2.</span> <span class="nav-text">安装Cloudflare插件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%BE%E7%BD%AECloudflare-API%E4%BB%A4%E7%89%8C"><span class="nav-number">3.</span> <span class="nav-text">设置Cloudflare API令牌</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%8E%B7%E5%8F%96%E8%AF%81%E4%B9%A6"><span class="nav-number">4.</span> <span class="nav-text">获取证书</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1"><span class="nav-number">5.</span> <span class="nav-text">定时任务</span></a></li></ol></div>
           <div class="post-sidebar-wechat motion-element">
             <img
               class="post-sidebar-wechat-image"
@@ -446,12 +447,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

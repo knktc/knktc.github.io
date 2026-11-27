@@ -20,19 +20,19 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="A simple Dockerfile for installing Headless Chrome on Ubuntu 20.04, with notes about mirrors, timezone prompts, and font support.">
+  <meta name="description" content="最近用Headless Chrome浏览器配合Selenium搞了下前端项目的测试，效果还可以，在Jenkins部署代码后引入测试，起码保障了前端部署后的可用性。这篇文档放上在Ubuntu 20.04环境下安装无头Chrome浏览器的Dockerfile，便于以后查询。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Install Headless Chrome with Docker">
+<meta property="og:title" content="用Docker安装Headless Chrome">
 <meta property="og:url" content="https://knktc.com/2022/02/05/install-headless-chrome-in-docker/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="A simple Dockerfile for installing Headless Chrome on Ubuntu 20.04, with notes about mirrors, timezone prompts, and font support.">
+<meta property="og:description" content="最近用Headless Chrome浏览器配合Selenium搞了下前端项目的测试，效果还可以，在Jenkins部署代码后引入测试，起码保障了前端部署后的可用性。这篇文档放上在Ubuntu 20.04环境下安装无头Chrome浏览器的Dockerfile，便于以后查询。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-02-05T13:35:59.000Z">
-<meta property="article:modified_time" content="2026-04-29T01:04:56.833Z">
+<meta property="article:modified_time" content="2022-02-05T14:14:31.000Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="chrome">
-<meta property="article:tag" content="docker">
 <meta property="article:tag" content="ubuntu">
+<meta property="article:tag" content="docker">
 <meta property="article:tag" content="headless">
 <meta name="twitter:card" content="summary">
 
@@ -52,7 +52,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2022&#x2F;02&#x2F;05&#x2F;install-headless-chrome-in-docker&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2022&#x2F;02&#x2F;05&#x2F;install-headless-chrome-in-docker&#x2F;">
 
-  <title>Install Headless Chrome with Docker | knktc的杂乱空间</title>
+  <title>用Docker安装Headless Chrome | knktc的杂乱空间</title>
   
 
 
@@ -183,7 +183,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Install Headless Chrome with Docker
+          用Docker安装Headless Chrome
         </h1>
 
         <div class="post-meta">
@@ -192,19 +192,12 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
+              
 
-              <time title="创建时间：2022-02-05 21:35:59" itemprop="dateCreated datePublished" datetime="2022-02-05T21:35:59+08:00">2022-02-05</time>
+              <time title="创建时间：2022-02-05 21:35:59 / 修改时间：22:14:31" itemprop="dateCreated datePublished" datetime="2022-02-05T21:35:59+08:00">2022-02-05</time>
             </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:04:56" itemprop="dateModified" datetime="2026-04-29T09:04:56+08:00">2026-04-29</time>
-              </span>
 
           
-            <div class="post-description">A simple Dockerfile for installing Headless Chrome on Ubuntu 20.04, with notes about mirrors, timezone prompts, and font support.</div>
 
         </div>
       </header>
@@ -215,20 +208,23 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>I recently used Headless Chrome together with Selenium to test a frontend project. The results were pretty good, and adding the tests after Jenkins deployment gave at least some confidence that the frontend still worked after each release.</p>
-<p>This post records a Dockerfile for installing Headless Chrome on Ubuntu 20.04 so I can find it again later.</p>
+        <p>最近用Headless Chrome浏览器配合Selenium搞了下前端项目的测试，效果还可以，在Jenkins部署代码后引入测试，起码保障了前端部署后的可用性。这篇文档放上在Ubuntu 20.04环境下安装无头Chrome浏览器的Dockerfile，便于以后查询。</p>
 <span id="more"></span>
 
-<figure class="highlight dockerfile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">FROM</span> ubuntu:<span class="number">20.04</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">ARG</span> APT_MIRROR_HOST=mirrors.tuna.tsinghua.edu.cn</span><br><span class="line"><span class="keyword">ENV</span> DEBIAN_FRONTEND noninteractive</span><br><span class="line"></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> sed -i <span class="string">&quot;s/archive.ubuntu.com/<span class="variable">$&#123;APT_MIRROR_HOST&#125;</span>/g&quot;</span> /etc/apt/sources.list \</span></span><br><span class="line"><span class="bash">    &amp;&amp; sed -i <span class="string">&quot;s/security.ubuntu.com/<span class="variable">$&#123;APT_MIRROR_HOST&#125;</span>/g&quot;</span> /etc/apt/sources.list</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> apt update</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> apt install -y wget fonts-wqy-microhei</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> dpkg -i google-chrome-stable_current_amd64.deb;<span class="built_in">exit</span> 0</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> apt install -f -y</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> ln -fs /usr/share/zoneinfo/Asia/Shanghai /etc/localtime</span></span><br></pre></td></tr></table></figure>
 
-<p>Notes:</p>
+
+<p>Dockerfile内容如下：</p>
+<figure class="highlight dockerfile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">FROM</span> ubuntu:<span class="number">20.04</span></span><br><span class="line"> </span><br><span class="line"><span class="keyword">ARG</span> APT_MIRROR_HOST=mirrors.tuna.tsinghua.edu.cn</span><br><span class="line"><span class="keyword">ENV</span> DEBIAN_FRONTEND noninteractive</span><br><span class="line"> </span><br><span class="line"><span class="comment"># modify apt source list</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> sed -i <span class="string">&quot;s/archive.ubuntu.com/<span class="variable">$&#123;APT_MIRROR_HOST&#125;</span>/g&quot;</span> /etc/apt/sources.list \</span></span><br><span class="line"><span class="bash">    &amp;&amp; sed -i <span class="string">&quot;s/security.ubuntu.com/<span class="variable">$&#123;APT_MIRROR_HOST&#125;</span>/g&quot;</span> /etc/apt/sources.list</span></span><br><span class="line"> </span><br><span class="line"><span class="comment"># update source</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> apt update</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># install base tools</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> apt install -y wget fonts-wqy-microhei</span></span><br><span class="line"> </span><br><span class="line"><span class="comment"># download and install latest chrome</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> dpkg -i google-chrome-stable_current_amd64.deb;<span class="built_in">exit</span> 0</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> apt install -f -y</span></span><br><span class="line"> </span><br><span class="line"><span class="comment"># config timezone</span></span><br><span class="line"><span class="keyword">RUN</span><span class="bash"> ln -fs /usr/share/zoneinfo/Asia/Shanghai /etc/localtime</span></span><br></pre></td></tr></table></figure>
+
+
+
+<p>解释下其中的一些点：</p>
 <ul>
-<li>The APT mirror is switched to Tsinghua’s mirror to speed up dependency installation.</li>
-<li><code>DEBIAN_FRONTEND=noninteractive</code> is set because <code>tzdata</code> may otherwise prompt during installation and cause <code>docker build</code> to hang.</li>
-<li>Because of that non-interactive setting, the final timezone configuration is handled manually.</li>
-<li><code>fonts-wqy-microhei</code> is installed so Chinese text can render correctly, especially when exporting PDFs.</li>
-<li>Installing Chrome with <code>dpkg -i</code> is expected to fail at first because dependencies are missing, so the command ends with <code>exit 0</code>.</li>
-<li><code>apt install -f -y</code> is then used to repair dependencies and complete the installation.</li>
+<li>apt镜像换成了清华的源，安装依赖能快点；</li>
+<li>设定DEBIAN_FRONTEND为noninteractive，因为安装过程中会涉及到安装tzdata这个包，这个包会启动交互询问，最终导致docker build的时候就卡住了，所以需要提前设定下这个环境变量。但这样做的话，最后一步也就需要加了个设置时区的操作，手动来设置下时区；</li>
+<li>安装了下文泉驿的字体，虽然可能用不到，但可以解决导出pdf的时候中文无法显示的问题；</li>
+<li>安装chrome的时候先用 <strong>dpkg -i</strong> 命令安装了一次，肯定会失败，因为缺依赖，此时要用’exit 0’来结尾，防止build命令退出；</li>
+<li>用apt install -f -y尝试修复依赖，取巧，是可以安装成功的~</li>
 </ul>
 
     </div>
@@ -276,7 +272,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2022/02/05/install-headless-chrome-in-docker/" title="Install Headless Chrome with Docker">https://knktc.com/2022/02/05/install-headless-chrome-in-docker/</a>
+    <a href="https://knktc.com/2022/02/05/install-headless-chrome-in-docker/" title="用Docker安装Headless Chrome">https://knktc.com/2022/02/05/install-headless-chrome-in-docker/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -307,8 +303,8 @@
       <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/chrome/" rel="tag"># chrome</a>
-              <a href="/tags/docker/" rel="tag"># docker</a>
               <a href="/tags/ubuntu/" rel="tag"># ubuntu</a>
+              <a href="/tags/docker/" rel="tag"># docker</a>
               <a href="/tags/headless/" rel="tag"># headless</a>
           </div>
 
@@ -318,12 +314,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2021/12/22/yapi-change-user-role/" rel="prev" title="Change a YApi User Role Manually">
-      <i class="fa fa-chevron-left"></i> Change a YApi User Role Manually
+    <a href="/2021/12/22/yapi-change-user-role/" rel="prev" title="修改YApi的用户角色(添加管理员)">
+      <i class="fa fa-chevron-left"></i> 修改YApi的用户角色(添加管理员)
     </a></div>
       <div class="post-nav-item">
-    <a href="/2022/02/09/shorten-prompt-ps1-of-poetry-env/" rel="next" title="Shorten Poetry Virtualenv Prompt Prefix">
-      Shorten Poetry Virtualenv Prompt Prefix <i class="fa fa-chevron-right"></i>
+    <a href="/2022/02/09/shorten-prompt-ps1-of-poetry-env/" rel="next" title="缩短poetry虚拟环境的命令行提示符前缀">
+      缩短poetry虚拟环境的命令行提示符前缀 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -408,12 +404,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

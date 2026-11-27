@@ -162,6 +162,78 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://knktc.com/2017/11/13/celery-python-bad-password/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/sonic_avatar.png">
+      <meta itemprop="name" content="knktc">
+      <meta itemprop="description" content="关注linux,云计算,python，杂乱之地...">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="knktc的杂乱空间">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2017/11/13/celery-python-bad-password/" class="post-title-link" itemprop="url">解决celery中用户密码带有特殊字符的问题</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2017-11-13 16:43:49" itemprop="dateCreated datePublished" datetime="2017-11-13T16:43:49+08:00">2017-11-13</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
+              </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>由于某些原因，我们会在密码中加入一些特殊字符，如标点符号等，来加强密码的强度，当在rabbitmq中使用这类包含问号等特殊字符的密码时，celery却遇到了处理错误的问题。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2017/11/13/celery-python-bad-password/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="https://knktc.com/2017/04/19/fedora-no-network-docker-not-start/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -176,7 +248,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2017/04/19/fedora-no-network-docker-not-start/" class="post-title-link" itemprop="url">Fix Docker Not Starting on Fedora 25 Without a Network Connection</a>
+            <a href="/2017/04/19/fedora-no-network-docker-not-start/" class="post-title-link" itemprop="url">解决fedora 25无网情况下docker无法启动的问题</a>
         </h2>
 
         <div class="post-meta">
@@ -193,7 +265,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:04:56" itemprop="dateModified" datetime="2026-04-29T09:04:56+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -207,10 +279,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>On Fedora 25, Docker may fail to start offline because NetworkManager does not create resolv.conf unless a network is active.</p>
+          <p>由于fedora25默认使用network manager进行网络管理，在无网的情况下(没接网线、没连wifi的场景)就不会创建/etc/resolv.conf文件，而docker容器的dns解析又依赖于该文件，直接导致了这种情况下docker容器无法启动。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2017/04/19/fedora-no-network-docker-not-start/">
+              <a class="btn" href="/2017/04/19/fedora-no-network-docker-not-start/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -248,7 +320,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2016/06/10/elasticsearch-multiple-instances/" class="post-title-link" itemprop="url">Run Multiple Elasticsearch Instances on One Server</a>
+            <a href="/2016/06/10/elasticsearch-multiple-instances/" class="post-title-link" itemprop="url">ElasticSearch单机双实例的配置方法</a>
         </h2>
 
         <div class="post-meta">
@@ -265,7 +337,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:04:56" itemprop="dateModified" datetime="2026-04-29T09:04:56+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -279,10 +351,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>A practical guide for running two Elasticsearch instances on a single host by separating ports, paths, and per-instance config files.</p>
+          <p>从ElasticSearch官方的多份文档中可以看到，官方并不建议部署ES时为实例指定超过32GB的内存，但是现在内存的价格非常便宜，一台实体机服务器仅用32G内存显然是非常浪费的。所以我们要尝试在一个服务器上开多个ES实例，以便达到充分利用资源的目的。本文提供了一些ES单机双实例的配置要点，可扩展至单机多实例，供大家来实际参考。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2016/06/10/elasticsearch-multiple-instances/">
+              <a class="btn" href="/2016/06/10/elasticsearch-multiple-instances/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -320,7 +392,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2015/05/10/kibana-could-not-contact-elasticsearch/" class="post-title-link" itemprop="url">Fix "Could not contact Elasticsearch" in Kibana 3</a>
+            <a href="/2015/05/10/kibana-could-not-contact-elasticsearch/" class="post-title-link" itemprop="url">Kibana 3无法连接到elasticsearch</a>
         </h2>
 
         <div class="post-meta">
@@ -337,7 +409,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:04:56" itemprop="dateModified" datetime="2026-04-29T09:04:56+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -351,10 +423,14 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>If Kibana 3 cannot connect to Elasticsearch even though the port is open, the real issue may be missing CORS headers.</p>
+          <p>最近准备升级下使用了很久的ELK组合，将kibana从3代升级到4代，将elasticsearch从1.3升级到1.5。升级完了一看，Kibana 4现在问题真的很多啊，功能是强大了，但是易用性也下降了，而且也不兼容Kibana 3的配置数据。没辙，只能把Kibana 4给降级回去。但是一降级，却发现Kibana不好使了，页面一直显示</p>
+<blockquote>
+<p>“Error Could not contact Elasticsearch at <a target="_blank" rel="noopener" href="http://elasticsearch.host:9200/">http://elasticsearch.host:9200</a>. Please ensure that Elasticsearch is reachable from your system.”</p>
+</blockquote>
+<p>Kibana不明原因地连接不到elasticsearch了。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2015/05/10/kibana-could-not-contact-elasticsearch/">
+              <a class="btn" href="/2015/05/10/kibana-could-not-contact-elasticsearch/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -392,7 +468,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2015/02/21/pg_dump-password/" class="post-title-link" itemprop="url">Run pg_dump Without Entering a Password</a>
+            <a href="/2015/02/21/pg_dump-password/" class="post-title-link" itemprop="url">pg_dump命令不输入密码</a>
         </h2>
 
         <div class="post-meta">
@@ -409,7 +485,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:47:51" itemprop="dateModified" datetime="2026-04-29T08:47:51+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -423,15 +499,17 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>Two simple ways to avoid interactive password prompts when running pg_dump in scripts or cron jobs.</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2015/02/21/pg_dump-password/">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
+          <p>最近需要写个简单的脚本进行Postgresql数据库的定时备份，这才发现pg_dump命令必须交互式地输入密码。于是开始在网上找下解决方案，找到了以下两种方案：</p>
+<p>1.使用export命令设置环境变量，将数据库密码赋值给PGPASSWORD</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">export PGPASSWORD&#x3D;&quot;$put_here_the_password&quot;</span><br></pre></td></tr></table></figure>
+
+<p>2.在用户主目录下创建一个.pgpass文件，将数据库用户名密码信息配置写入其中</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">localhost:5432:mydbname:postgres:mypass</span><br></pre></td></tr></table></figure>
+<p>随后将该文件设置权限为600即可（否则可能不会生效）。</p>
+<p>使用以上两种方法，都可以让需要使用密码的命令不再需要交互式地输入密码。</p>
+<p>参考：</p>
+<p><a target="_blank" rel="noopener" href="http://www.postgresql.org/docs/current/static/libpq-pgpass.html">http://www.postgresql.org/docs/current/static/libpq-pgpass.html</a></p>
+
       
     </div>
 
@@ -464,7 +542,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/11/23/udf-hiveserver2-cloudera-manager-aux-jars/" class="post-title-link" itemprop="url">Configure HiveServer2 to Use a UDF in Cloudera Manager</a>
+            <a href="/2014/11/23/udf-hiveserver2-cloudera-manager-aux-jars/" class="post-title-link" itemprop="url">Cloudera Manager配置hiveserver2使用udf</a>
         </h2>
 
         <div class="post-meta">
@@ -481,7 +559,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 10:01:23" itemprop="dateModified" datetime="2026-04-29T10:01:23+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -495,10 +573,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>To use a custom UDF through HiveServer2 on CDH4, add the jar directory to both hive.aux.jars.path and HIVE_AUX_JARS_PATH.</p>
+          <p>hiveserver2为hive的调用提供了很多的便利，但遗憾的是hiveserver2并没有提供什么便利的方法来直接使用我们编写的udf，对此如果使用hiveserver2来调用udf前，我们需要先进行一些配置。本文中的配置方法适合于使用CDH4的用户。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/11/23/udf-hiveserver2-cloudera-manager-aux-jars/">
+              <a class="btn" href="/2014/11/23/udf-hiveserver2-cloudera-manager-aux-jars/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -536,7 +614,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/08/31/powershell-parallel-script/" class="post-title-link" itemprop="url">A Simple PowerShell Script for Parallel Tasks</a>
+            <a href="/2014/08/31/powershell-parallel-script/" class="post-title-link" itemprop="url">Powershell:简单实现并行任务的脚本</a>
         </h2>
 
         <div class="post-meta">
@@ -553,7 +631,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:58:35" itemprop="dateModified" datetime="2026-04-29T09:58:35+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -567,10 +645,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>Use Start-Job and a small polling loop to run a limited number of PowerShell tasks in parallel instead of one by one.</p>
+          <p>近期需要向上千台服务器安装程序，发送命令，虽然已经将这些服务器分了几十个组，并在每一组中选择一台安装批量部署程序作为中心节点，向该组内服务器发送文件或命令，但我在本地用传统的方式串行地向各组的中心节点发送命令并等待返回结果，仍然浪费了不少时间。看起来，部署规模大了，使用串行实在是有些忙不过来了。于是我开始尝试powershell的并行任务实现方法。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/08/31/powershell-parallel-script/">
+              <a class="btn" href="/2014/08/31/powershell-parallel-script/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -608,7 +686,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/08/16/docker-use-dnsmasq-as-hosts/" class="post-title-link" itemprop="url">Use dnsmasq Instead of /etc/hosts Inside Docker</a>
+            <a href="/2014/08/16/docker-use-dnsmasq-as-hosts/" class="post-title-link" itemprop="url">Docker使用dnsmasq替代/etc/hosts解析</a>
         </h2>
 
         <div class="post-meta">
@@ -625,7 +703,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:41:14" itemprop="dateModified" datetime="2026-04-29T09:41:14+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -639,10 +717,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>Since Docker containers do not let you manage /etc/hosts freely, running dnsmasq locally can provide custom host resolution instead.</p>
+          <p>docker目前没有办法直接修改容器中的/etc/hosts文件，如果要修改就会报出权限不足的警告，对此引发了很多的讨论。目前来看，要想彻底解决这个问题，只有等官方未来的解决方案了，但是目前我们可以用dnsmasq来解决本地的解析问题。    </p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/08/16/docker-use-dnsmasq-as-hosts/">
+              <a class="btn" href="/2014/08/16/docker-use-dnsmasq-as-hosts/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -680,7 +758,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/08/09/docker-registry-install/" class="post-title-link" itemprop="url">Build Your Own Docker Registry</a>
+            <a href="/2014/08/09/docker-registry-install/" class="post-title-link" itemprop="url">搭建自己的docker registry</a>
         </h2>
 
         <div class="post-meta">
@@ -697,7 +775,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:41:14" itemprop="dateModified" datetime="2026-04-29T09:41:14+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -711,10 +789,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>Notes on installing the classic Docker Registry service on CentOS, wiring it through Nginx, and supervising it with supervisord.</p>
+          <p>平时我们使用的docker镜像都来自官方的docker index，由于国内连接docker官网速度太慢，而且有些包含自己代码的镜像也不好直接放到docker官网上，这个时候就需要考虑自己搭建一个docker index的源了。docker官方提供了docker registry这个工具，用于自建docker index，可在本地网络环境中保存和分享docker image，非常适合于公司内部进行docker的推广和使用。本文记录了安装docker registry的过程，作为一个笔记供大家参考吧。    </p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/08/09/docker-registry-install/">
+              <a class="btn" href="/2014/08/09/docker-registry-install/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -752,7 +830,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/08/09/docker-cheat-sheet/" class="post-title-link" itemprop="url">Docker Cheat Sheet Notes</a>
+            <a href="/2014/08/09/docker-cheat-sheet/" class="post-title-link" itemprop="url">docker随手记</a>
         </h2>
 
         <div class="post-meta">
@@ -769,7 +847,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:41:14" itemprop="dateModified" datetime="2026-04-29T09:41:14+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -783,82 +861,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>A small collection of practical Docker notes, including stopping containers, detach behavior, timezone mapping, cron issues, and moving /var/lib/docker.</p>
+          <p>试用了两天docker，感觉真的不错，顿时就有把自己的所有程序都容器化了的想法。现在docker火的不得了，网上的讨论非常多，但docker毕竟是个新事物，想要PK vm多年的历史经验还有很长的路。以下是一些最近使用docker时遇到的问题的总结，当一个cheat sheet放着吧。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/08/09/docker-cheat-sheet/">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://knktc.com/2014/08/03/gpg-use-external-keyring/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/sonic_avatar.png">
-      <meta itemprop="name" content="knktc">
-      <meta itemprop="description" content="关注linux,云计算,python，杂乱之地...">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="knktc的杂乱空间">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2014/08/03/gpg-use-external-keyring/" class="post-title-link" itemprop="url">Decrypt with GPG Using External Keyrings</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2014-08-03 17:20:36" itemprop="dateCreated datePublished" datetime="2014-08-03T17:20:36+08:00">2014-08-03</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:53:27" itemprop="dateModified" datetime="2026-04-29T08:53:27+08:00">2026-04-29</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>Use GPG with external public and secret keyring files so you can decrypt on another machine without importing your keys.</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2014/08/03/gpg-use-external-keyring/">
+              <a class="btn" href="/2014/08/09/docker-cheat-sheet/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -949,12 +955,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

@@ -20,15 +20,15 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="Since Docker containers do not let you manage &#x2F;etc&#x2F;hosts freely, running dnsmasq locally can provide custom host resolution instead.">
+  <meta name="description" content="docker目前没有办法直接修改容器中的&#x2F;etc&#x2F;hosts文件，如果要修改就会报出权限不足的警告，对此引发了很多的讨论。目前来看，要想彻底解决这个问题，只有等官方未来的解决方案了，但是目前我们可以用dnsmasq来解决本地的解析问题。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Use dnsmasq Instead of &#x2F;etc&#x2F;hosts Inside Docker">
+<meta property="og:title" content="Docker使用dnsmasq替代&#x2F;etc&#x2F;hosts解析">
 <meta property="og:url" content="https://knktc.com/2014/08/16/docker-use-dnsmasq-as-hosts/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="Since Docker containers do not let you manage &#x2F;etc&#x2F;hosts freely, running dnsmasq locally can provide custom host resolution instead.">
+<meta property="og:description" content="docker目前没有办法直接修改容器中的&#x2F;etc&#x2F;hosts文件，如果要修改就会报出权限不足的警告，对此引发了很多的讨论。目前来看，要想彻底解决这个问题，只有等官方未来的解决方案了，但是目前我们可以用dnsmasq来解决本地的解析问题。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2014-08-16T09:51:30.000Z">
-<meta property="article:modified_time" content="2026-04-29T01:41:14.841Z">
+<meta property="article:modified_time" content="2019-05-26T05:17:12.000Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="docker">
 <meta property="article:tag" content="hosts">
@@ -51,7 +51,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2014&#x2F;08&#x2F;16&#x2F;docker-use-dnsmasq-as-hosts&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2014&#x2F;08&#x2F;16&#x2F;docker-use-dnsmasq-as-hosts&#x2F;">
 
-  <title>Use dnsmasq Instead of /etc/hosts Inside Docker | knktc的杂乱空间</title>
+  <title>Docker使用dnsmasq替代/etc/hosts解析 | knktc的杂乱空间</title>
   
 
 
@@ -182,7 +182,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Use dnsmasq Instead of /etc/hosts Inside Docker
+          Docker使用dnsmasq替代/etc/hosts解析
         </h1>
 
         <div class="post-meta">
@@ -199,11 +199,10 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:41:14" itemprop="dateModified" datetime="2026-04-29T09:41:14+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
-            <div class="post-description">Since Docker containers do not let you manage /etc/hosts freely, running dnsmasq locally can provide custom host resolution instead.</div>
 
         </div>
       </header>
@@ -214,28 +213,36 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>Docker does not allow you to freely modify <code>/etc/hosts</code> inside a container. Attempts to do so usually end with permission errors, which has caused a lot of discussion over time.</p>
-<p>Until Docker offers a cleaner built-in solution, one practical workaround is to use <code>dnsmasq</code> for local name resolution instead.</p>
+        <p>docker目前没有办法直接修改容器中的/etc/hosts文件，如果要修改就会报出权限不足的警告，对此引发了很多的讨论。目前来看，要想彻底解决这个问题，只有等官方未来的解决方案了，但是目前我们可以用dnsmasq来解决本地的解析问题。    </p>
 <span id="more"></span>
 
-<p>The example below assumes a CentOS 6 container.</p>
-<h2 id="1-Install-dnsmasq"><a href="#1-Install-dnsmasq" class="headerlink" title="1. Install dnsmasq"></a>1. Install dnsmasq</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yum install dnsmasq</span><br></pre></td></tr></table></figure>
-
-<p>If you want <code>dnsmasq</code> to start automatically whenever the container starts, you can append the startup command to <code>/.bashrc</code>:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;service dnsmasq start &amp;&gt;/dev/null&quot;</span> &gt;&gt; /.bashrc</span><br></pre></td></tr></table></figure>
-
-<h2 id="2-Configure-dnsmasq"><a href="#2-Configure-dnsmasq" class="headerlink" title="2. Configure dnsmasq"></a>2. Configure dnsmasq</h2><p>Edit <code>/etc/dnsmasq.conf</code> and add:</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">listen-address=127.0.0.1</span><br><span class="line">addn-hosts=/etc/dnsmasq.hosts</span><br></pre></td></tr></table></figure>
-
-<p>This tells <code>dnsmasq</code> to listen on localhost and use <code>/etc/dnsmasq.hosts</code> as an additional hosts file.</p>
-<h2 id="3-Add-custom-host-entries"><a href="#3-Add-custom-host-entries" class="headerlink" title="3. Add custom host entries"></a>3. Add custom host entries</h2><p>Create or edit <code>/etc/dnsmasq.hosts</code> and add the hostnames you want to resolve. The format is the same as a normal hosts file.</p>
-<h2 id="4-Exit-the-container-and-save-its-changes"><a href="#4-Exit-the-container-and-save-its-changes" class="headerlink" title="4. Exit the container and save its changes"></a>4. Exit the container and save its changes</h2><h2 id="5-Start-the-container-with-custom-DNS"><a href="#5-Start-the-container-with-custom-DNS" class="headerlink" title="5. Start the container with custom DNS"></a>5. Start the container with custom DNS</h2><p>When starting the container, add <code>--dns</code> so the container uses the local <code>dnsmasq</code>, plus a second DNS server for everything else:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run -t -i --dns=127.0.0.1 --dns=114.114.114.114 knktc/centos6 /bin/bash</span><br></pre></td></tr></table></figure>
-
-<p>At that point the container can resolve your custom local names just like it would with <code>/etc/hosts</code>.</p>
-<h2 id="Known-issue"><a href="#Known-issue" class="headerlink" title="Known issue"></a>Known issue</h2><p><code>dnsmasq</code> takes a little time to start. If you run a command immediately when the container starts, some lookups may fail early.</p>
-<p>A simple workaround is to add a short delay:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run -t -i --dns=127.0.0.1 --dns=114.114.114.114 knktc/centos6 /bin/bash -ic <span class="string">&quot;sleep 5;python myapp.py&quot;</span></span><br></pre></td></tr></table></figure>
+<p>以下示例在centos6的容器中来进行：    </p>
+<h2 id="1-安装dnsmasq"><a href="#1-安装dnsmasq" class="headerlink" title="1. 安装dnsmasq"></a>1. 安装dnsmasq</h2><blockquote>
+<p>yum install dnsmasq</p>
+</blockquote>
+<p>如果想要docker启动后dnsmasq自动启动，安装完成后可以将启动命令加入到/.bashrc文件中</p>
+<blockquote>
+<p>echo “service dnsmasq start &amp;&gt;/dev/null “ &gt;&gt; /.bashrc</p>
+</blockquote>
+<h2 id="2-配置dnsmasq"><a href="#2-配置dnsmasq" class="headerlink" title="2. 配置dnsmasq"></a>2. 配置dnsmasq</h2><p>修改/etc/dnsmasq.conf文件:</p>
+<blockquote>
+<p>vi /etc/dnsmasq.conf</p>
+</blockquote>
+<p>添加以下两行:</p>
+<blockquote>
+<p>listen-address=127.0.0.1<br>addn-hosts=/etc/dnsmasq.hosts</p>
+</blockquote>
+<p>以上两行配置指定了dnsmasq监听本地的请求，并且使用/etc/dnsmasq.hosts文件作为附加的解析文件</p>
+<h2 id="3-添加需要解析的域名"><a href="#3-添加需要解析的域名" class="headerlink" title="3. 添加需要解析的域名"></a>3. 添加需要解析的域名</h2><p>创建或修改文件/etc/dnsmasq.hosts，加入需要进行解析的域名，格式与hosts文件格式相同</p>
+<h2 id="4-退出容器并保存容器的修改"><a href="#4-退出容器并保存容器的修改" class="headerlink" title="4. 退出容器并保存容器的修改"></a>4. 退出容器并保存容器的修改</h2><h2 id="5-启动容器"><a href="#5-启动容器" class="headerlink" title="5. 启动容器"></a>5. 启动容器</h2><p>在启动容器的时候，需要使用以下的命令，附加–dns参数来指定使用本地的dnsmasq进行解析，同时还要指定第二个dns服务器用于解析其他的域名:</p>
+<blockquote>
+<p>docker run -t -i –dns=127.0.0.1 –dns=114.114.114.114 knktc/centos6 /bin/bash</p>
+</blockquote>
+<p>此时在容器就可以使用本地设定的域名解析了，效果和使用hosts文件一样。</p>
+<h2 id="已知问题："><a href="#已知问题：" class="headerlink" title="已知问题："></a>已知问题：</h2><p>dnsmasq启动需要一定的时间，如果使用docker run命令直接指定容器启动后启动程序，则会出现部分解析失败的问题，此时需要在启动命令中加入一些sleep时间，例如</p>
+<blockquote>
+<p>docker run -t -i –dns=127.0.0.1 –dns=114.114.114.114 knktc/centos6 /bin/bash -ic “sleep 5;python myapp.py”</p>
+</blockquote>
 
     </div>
 
@@ -282,7 +289,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2014/08/16/docker-use-dnsmasq-as-hosts/" title="Use dnsmasq Instead of &#x2F;etc&#x2F;hosts Inside Docker">https://knktc.com/2014/08/16/docker-use-dnsmasq-as-hosts/</a>
+    <a href="https://knktc.com/2014/08/16/docker-use-dnsmasq-as-hosts/" title="Docker使用dnsmasq替代&#x2F;etc&#x2F;hosts解析">https://knktc.com/2014/08/16/docker-use-dnsmasq-as-hosts/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -323,12 +330,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2014/08/09/docker-registry-install/" rel="prev" title="Build Your Own Docker Registry">
-      <i class="fa fa-chevron-left"></i> Build Your Own Docker Registry
+    <a href="/2014/08/09/docker-registry-install/" rel="prev" title="搭建自己的docker registry">
+      <i class="fa fa-chevron-left"></i> 搭建自己的docker registry
     </a></div>
       <div class="post-nav-item">
-    <a href="/2014/08/31/powershell-parallel-script/" rel="next" title="A Simple PowerShell Script for Parallel Tasks">
-      A Simple PowerShell Script for Parallel Tasks <i class="fa fa-chevron-right"></i>
+    <a href="/2014/08/31/powershell-parallel-script/" rel="next" title="Powershell:简单实现并行任务的脚本">
+      Powershell:简单实现并行任务的脚本 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -388,7 +395,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-Install-dnsmasq"><span class="nav-number">1.</span> <span class="nav-text">1. Install dnsmasq</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-Configure-dnsmasq"><span class="nav-number">2.</span> <span class="nav-text">2. Configure dnsmasq</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-Add-custom-host-entries"><span class="nav-number">3.</span> <span class="nav-text">3. Add custom host entries</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-Exit-the-container-and-save-its-changes"><span class="nav-number">4.</span> <span class="nav-text">4. Exit the container and save its changes</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-Start-the-container-with-custom-DNS"><span class="nav-number">5.</span> <span class="nav-text">5. Start the container with custom DNS</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Known-issue"><span class="nav-number">6.</span> <span class="nav-text">Known issue</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%AE%89%E8%A3%85dnsmasq"><span class="nav-number">1.</span> <span class="nav-text">1. 安装dnsmasq</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E9%85%8D%E7%BD%AEdnsmasq"><span class="nav-number">2.</span> <span class="nav-text">2. 配置dnsmasq</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%B7%BB%E5%8A%A0%E9%9C%80%E8%A6%81%E8%A7%A3%E6%9E%90%E7%9A%84%E5%9F%9F%E5%90%8D"><span class="nav-number">3.</span> <span class="nav-text">3. 添加需要解析的域名</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E9%80%80%E5%87%BA%E5%AE%B9%E5%99%A8%E5%B9%B6%E4%BF%9D%E5%AD%98%E5%AE%B9%E5%99%A8%E7%9A%84%E4%BF%AE%E6%94%B9"><span class="nav-number">4.</span> <span class="nav-text">4. 退出容器并保存容器的修改</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E5%90%AF%E5%8A%A8%E5%AE%B9%E5%99%A8"><span class="nav-number">5.</span> <span class="nav-text">5. 启动容器</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%EF%BC%9A"><span class="nav-number">6.</span> <span class="nav-text">已知问题：</span></a></li></ol></div>
           <div class="post-sidebar-wechat motion-element">
             <img
               class="post-sidebar-wechat-image"
@@ -414,12 +421,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

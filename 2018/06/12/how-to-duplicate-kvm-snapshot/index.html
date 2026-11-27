@@ -20,19 +20,21 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="A practical way to duplicate a KVM snapshot by copying the qcow2 image and adapting the exported libvirt snapshot XML.">
+  <meta name="description" content="KVM虚拟机的快照(snapshot)功能可以保存虚拟机运行时的内存状态，恢复快照后虚拟机即可恢复到创建快照时的运行时状态，所有的软件运行状态依旧，类似于游戏中的SL(save&#x2F;load)大法。我们可以使用快照功能实现很多业务，例如快速恢复沙箱的运行状态，而不用清理环境或是重启虚拟机等待服务一一启动。 但是KVM虚拟机的快照功能却不是很好利用，当需要大规模使用快照时就会发现似乎快照没那么好复制，复">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How to Duplicate a KVM Snapshot">
+<meta property="og:title" content="如何复制KVM虚拟机的快照">
 <meta property="og:url" content="https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="A practical way to duplicate a KVM snapshot by copying the qcow2 image and adapting the exported libvirt snapshot XML.">
+<meta property="og:description" content="KVM虚拟机的快照(snapshot)功能可以保存虚拟机运行时的内存状态，恢复快照后虚拟机即可恢复到创建快照时的运行时状态，所有的软件运行状态依旧，类似于游戏中的SL(save&#x2F;load)大法。我们可以使用快照功能实现很多业务，例如快速恢复沙箱的运行状态，而不用清理环境或是重启虚拟机等待服务一一启动。 但是KVM虚拟机的快照功能却不是很好利用，当需要大规模使用快照时就会发现似乎快照没那么好复制，复">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2018-06-12T14:46:00.000Z">
-<meta property="article:modified_time" content="2026-04-29T01:04:56.800Z">
+<meta property="article:modified_time" content="2019-05-26T05:17:12.000Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="kvm">
+<meta property="article:tag" content="快照">
 <meta property="article:tag" content="libvirt">
 <meta property="article:tag" content="snapshot">
+<meta property="article:tag" content="虚拟机">
 <meta property="article:tag" content="qcow2">
 <meta name="twitter:card" content="summary">
 
@@ -52,7 +54,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2018&#x2F;06&#x2F;12&#x2F;how-to-duplicate-kvm-snapshot&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2018&#x2F;06&#x2F;12&#x2F;how-to-duplicate-kvm-snapshot&#x2F;">
 
-  <title>How to Duplicate a KVM Snapshot | knktc的杂乱空间</title>
+  <title>如何复制KVM虚拟机的快照 | knktc的杂乱空间</title>
   
 
 
@@ -183,7 +185,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          How to Duplicate a KVM Snapshot
+          如何复制KVM虚拟机的快照
         </h1>
 
         <div class="post-meta">
@@ -200,11 +202,10 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:04:56" itemprop="dateModified" datetime="2026-04-29T09:04:56+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
-            <div class="post-description">A practical way to duplicate a KVM snapshot by copying the qcow2 image and adapting the exported libvirt snapshot XML.</div>
 
         </div>
       </header>
@@ -215,64 +216,86 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>KVM snapshots can preserve a virtual machine’s in-memory runtime state. After reverting to a snapshot, the VM continues from the exact state it was in when the snapshot was created, much like a save/load operation in a game.</p>
-<p>That makes snapshots useful for several scenarios, such as restoring a sandbox quickly without cleaning the environment or waiting for services to reboot one by one.</p>
-<p>The problem is that KVM snapshots are not especially easy to reuse at scale. When you try to duplicate them in bulk, the copied snapshots often fail after boot and cannot be restored properly. This article describes a lower-cost way to duplicate a VM snapshot so it can be reused for mass deployment.</p>
+        <p>KVM虚拟机的快照(snapshot)功能可以保存虚拟机运行时的内存状态，恢复快照后虚拟机即可恢复到创建快照时的运行时状态，所有的软件运行状态依旧，类似于游戏中的SL(save/load)大法。我们可以使用快照功能实现很多业务，例如快速恢复沙箱的运行状态，而不用清理环境或是重启虚拟机等待服务一一启动。</p>
+<p>但是KVM虚拟机的快照功能却不是很好利用，当需要大规模使用快照时就会发现似乎快照没那么好复制，复制出来的快照往往启动后也会失效，无法恢复，让批量化部署变得很困难。本文介绍了复制KVM虚拟机快照方法，用较低的成本将一个虚拟机的快照复制出来，方便批量部署。</p>
 <span id="more"></span>
 
-<h2 id="Snapshot-commands"><a href="#Snapshot-commands" class="headerlink" title="Snapshot commands"></a>Snapshot commands</h2><p>The snapshot capability actually comes from QEMU, and it requires the VM image to use the <code>qcow2</code> format. Formats such as <code>raw</code> do not support this kind of runtime snapshot.</p>
-<p>Since <code>libvirt</code> is the management tool most of us use, it provides convenient commands for creating and reverting snapshots:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">virsh snapshot-create kvm01</span><br><span class="line">virsh snapshot-list kvm01</span><br><span class="line">virsh snapshot-revert kvm01 --current</span><br><span class="line">virsh snapshot-revert kvm01 --snapshotname 1515143552</span><br></pre></td></tr></table></figure>
+<h1 id="快照命令"><a href="#快照命令" class="headerlink" title="快照命令"></a>快照命令</h1><p>快照功能实际上是qemu的功能，这个功能保存了虚拟机的运行时状态，要使用这个功能，要求虚拟机的镜像为qcow2格式，raw格式等格式不支持这个功能。</p>
+<p>libvirt作为我们常用的虚拟机管理工具，提供了快捷的方式来创建及恢复快照，这些命令如下:</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"># 为kvm01虚拟机创建快照</span><br><span class="line">virsh snapshot-create kvm01</span><br><span class="line"></span><br><span class="line"># 列出kvm01虚拟机的快照</span><br><span class="line">virsh snapshot-list kvm01</span><br><span class="line"></span><br><span class="line"># 恢复kvm01虚拟机到最近的快照</span><br><span class="line">virsh snapshot-revert kvm01 --current</span><br><span class="line"></span><br><span class="line"># 恢复kvm01虚拟机到指定的快照</span><br><span class="line">virsh snapshort-revert kvm01 --snapshotname 1515143552</span><br></pre></td></tr></table></figure>
 
-<p>OpenStack snapshots do not preserve runtime memory state. They only preserve disk state, so restoring them still requires the VM to reboot.</p>
-<h2 id="Where-is-the-snapshot-stored"><a href="#Where-is-the-snapshot-stored" class="headerlink" title="Where is the snapshot stored?"></a>Where is the snapshot stored?</h2><p>Snapshot metadata is stored inside the image file itself. You can inspect it with <code>qemu-img info</code>:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">[root@knktc snapshot]<span class="comment"># qemu-img info source.img</span></span><br><span class="line">image: source.img</span><br><span class="line">file format: qcow2</span><br><span class="line">virtual size: 20G (21474836480 bytes)</span><br><span class="line">disk size: 3.1G</span><br><span class="line">cluster_size: 65536</span><br><span class="line">backing file: /opt/snapshot/base.img</span><br><span class="line">Snapshot list:</span><br><span class="line">ID        TAG                 VM SIZE                DATE       VM CLOCK</span><br><span class="line">1         1519990436             2.6G 2018-03-02 19:33:56   00:08:27.846</span><br><span class="line">Format specific information:</span><br><span class="line">    compat: 1.1</span><br><span class="line">    lazy refcounts: <span class="literal">false</span></span><br></pre></td></tr></table></figure>
-
-<p>That means duplicating the snapshot really means duplicating the image that contains it. Because full VM images are large, the best approach is to rely on <code>qcow2</code> backing files so only incremental data is stored.</p>
-<p>The basic idea is:</p>
+<p>如果有虚拟机的话，可以尝试一把上面的命令，感受下虚拟机快照的效果。</p>
+<blockquote>
+<p>openstack上的快照功能没有保存内存运行时的状态，仅仅保存了磁盘的状态，因此在恢复快照后虚拟机还是会重启，无法恢复到运行时的状态。</p>
+</blockquote>
+<h1 id="快照存储在哪儿？"><a href="#快照存储在哪儿？" class="headerlink" title="快照存储在哪儿？"></a>快照存储在哪儿？</h1><p>快照的信息实际上是存到了镜像文件本身的，我们可以使用“qemu-img info”命令来获取到镜像的信息，我们对一个做了快照的镜像执行该命令，此时就可以看到快照的信息:</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">[root@knktc snapshot]# qemu-img info source.img </span><br><span class="line">image: source.img</span><br><span class="line">file format: qcow2</span><br><span class="line">virtual size: 20G (21474836480 bytes)</span><br><span class="line">disk size: 3.1G</span><br><span class="line">cluster_size: 65536</span><br><span class="line">backing file: &#x2F;opt&#x2F;snapshot&#x2F;base.img</span><br><span class="line">Snapshot list:</span><br><span class="line">ID        TAG                 VM SIZE                DATE       VM CLOCK</span><br><span class="line">1         1519990436             2.6G 2018-03-02 19:33:56   00:08:27.846</span><br><span class="line">Format specific information:</span><br><span class="line">    compat: 1.1</span><br><span class="line">    lazy refcounts: false</span><br></pre></td></tr></table></figure>
+<p>在上面的镜像信息中，“Snapshot list”的部分就标示出了当前这个镜像有一个快照。</p>
+<p>看来，我们要复制快照，就只能把做了快照的镜像也给复制一份了。一般虚拟机的镜像都有几G到几十G之大，复制起来比较浪费空间，但qcow2格式的镜像支持backing file功能，即使用一个基础镜像来创建一个镜像，创建出来的镜像仅保存增量信息，这样就大幅度地降低了要复制的文件的体积了。</p>
+<p>于是我们就有了这么一个思路：</p>
 <ol>
-<li>Create a base VM image.</li>
-<li>Create a new VM from that base image and create a snapshot.</li>
-<li>Copy the new image to duplicate the snapshot.</li>
+<li>创建基础虚拟机镜像；</li>
+<li>使用这个基础镜像创建新的虚拟机，并制作快照；</li>
+<li>复制这个新的虚拟机镜像，达到复制快照的效果。</li>
 </ol>
-<h2 id="Create-a-new-VM-and-snapshot"><a href="#Create-a-new-VM-and-snapshot" class="headerlink" title="Create a new VM and snapshot"></a>Create a new VM and snapshot</h2><p>Assume the base image is <code>base.img</code>. Create a derived image:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">qemu-img create -b base.img -f qcow2 source.img</span><br></pre></td></tr></table></figure>
+<p>下面就开始试试这个思路吧。</p>
+<h1 id="创建基础虚拟机镜像"><a href="#创建基础虚拟机镜像" class="headerlink" title="创建基础虚拟机镜像"></a>创建基础虚拟机镜像</h1><p>这个步骤可以略过，找一个现有的虚拟机，或是重新创建一个虚拟机都可以。</p>
+<p>我们假设我们现在已经有了一个虚拟机镜像，名称为“base.img”。</p>
+<h1 id="创建新的虚拟机和快照"><a href="#创建新的虚拟机和快照" class="headerlink" title="创建新的虚拟机和快照"></a>创建新的虚拟机和快照</h1><p>我们使用基础的虚拟机镜像再创建一个虚拟机镜像，名为“source.img”，命令如下：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">qemu-img create -b base.img -f qcow2 source.img</span><br></pre></td></tr></table></figure>
 
-<p>Start a VM from <code>source.img</code>, let it reach the state you want, then create the snapshot:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">virsh snapshot-create --domain <span class="built_in">source</span></span><br></pre></td></tr></table></figure>
+<p>我们把这个虚拟机镜像启动起来(比如使用libvirt创建一个叫source的虚拟机)，运行到一个状态，随后创建快照：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"># 为source创建一个快照</span><br><span class="line">virsh snapshot-create --domain source</span><br><span class="line"></span><br><span class="line"># 命令执行后将会反馈下面的内容</span><br><span class="line">Domain snapshot 1519990436 created</span><br></pre></td></tr></table></figure>
 
-<p>Example output:</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Domain snapshot 1519990436 created</span><br></pre></td></tr></table></figure>
+<p>此时快照已经创建好，名称为1519990436(使用时间戳来表示快照的名称)。</p>
+<p>为了防止镜像体积持续变大，我们现在把虚拟机给强制关机:</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">virsh destroy source</span><br></pre></td></tr></table></figure>
 
-<p>To keep the image from growing unnecessarily, force the VM off:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">virsh destroy <span class="built_in">source</span></span><br></pre></td></tr></table></figure>
+<p>为了确认镜像中已包含快照信息，可以使用以下的命令确认下:</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">qemu-img info source.img</span><br></pre></td></tr></table></figure>
 
-<p>You can confirm the snapshot is there with either:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">qemu-img info source.img</span><br></pre></td></tr></table></figure>
+<p>或是直接使用snapshot-list命令来获取虚拟机source的快照信息：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">[root@knktc ~]# virsh snapshot-list source</span><br><span class="line"> Name                 Creation Time             State</span><br><span class="line">------------------------------------------------------------</span><br><span class="line"> 1519990436           2018-03-02 19:33:56 +0800 running</span><br></pre></td></tr></table></figure>
 
-<p>or:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">virsh snapshot-list <span class="built_in">source</span></span><br></pre></td></tr></table></figure>
+<h1 id="导出快照配置文件"><a href="#导出快照配置文件" class="headerlink" title="导出快照配置文件"></a>导出快照配置文件</h1><p>使用”snapshot-dumpxml”命令可以将刚才的快照配置文件导出为一个xml文件，我们将这个导出的xml文件命名为snapshot.xml:</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">virsh snapshot-dumpxml --domain source --snapshotname 1519990436 &gt; snapshot.xml</span><br></pre></td></tr></table></figure>
 
-<h2 id="Export-the-snapshot-XML"><a href="#Export-the-snapshot-XML" class="headerlink" title="Export the snapshot XML"></a>Export the snapshot XML</h2><p>Export the snapshot definition:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">virsh snapshot-dumpxml --domain <span class="built_in">source</span> --snapshotname 1519990436 &gt; snapshot.xml</span><br></pre></td></tr></table></figure>
+<p>打开我们导出的快照配置文件，我们可以看到以下的内容：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br></pre></td><td class="code"><pre><span class="line">&lt;domainsnapshot&gt;</span><br><span class="line">  &lt;name&gt;1519990436&lt;&#x2F;name&gt;</span><br><span class="line">  &lt;state&gt;running&lt;&#x2F;state&gt;</span><br><span class="line">  &lt;creationTime&gt;1519990436&lt;&#x2F;creationTime&gt;</span><br><span class="line">  &lt;memory snapshot&#x3D;&#39;internal&#39;&#x2F;&gt;</span><br><span class="line">  &lt;disks&gt;</span><br><span class="line">    &lt;disk name&#x3D;&#39;vda&#39; snapshot&#x3D;&#39;internal&#39;&#x2F;&gt;</span><br><span class="line">  &lt;&#x2F;disks&gt;</span><br><span class="line">  &lt;domain type&#x3D;&#39;kvm&#39;&gt;</span><br><span class="line">    &lt;name&gt;source&lt;&#x2F;name&gt;</span><br><span class="line">    &lt;uuid&gt;12d3271a-c683-44b2-8244-dd4b53818035&lt;&#x2F;uuid&gt;</span><br><span class="line">    &lt;memory unit&#x3D;&#39;KiB&#39;&gt;4194304&lt;&#x2F;memory&gt;</span><br><span class="line">    &lt;currentMemory unit&#x3D;&#39;KiB&#39;&gt;4194304&lt;&#x2F;currentMemory&gt;</span><br><span class="line">    &lt;vcpu placement&#x3D;&#39;static&#39;&gt;2&lt;&#x2F;vcpu&gt;</span><br><span class="line">    &lt;resource&gt;</span><br><span class="line">      &lt;partition&gt;&#x2F;machine&lt;&#x2F;partition&gt;</span><br><span class="line">    &lt;&#x2F;resource&gt;</span><br><span class="line">    &lt;os&gt;</span><br><span class="line">      &lt;type arch&#x3D;&#39;x86_64&#39; machine&#x3D;&#39;rhel6.6.0&#39;&gt;hvm&lt;&#x2F;type&gt;</span><br><span class="line">      &lt;boot dev&#x3D;&#39;hd&#39;&#x2F;&gt;</span><br><span class="line">    &lt;&#x2F;os&gt;</span><br><span class="line">    &lt;features&gt;</span><br><span class="line">      &lt;acpi&#x2F;&gt;</span><br><span class="line">      &lt;apic&#x2F;&gt;</span><br><span class="line">      &lt;pae&#x2F;&gt;</span><br><span class="line">    &lt;&#x2F;features&gt;</span><br><span class="line">    &lt;clock offset&#x3D;&#39;utc&#39;&#x2F;&gt;</span><br><span class="line">    &lt;on_poweroff&gt;destroy&lt;&#x2F;on_poweroff&gt;</span><br><span class="line">    &lt;on_reboot&gt;restart&lt;&#x2F;on_reboot&gt;</span><br><span class="line">    &lt;on_crash&gt;restart&lt;&#x2F;on_crash&gt;</span><br><span class="line">    &lt;devices&gt;</span><br><span class="line">      &lt;emulator&gt;&#x2F;usr&#x2F;libexec&#x2F;qemu-kvm&lt;&#x2F;emulator&gt;</span><br><span class="line">      &lt;disk type&#x3D;&#39;file&#39; device&#x3D;&#39;disk&#39;&gt;</span><br><span class="line">        &lt;driver name&#x3D;&#39;qemu&#39; type&#x3D;&#39;qcow2&#39; cache&#x3D;&#39;writeback&#39;&#x2F;&gt;</span><br><span class="line">        &lt;source file&#x3D;&#39;&#x2F;opt&#x2F;snapshot&#x2F;source.img&#39;&#x2F;&gt;</span><br><span class="line">        &lt;target dev&#x3D;&#39;vda&#39; bus&#x3D;&#39;virtio&#39;&#x2F;&gt;</span><br><span class="line">        &lt;address type&#x3D;&#39;pci&#39; domain&#x3D;&#39;0x0000&#39; bus&#x3D;&#39;0x00&#39; slot&#x3D;&#39;0x04&#39; function&#x3D;&#39;0x0&#39;&#x2F;&gt;</span><br><span class="line">      &lt;&#x2F;disk&gt;</span><br><span class="line">      &lt;controller type&#x3D;&#39;usb&#39; index&#x3D;&#39;0&#39; model&#x3D;&#39;piix3-uhci&#39;&gt;</span><br><span class="line">        &lt;address type&#x3D;&#39;pci&#39; domain&#x3D;&#39;0x0000&#39; bus&#x3D;&#39;0x00&#39; slot&#x3D;&#39;0x01&#39; function&#x3D;&#39;0x2&#39;&#x2F;&gt;</span><br><span class="line">      &lt;&#x2F;controller&gt;</span><br><span class="line">      &lt;controller type&#x3D;&#39;pci&#39; index&#x3D;&#39;0&#39; model&#x3D;&#39;pci-root&#39;&#x2F;&gt;</span><br><span class="line">      &lt;interface type&#x3D;&#39;network&#39;&gt;</span><br><span class="line">        &lt;mac address&#x3D;&#39;52:54:00:15:ec:5b&#39;&#x2F;&gt;</span><br><span class="line">        &lt;source network&#x3D;&#39;default&#39;&#x2F;&gt;</span><br><span class="line">        &lt;model type&#x3D;&#39;virtio&#39;&#x2F;&gt;</span><br><span class="line">        &lt;address type&#x3D;&#39;pci&#39; domain&#x3D;&#39;0x0000&#39; bus&#x3D;&#39;0x00&#39; slot&#x3D;&#39;0x03&#39; function&#x3D;&#39;0x0&#39;&#x2F;&gt;</span><br><span class="line">      &lt;&#x2F;interface&gt;</span><br><span class="line">      &lt;input type&#x3D;&#39;tablet&#39; bus&#x3D;&#39;usb&#39;&gt;</span><br><span class="line">        &lt;address type&#x3D;&#39;usb&#39; bus&#x3D;&#39;0&#39; port&#x3D;&#39;1&#39;&#x2F;&gt;</span><br><span class="line">      &lt;&#x2F;input&gt;</span><br><span class="line">      &lt;input type&#x3D;&#39;mouse&#39; bus&#x3D;&#39;ps2&#39;&#x2F;&gt;</span><br><span class="line">      &lt;input type&#x3D;&#39;keyboard&#39; bus&#x3D;&#39;ps2&#39;&#x2F;&gt;</span><br><span class="line">      &lt;graphics type&#x3D;&#39;vnc&#39; port&#x3D;&#39;19000&#39; autoport&#x3D;&#39;no&#39; listen&#x3D;&#39;0.0.0.0&#39;&gt;</span><br><span class="line">        &lt;listen type&#x3D;&#39;address&#39; address&#x3D;&#39;0.0.0.0&#39;&#x2F;&gt;</span><br><span class="line">      &lt;&#x2F;graphics&gt;</span><br><span class="line">      &lt;video&gt;</span><br><span class="line">        &lt;model type&#x3D;&#39;cirrus&#39; vram&#x3D;&#39;16384&#39; heads&#x3D;&#39;1&#39; primary&#x3D;&#39;yes&#39;&#x2F;&gt;</span><br><span class="line">        &lt;address type&#x3D;&#39;pci&#39; domain&#x3D;&#39;0x0000&#39; bus&#x3D;&#39;0x00&#39; slot&#x3D;&#39;0x02&#39; function&#x3D;&#39;0x0&#39;&#x2F;&gt;</span><br><span class="line">      &lt;&#x2F;video&gt;</span><br><span class="line">      &lt;memballoon model&#x3D;&#39;virtio&#39;&gt;</span><br><span class="line">        &lt;address type&#x3D;&#39;pci&#39; domain&#x3D;&#39;0x0000&#39; bus&#x3D;&#39;0x00&#39; slot&#x3D;&#39;0x05&#39; function&#x3D;&#39;0x0&#39;&#x2F;&gt;</span><br><span class="line">      &lt;&#x2F;memballoon&gt;</span><br><span class="line">    &lt;&#x2F;devices&gt;</span><br><span class="line">  &lt;&#x2F;domain&gt;</span><br><span class="line">  &lt;cookie&gt;</span><br><span class="line">  &lt;&#x2F;cookie&gt;</span><br><span class="line">&lt;&#x2F;domainsnapshot&gt;</span><br></pre></td></tr></table></figure>
 
-<p>The exported XML contains both the snapshot metadata and nearly the full VM definition. That is exactly what makes duplication possible.</p>
-<h2 id="Duplicate-the-snapshot"><a href="#Duplicate-the-snapshot" class="headerlink" title="Duplicate the snapshot"></a>Duplicate the snapshot</h2><p>First copy the image:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cp source.img test01.img</span><br></pre></td></tr></table></figure>
+<p>看着有点眼熟啊对不对？似乎就是在虚拟机的配置文件上面加了点东西嘛。</p>
+<p>可以看到，这个配置文件中包含了快照的信息(名称、运行状态)和虚拟机的配置信息(几乎就是虚拟机的配置xml)。有了这个信息，我们可以考虑修 改这个配置文件，应用于我们复制出来的镜像中。</p>
+<h1 id="复制快照"><a href="#复制快照" class="headerlink" title="复制快照"></a>复制快照</h1><p>要复制快照，我们先要复制镜像，将刚才的source.img复制为我们新的虚拟机需要使用的镜像(我们把它复制为test01.img文件):</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cp source.img test01.img</span><br></pre></td></tr></table></figure>
 
-<p>Then create a new VM named <code>test01</code> that uses <code>test01.img</code>.</p>
-<p>After defining that VM, inspect its actual configuration:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">virsh dumpxml test01</span><br></pre></td></tr></table></figure>
+<p>随后我们再创建一个虚拟机test01，使用刚才复制出来的test01.img镜像文件。在define虚拟机后，我们获取下新创建的虚拟机的uuid和mac地址信息。这两个信息一般情况下我们是让libvirt随机创建的，因此需要提前获取到，使用以下命令即可查看新创建的虚拟机的配置：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">virsh dumpxml test01</span><br></pre></td></tr></table></figure>
 
-<p>Use that information to edit the exported <code>snapshot.xml</code>. The fields that must be updated are:</p>
+<p>然后，我们拿这个test01虚拟机的信息来修改刚才导出的快照配置文件snaphost.xml，我们需要修改的部分如下：</p>
 <ol>
-<li>UUID</li>
-<li>VM name</li>
-<li>image path</li>
-<li>MAC address</li>
-<li>VNC port</li>
+<li>uuid</li>
+<li>虚拟机名称</li>
+<li>镜像的路径</li>
+<li>mac地址</li>
+<li>vnc端口</li>
 </ol>
-<p>If those values do not match the real configuration of <code>test01</code>, the duplicated snapshot will not work.</p>
+<blockquote>
+<p>注意！注意！注意！如果以上的几个信息填写得和test01虚拟机的信息不符，将无法使用快照功能！</p>
+</blockquote>
+<p>修改完成后，我们将这个修改完成的快照配置文件为test01虚拟机导入：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"># 执行以下命令，让test01虚拟机也能感知到自己体内有个快照</span><br><span class="line">virsh snapshot-create test01 snapshot.xml --redefine</span><br><span class="line"></span><br><span class="line"># 执行命令后将会返回以下的信息</span><br><span class="line">Domain snapshot 1519990436 created from &#39;snapshot.xml&#39;</span><br></pre></td></tr></table></figure>
+
+<p>导入完成！</p>
+<h1 id="测试快照"><a href="#测试快照" class="headerlink" title="测试快照"></a>测试快照</h1><p>我们可以直接使用snapshot-list命令来列出test01虚拟机的快照信息，可以看到：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">[root@knktc ~]# virsh snapshot-list test01</span><br><span class="line"> Name                 Creation Time             State</span><br><span class="line">------------------------------------------------------------</span><br><span class="line"> 1519990436           2018-03-02 19:33:56 +0800 running</span><br></pre></td></tr></table></figure>
+
+<p>确实是已经导入了一个快照，快照名称和上文中source虚拟机的快照是一模一样的。</p>
+<p>我们尝试着恢复下快照：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">virsh snapshot-revert --domain test01 --snapshotname 1519990436</span><br></pre></td></tr></table></figure>
+
+<p>此时连接到虚拟机上看看，刚才保存的运行时状态也都在跑着，成功！</p>
+<h1 id="其他"><a href="#其他" class="headerlink" title="其他"></a>其他</h1><p>近期在pyajs上写一个libvirt的http wrapper，叫closestack，用于小型化的项目，但是各种事情太多，进度很慢，希望能慢慢搞完吧：<a target="_blank" rel="noopener" href="https://github.com/pyajs/closestack">https://github.com/pyajs/closestack</a></p>
+<p>转载请注明出处：<a href="https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/">https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/</a></p>
 
     </div>
 
@@ -319,7 +342,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/" title="How to Duplicate a KVM Snapshot">https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/</a>
+    <a href="https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/" title="如何复制KVM虚拟机的快照">https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -350,8 +373,10 @@
       <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/kvm/" rel="tag"># kvm</a>
+              <a href="/tags/%E5%BF%AB%E7%85%A7/" rel="tag"># 快照</a>
               <a href="/tags/libvirt/" rel="tag"># libvirt</a>
               <a href="/tags/snapshot/" rel="tag"># snapshot</a>
+              <a href="/tags/%E8%99%9A%E6%8B%9F%E6%9C%BA/" rel="tag"># 虚拟机</a>
               <a href="/tags/qcow2/" rel="tag"># qcow2</a>
           </div>
 
@@ -361,12 +386,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2018/06/10/python3-uwsgi-no-python-application-found/" rel="prev" title="Fix uWSGI "no python application found" on Python 3 and CentOS 7">
-      <i class="fa fa-chevron-left"></i> Fix uWSGI "no python application found" on Python 3 and CentOS 7
+    <a href="/2018/06/10/python3-uwsgi-no-python-application-found/" rel="prev" title="uwsgi no python application found错误的解决(python3+centos7)">
+      <i class="fa fa-chevron-left"></i> uwsgi no python application found错误的解决(python3+centos7)
     </a></div>
       <div class="post-nav-item">
-    <a href="/2018/06/22/docker-layer-doest-not-exist/" rel="next" title="Fix Docker Startup Failures with "layer does not exist"">
-      Fix Docker Startup Failures with "layer does not exist" <i class="fa fa-chevron-right"></i>
+    <a href="/2018/06/22/docker-layer-doest-not-exist/" rel="next" title="docker服务无法启动的解决方案(layer does not exist)">
+      docker服务无法启动的解决方案(layer does not exist) <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -426,7 +451,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Snapshot-commands"><span class="nav-number">1.</span> <span class="nav-text">Snapshot commands</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Where-is-the-snapshot-stored"><span class="nav-number">2.</span> <span class="nav-text">Where is the snapshot stored?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Create-a-new-VM-and-snapshot"><span class="nav-number">3.</span> <span class="nav-text">Create a new VM and snapshot</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Export-the-snapshot-XML"><span class="nav-number">4.</span> <span class="nav-text">Export the snapshot XML</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Duplicate-the-snapshot"><span class="nav-number">5.</span> <span class="nav-text">Duplicate the snapshot</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BF%AB%E7%85%A7%E5%91%BD%E4%BB%A4"><span class="nav-number">1.</span> <span class="nav-text">快照命令</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BF%AB%E7%85%A7%E5%AD%98%E5%82%A8%E5%9C%A8%E5%93%AA%E5%84%BF%EF%BC%9F"><span class="nav-number">2.</span> <span class="nav-text">快照存储在哪儿？</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%88%9B%E5%BB%BA%E5%9F%BA%E7%A1%80%E8%99%9A%E6%8B%9F%E6%9C%BA%E9%95%9C%E5%83%8F"><span class="nav-number">3.</span> <span class="nav-text">创建基础虚拟机镜像</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%88%9B%E5%BB%BA%E6%96%B0%E7%9A%84%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%92%8C%E5%BF%AB%E7%85%A7"><span class="nav-number">4.</span> <span class="nav-text">创建新的虚拟机和快照</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AF%BC%E5%87%BA%E5%BF%AB%E7%85%A7%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-number">5.</span> <span class="nav-text">导出快照配置文件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%A4%8D%E5%88%B6%E5%BF%AB%E7%85%A7"><span class="nav-number">6.</span> <span class="nav-text">复制快照</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%B5%8B%E8%AF%95%E5%BF%AB%E7%85%A7"><span class="nav-number">7.</span> <span class="nav-text">测试快照</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%B6%E4%BB%96"><span class="nav-number">8.</span> <span class="nav-text">其他</span></a></li></ol></div>
           <div class="post-sidebar-wechat motion-element">
             <img
               class="post-sidebar-wechat-image"
@@ -452,12 +477,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

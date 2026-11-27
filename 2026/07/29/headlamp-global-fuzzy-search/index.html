@@ -20,22 +20,22 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="A look at how Headlamp combines Kubernetes List and Watch APIs with Fuse.js to provide its top-bar resource search.">
+  <meta name="description" content="最近在用 Headlamp 管理 Kubernetes 集群时，注意到页面顶部有一个全局搜索框。 输入 Pod 名称、namespace，甚至是资源类型，都能很快跳到目标资源。第一眼看上去，它很像是接入了某种集群搜索服务：把搜索词发给 Kubernetes API，然后由后端返回模糊匹配的结果。 出于好奇翻了一下实现，发现它的思路其实很直接：先把资源列表拉到前端，再在浏览器里做模糊搜索。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How Headlamp&#39;s Top-Bar Fuzzy Search Works">
+<meta property="og:title" content="Headlamp 顶部的模糊搜索，是怎么实现的？">
 <meta property="og:url" content="https://knktc.com/2026/07/29/headlamp-global-fuzzy-search/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="A look at how Headlamp combines Kubernetes List and Watch APIs with Fuse.js to provide its top-bar resource search.">
+<meta property="og:description" content="最近在用 Headlamp 管理 Kubernetes 集群时，注意到页面顶部有一个全局搜索框。 输入 Pod 名称、namespace，甚至是资源类型，都能很快跳到目标资源。第一眼看上去，它很像是接入了某种集群搜索服务：把搜索词发给 Kubernetes API，然后由后端返回模糊匹配的结果。 出于好奇翻了一下实现，发现它的思路其实很直接：先把资源列表拉到前端，再在浏览器里做模糊搜索。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://knktc.com/2026/07/29/headlamp-global-fuzzy-search/search-demo.png">
 <meta property="og:image" content="https://knktc.com/2026/07/29/headlamp-global-fuzzy-search/search-theme.png">
 <meta property="article:published_time" content="2026-07-29T14:00:00.000Z">
-<meta property="article:modified_time" content="2026-07-29T01:05:49.837Z">
+<meta property="article:modified_time" content="2026-07-29T01:03:58.741Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="kubernetes">
 <meta property="article:tag" content="headlamp">
+<meta property="article:tag" content="搜索">
 <meta property="article:tag" content="fuse.js">
-<meta property="article:tag" content="search">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://knktc.com/2026/07/29/headlamp-global-fuzzy-search/search-demo.png">
 
@@ -55,7 +55,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2026&#x2F;07&#x2F;29&#x2F;headlamp-global-fuzzy-search&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2026&#x2F;07&#x2F;29&#x2F;headlamp-global-fuzzy-search&#x2F;">
 
-  <title>How Headlamp's Top-Bar Fuzzy Search Works | knktc的杂乱空间</title>
+  <title>Headlamp 顶部的模糊搜索，是怎么实现的？ | knktc的杂乱空间</title>
   
 
 
@@ -186,7 +186,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          How Headlamp's Top-Bar Fuzzy Search Works
+          Headlamp 顶部的模糊搜索，是怎么实现的？
         </h1>
 
         <div class="post-meta">
@@ -197,11 +197,10 @@
               <span class="post-meta-item-text">发表于</span>
               
 
-              <time title="创建时间：2026-07-29 22:00:00 / 修改时间：09:05:49" itemprop="dateCreated datePublished" datetime="2026-07-29T22:00:00+08:00">2026-07-29</time>
+              <time title="创建时间：2026-07-29 22:00:00 / 修改时间：09:03:58" itemprop="dateCreated datePublished" datetime="2026-07-29T22:00:00+08:00">2026-07-29</time>
             </span>
 
           
-            <div class="post-description">A look at how Headlamp combines Kubernetes List and Watch APIs with Fuse.js to provide its top-bar resource search.</div>
 
         </div>
       </header>
@@ -212,66 +211,66 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>While using <a target="_blank" rel="noopener" href="https://headlamp.dev/">Headlamp</a> to manage Kubernetes clusters, I noticed the global search box in its top bar.</p>
-<p>Type a Pod name, a namespace, or even a resource kind, and it quickly takes you to something useful. At first, I assumed it was backed by a cluster search service: perhaps the query was sent to the Kubernetes API and the backend returned fuzzy matches.</p>
-<p>After looking into the implementation, the idea turned out to be much simpler: <strong>load resource lists into the frontend, then perform fuzzy matching in the browser.</strong></p>
+        <p>最近在用 <a target="_blank" rel="noopener" href="https://headlamp.dev/">Headlamp</a> 管理 Kubernetes 集群时，注意到页面顶部有一个全局搜索框。</p>
+<p>输入 Pod 名称、namespace，甚至是资源类型，都能很快跳到目标资源。第一眼看上去，它很像是接入了某种集群搜索服务：把搜索词发给 Kubernetes API，然后由后端返回模糊匹配的结果。</p>
+<p>出于好奇翻了一下实现，发现它的思路其实很直接：<strong>先把资源列表拉到前端，再在浏览器里做模糊搜索。</strong></p>
 <span id="more"></span>
 
-<p><img src="search-demo.png" alt="Searching for envoy-gateway returns multiple Kubernetes resource types in Headlamp"></p>
-<h2 id="The-Kubernetes-API-does-not-offer-general-fuzzy-search"><a href="#The-Kubernetes-API-does-not-offer-general-fuzzy-search" class="headerlink" title="The Kubernetes API does not offer general fuzzy search"></a>The Kubernetes API does not offer general fuzzy search</h2><p>The Kubernetes API supports filtering resources with label selectors, field selectors, and similar conditions. For example, you can select a set of Pods by label.</p>
-<p>It does not, however, provide general-purpose queries such as:</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Find every resource whose name roughly contains nginx</span><br><span class="line">Find Deployments with names close to deploymnt</span><br><span class="line">Run a full-text search across multiple resource kinds</span><br></pre></td></tr></table></figure>
+<p><img src="search-demo.png" alt="在搜索框中输入 envoy-gateway 后，Headlamp 同时返回多种 Kubernetes 资源"></p>
+<h2 id="Kubernetes-API-并不提供通用模糊查询"><a href="#Kubernetes-API-并不提供通用模糊查询" class="headerlink" title="Kubernetes API 并不提供通用模糊查询"></a>Kubernetes API 并不提供通用模糊查询</h2><p>Kubernetes API 可以通过 label selector、field selector 等条件筛选资源。例如，可以按标签找一批 Pod。</p>
+<p>但它并不支持下面这类通用查询：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">查找名称大概包含 nginx 的所有资源</span><br><span class="line">查找拼写接近 deploymnt 的 Deployment</span><br><span class="line">跨多种资源类型进行全文搜索</span><br></pre></td></tr></table></figure>
 
-<p>So Headlamp does not hand the user’s input to the Kubernetes API and ask it to fuzzy-match resources.</p>
-<h2 id="It-gathers-candidate-resources-first"><a href="#It-gathers-candidate-resources-first" class="headerlink" title="It gathers candidate resources first"></a>It gathers candidate resources first</h2><p>When you open the search box, or press the default <code>/</code> shortcut, Headlamp starts preparing its search data. It lists several Kubernetes resource kinds, including:</p>
+<p>所以 Headlamp 不会把用户输入直接交给 Kubernetes API 做模糊匹配。</p>
+<h2 id="打开搜索后，先收集候选资源"><a href="#打开搜索后，先收集候选资源" class="headerlink" title="打开搜索后，先收集候选资源"></a>打开搜索后，先收集候选资源</h2><p>当点击顶部搜索框，或者按下默认快捷键 <code>/</code> 时，Headlamp 会开始准备搜索数据。它会读取当前集群里的多类 Kubernetes 资源，包括：</p>
 <ul>
-<li>Pods</li>
-<li>Deployments</li>
-<li>Services</li>
-<li>Jobs and CronJobs</li>
-<li>ConfigMaps</li>
-<li>Namespaces</li>
-<li>StatefulSets and ReplicaSets</li>
-<li>PVCs, Ingresses, Nodes, ServiceAccounts, and more</li>
+<li>Pod</li>
+<li>Deployment</li>
+<li>Service</li>
+<li>Job 和 CronJob</li>
+<li>ConfigMap</li>
+<li>Namespace</li>
+<li>StatefulSet、ReplicaSet</li>
+<li>PVC、Ingress、Node、ServiceAccount 等</li>
 </ul>
-<p>For namespaced resources such as Pods, Headlamp sends a separate List request for each namespace that the current cluster configuration allows, then merges the results into one frontend resource list.</p>
-<p>For example, if access is limited to:</p>
+<p>对于 Pod 这类 namespace 级资源，如果当前集群允许访问多个 namespace，Headlamp 会针对每个 namespace 分别发起 List 请求，再把结果合并到前端的同一个资源列表中。</p>
+<p>例如，允许访问的范围是：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">default</span><br><span class="line">kube-system</span><br><span class="line">monitoring</span><br></pre></td></tr></table></figure>
 
-<p>the Pod data comes from list requests for those three namespaces. If no namespaces are configured, it uses a cluster-wide list request instead. Kubernetes RBAC still determines what the current user can actually see.</p>
-<h2 id="The-actual-search-happens-in-the-browser"><a href="#The-actual-search-happens-in-the-browser" class="headerlink" title="The actual search happens in the browser"></a>The actual search happens in the browser</h2><p>Once the lists reach the frontend, Headlamp turns each object into a searchable item. In addition to a resource name, the item carries details such as its kind, namespace, labels, and display metadata.</p>
-<p>It then uses <a target="_blank" rel="noopener" href="https://www.fusejs.io/">Fuse.js</a> for local fuzzy matching.</p>
-<p>That means a query like:</p>
+<p>那么 Pod 数据大致就来自三个 namespace 的列表请求。若没有限制 namespace，则会使用集群范围的列表请求；最终能看到哪些资源，依然由 Kubernetes RBAC 决定。</p>
+<h2 id="真正的搜索发生在浏览器里"><a href="#真正的搜索发生在浏览器里" class="headerlink" title="真正的搜索发生在浏览器里"></a>真正的搜索发生在浏览器里</h2><p>资源列表到达前端后，Headlamp 会把每个对象整理为可搜索项。除了资源名称外，其中还会带上资源类型、namespace、labels 和用于展示的辅助信息。</p>
+<p>然后，它使用 <a target="_blank" rel="noopener" href="https://www.fusejs.io/">Fuse.js</a> 做本地模糊匹配。</p>
+<p>因此，输入：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">coredns kube-system</span><br></pre></td></tr></table></figure>
 
-<p>does not produce a fuzzy-search request to the API server. Instead, Headlamp searches the candidates it has already loaded. Multiple words behave more like an AND condition: a result needs to match both <code>coredns</code> and <code>kube-system</code>, though they can match different fields—for example, the resource name and namespace respectively.</p>
-<p>An input such as:</p>
+<p>并不是向 API Server 发送一个包含模糊条件的请求，而是在已加载的候选项中匹配。多个词的行为更接近 AND：结果需要同时匹配 <code>coredns</code> 和 <code>kube-system</code>，但两个词可以命中不同字段，例如一个命中资源名，另一个命中 namespace。</p>
+<p>如果输入类似：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">app=coredns</span><br></pre></td></tr></table></figure>
 
-<p>can also serve as a label-matching hint.</p>
-<p>To avoid noisy results, Headlamp uses a relatively strict Fuse.js threshold and caps the number of displayed matches. It can also highlight the parts that matched.</p>
-<h2 id="It-is-more-than-Kubernetes-resource-search"><a href="#It-is-more-than-Kubernetes-resource-search" class="headerlink" title="It is more than Kubernetes resource search"></a>It is more than Kubernetes resource search</h2><p>The top-bar search does not only contain Kubernetes objects. It also includes items that can take you somewhere or perform an action, such as:</p>
+<p>标签也会成为匹配线索。</p>
+<p>为了控制误命中和结果数量，Headlamp 对 Fuse.js 使用了较严格的匹配阈值，并限制了最多展示的结果数。搜索结果中的命中片段也可以被高亮出来。</p>
+<h2 id="它不只是-Kubernetes-资源搜索"><a href="#它不只是-Kubernetes-资源搜索" class="headerlink" title="它不只是 Kubernetes 资源搜索"></a>它不只是 Kubernetes 资源搜索</h2><p>Headlamp 顶部搜索框中混入的并不只有 Kubernetes 对象。它还会放入一些可以直接跳转或执行的项目，例如：</p>
 <ul>
-<li>cluster switching;</li>
-<li>page navigation;</li>
-<li>namespace settings;</li>
-<li>theme switching;</li>
-<li>keyboard shortcut settings;</li>
-<li>a suggestion to open Advanced Search.</li>
+<li>集群切换</li>
+<li>页面入口</li>
+<li>namespace 设置</li>
+<li>主题切换</li>
+<li>快捷键设置</li>
+<li>跳转到高级搜索的建议</li>
 </ul>
-<p>That makes it closer to a combination of resource navigator and command palette than a Pod search box.</p>
-<p><img src="search-theme.png" alt="Searching for theme exposes theme choices alongside resources, Advanced Search, and namespace actions"></p>
-<h2 id="Why-does-it-feel-so-up-to-date"><a href="#Why-does-it-feel-so-up-to-date" class="headerlink" title="Why does it feel so up to date?"></a>Why does it feel so up to date?</h2><p>After retrieving the initial resource lists, Headlamp also uses Kubernetes Watch to keep receiving changes. When a Pod is created, updated, or deleted, the resource collection maintained by the frontend is updated as well.</p>
-<p>The flow looks roughly like this:</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">Kubernetes List retrieves the initial state</span><br><span class="line">        ↓</span><br><span class="line">Watch receives later resource changes</span><br><span class="line">        ↓</span><br><span class="line">The frontend maintains a current resource view</span><br><span class="line">        ↓</span><br><span class="line">Fuse.js performs local fuzzy matching</span><br><span class="line">        ↓</span><br><span class="line">Headlamp opens the resource details or performs the chosen action</span><br></pre></td></tr></table></figure>
+<p>因此，它更像是“资源导航 + 命令面板”的组合，而不仅仅是一个 Pod 搜索框。</p>
+<p><img src="search-theme.png" alt="搜索 theme 时，结果中同时出现主题切换、资源、高级搜索和 namespace 设置"></p>
+<h2 id="为什么结果看起来很实时？"><a href="#为什么结果看起来很实时？" class="headerlink" title="为什么结果看起来很实时？"></a>为什么结果看起来很实时？</h2><p>初次获取资源列表后，Headlamp 还会借助 Kubernetes 的 Watch 机制持续接收资源变化。Pod 创建、更新或删除时，前端维护的资源集合也会随之刷新。</p>
+<p>整个过程可以概括为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">Kubernetes List 获取初始状态</span><br><span class="line">        ↓</span><br><span class="line">Watch 接收后续资源变化</span><br><span class="line">        ↓</span><br><span class="line">前端维护当前资源视图</span><br><span class="line">        ↓</span><br><span class="line">Fuse.js 在本地完成模糊匹配</span><br><span class="line">        ↓</span><br><span class="line">跳转到资源详情或执行相应操作</span><br></pre></td></tr></table></figure>
 
-<h2 id="Where-does-this-approach-fit"><a href="#Where-does-this-approach-fit" class="headerlink" title="Where does this approach fit?"></a>Where does this approach fit?</h2><p>The advantages are clear: no separate search service is required, results feel responsive, and resources, pages, and actions can share a single entry point.</p>
-<p>It is not a cluster-scale search engine, though. In a large cluster or across many clusters, the expensive part is less likely to be Fuse.js itself than fetching and continuously maintaining a large resource inventory in the frontend.</p>
-<p>Headlamp’s top-bar search is therefore best suited to navigation: you roughly know what you need and want to get there quickly. Searching large volumes of YAML across clusters, complex full-text queries, historical state, or consistently low latency for hundreds of thousands of objects calls for a dedicated indexing service instead.</p>
-<h2 id="A-final-thought"><a href="#A-final-thought" class="headerlink" title="A final thought"></a>A final thought</h2><p>Headlamp does not depend on a fuzzy-search feature in the Kubernetes API. It combines Kubernetes List and Watch with Fuse.js in the frontend. What looks like a global search feature is really a carefully maintained resource view paired with a convenient interaction layer.</p>
-<p>This is a pattern I keep noticing in cloud-native systems. Infrastructure software often tries to build directly on Kubernetes-native capabilities: use List to get the initial state, Watch to keep it current, then add the interaction or workflow it needs on top of a local cache or UI layer. It will not solve every problem, but it avoids introducing another component, storage system, and operational burden—and it naturally retains Kubernetes’ RBAC and resource model.</p>
-<p>Large-scale full-text search still deserves a purpose-built indexing service. But for navigation, filtering, aggregation, or lightweight status checks over the resources a user can already see, Headlamp’s approach is worth keeping in mind. Before adding another service, it is often worth asking: can List, Watch, labels, and resource status solve this first, with a small and fresh local view?</p>
-<p>Quite often, they can. Headlamp does not try to become a search engine; it turns visible cluster resources into a useful navigation entry point. That restraint is what makes the feature fit naturally into the way cloud-native systems already work.</p>
+<h2 id="这种实现适合什么场景？"><a href="#这种实现适合什么场景？" class="headerlink" title="这种实现适合什么场景？"></a>这种实现适合什么场景？</h2><p>这套方案的优点很明显：不需要额外部署搜索服务，搜索响应很快，也能把资源、页面和操作收进一个入口。</p>
+<p>不过它并不是真正的集群级搜索引擎。资源量或集群数量很大时，压力主要不在 Fuse.js，而在于前端需要先拉取并持续维护大量资源清单。</p>
+<p>所以 Headlamp 的顶部搜索更适合导航型需求：我大概知道自己要找什么资源，希望尽快跳过去。对于跨集群检索大量 YAML 内容、复杂全文查询、历史状态检索，或者几十万对象下的稳定低延迟搜索，则更适合使用独立的索引服务。</p>
+<h2 id="一点思考"><a href="#一点思考" class="headerlink" title="一点思考"></a>一点思考</h2><p>Headlamp 的全局搜索没有依赖 Kubernetes API 的模糊查询能力，而是把 Kubernetes 的 List 和 Watch 能力与前端的 Fuse.js 搜索结合起来。一个看起来像“全局搜索”的功能，背后其实是资源缓存与前端交互的组合。</p>
+<p>这让我想到，在云原生时代，很多基础设施都会尽量直接建立在 Kubernetes 原生能力之上：通过 List 获取初始状态，用 Watch 持续同步变化，再在自己的缓存或界面层完成所需的交互。这样做不一定能覆盖所有场景，却能少引入一套额外的组件、存储和运维成本，也天然沿用 Kubernetes 的 RBAC 与资源模型。</p>
+<p>当然，真正的大规模全文检索仍然需要专门的索引服务；但当需求只是围绕当前可见资源做导航、筛选、聚合或简单的状态判断时，Headlamp 的思路很值得借鉴。实现功能时，不妨先问一句：能不能先用 Kubernetes 已有的 List、Watch、label 和资源状态把问题解决，再在本地维护一个足够小、足够新鲜的视图？</p>
+<p>很多时候，答案是可以的。它不试图把自己做成搜索引擎，而是把当前可见的集群资源整理成一个足够顺手的导航入口；这种克制，反而让功能更贴合云原生系统本身的运行方式。</p>
 
     </div>
 
@@ -318,7 +317,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2026/07/29/headlamp-global-fuzzy-search/" title="How Headlamp&#39;s Top-Bar Fuzzy Search Works">https://knktc.com/2026/07/29/headlamp-global-fuzzy-search/</a>
+    <a href="https://knktc.com/2026/07/29/headlamp-global-fuzzy-search/" title="Headlamp 顶部的模糊搜索，是怎么实现的？">https://knktc.com/2026/07/29/headlamp-global-fuzzy-search/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -350,8 +349,8 @@
           <div class="post-tags">
               <a href="/tags/kubernetes/" rel="tag"># kubernetes</a>
               <a href="/tags/headlamp/" rel="tag"># headlamp</a>
+              <a href="/tags/%E6%90%9C%E7%B4%A2/" rel="tag"># 搜索</a>
               <a href="/tags/fuse-js/" rel="tag"># fuse.js</a>
-              <a href="/tags/search/" rel="tag"># search</a>
           </div>
 
         
@@ -360,12 +359,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2026/06/12/envmate-chrome-extension/" rel="prev" title="I Built a Chrome Extension with Codex Vibe Coding: EnvMate">
-      <i class="fa fa-chevron-left"></i> I Built a Chrome Extension with Codex Vibe Coding: EnvMate
+    <a href="/2026/06/12/envmate-chrome-extension/" rel="prev" title="我用 Codex vibe coding 搓了一个 Chrome 插件：EnvMate">
+      <i class="fa fa-chevron-left"></i> 我用 Codex vibe coding 搓了一个 Chrome 插件：EnvMate
     </a></div>
       <div class="post-nav-item">
-    <a href="/2026/08/19/kftray-manage-kubernetes-port-forwards/" rel="next" title="I Started Using kftray to Manage My Kubernetes Port Forwards">
-      I Started Using kftray to Manage My Kubernetes Port Forwards <i class="fa fa-chevron-right"></i>
+    <a href="/2026/08/19/kftray-manage-kubernetes-port-forwards/" rel="next" title="我开始用 kftray 管理 Kubernetes port-forward 了">
+      我开始用 kftray 管理 Kubernetes port-forward 了 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -425,7 +424,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#The-Kubernetes-API-does-not-offer-general-fuzzy-search"><span class="nav-number">1.</span> <span class="nav-text">The Kubernetes API does not offer general fuzzy search</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#It-gathers-candidate-resources-first"><span class="nav-number">2.</span> <span class="nav-text">It gathers candidate resources first</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#The-actual-search-happens-in-the-browser"><span class="nav-number">3.</span> <span class="nav-text">The actual search happens in the browser</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#It-is-more-than-Kubernetes-resource-search"><span class="nav-number">4.</span> <span class="nav-text">It is more than Kubernetes resource search</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Why-does-it-feel-so-up-to-date"><span class="nav-number">5.</span> <span class="nav-text">Why does it feel so up to date?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Where-does-this-approach-fit"><span class="nav-number">6.</span> <span class="nav-text">Where does this approach fit?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#A-final-thought"><span class="nav-number">7.</span> <span class="nav-text">A final thought</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Kubernetes-API-%E5%B9%B6%E4%B8%8D%E6%8F%90%E4%BE%9B%E9%80%9A%E7%94%A8%E6%A8%A1%E7%B3%8A%E6%9F%A5%E8%AF%A2"><span class="nav-number">1.</span> <span class="nav-text">Kubernetes API 并不提供通用模糊查询</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%89%93%E5%BC%80%E6%90%9C%E7%B4%A2%E5%90%8E%EF%BC%8C%E5%85%88%E6%94%B6%E9%9B%86%E5%80%99%E9%80%89%E8%B5%84%E6%BA%90"><span class="nav-number">2.</span> <span class="nav-text">打开搜索后，先收集候选资源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%90%9C%E7%B4%A2%E5%8F%91%E7%94%9F%E5%9C%A8%E6%B5%8F%E8%A7%88%E5%99%A8%E9%87%8C"><span class="nav-number">3.</span> <span class="nav-text">真正的搜索发生在浏览器里</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%83%E4%B8%8D%E5%8F%AA%E6%98%AF-Kubernetes-%E8%B5%84%E6%BA%90%E6%90%9C%E7%B4%A2"><span class="nav-number">4.</span> <span class="nav-text">它不只是 Kubernetes 资源搜索</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E7%BB%93%E6%9E%9C%E7%9C%8B%E8%B5%B7%E6%9D%A5%E5%BE%88%E5%AE%9E%E6%97%B6%EF%BC%9F"><span class="nav-number">5.</span> <span class="nav-text">为什么结果看起来很实时？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%99%E7%A7%8D%E5%AE%9E%E7%8E%B0%E9%80%82%E5%90%88%E4%BB%80%E4%B9%88%E5%9C%BA%E6%99%AF%EF%BC%9F"><span class="nav-number">6.</span> <span class="nav-text">这种实现适合什么场景？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%82%B9%E6%80%9D%E8%80%83"><span class="nav-number">7.</span> <span class="nav-text">一点思考</span></a></li></ol></div>
           <div class="post-sidebar-wechat motion-element">
             <img
               class="post-sidebar-wechat-image"
@@ -451,12 +450,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

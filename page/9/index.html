@@ -162,6 +162,78 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://knktc.com/2014/05/15/insecure-pssh/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/sonic_avatar.png">
+      <meta itemprop="name" content="knktc">
+      <meta itemprop="description" content="关注linux,云计算,python，杂乱之地...">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="knktc的杂乱空间">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2014/05/15/insecure-pssh/" class="post-title-link" itemprop="url">insecure_pssh:支持密码列表的并行ssh</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2014-05-15 22:56:55" itemprop="dateCreated datePublished" datetime="2014-05-15T22:56:55+08:00">2014-05-15</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
+              </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>pssh(parallel-ssh)是linux系统管理员比较熟悉的一款并行ssh工具，很好用，但是却需要提前在各个服务器上配置好密钥认证访问。我本身不是很喜欢这种操作，对此我对这个项目进行了一些修改，让这个工具支持保存在管理机中的密码列表。 </p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2014/05/15/insecure-pssh/#more" rel="contents">
+                阅读全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="https://knktc.com/2014/05/12/gpg-crontab/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -176,7 +248,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/05/12/gpg-crontab/" class="post-title-link" itemprop="url">Fix GPG Encryption Failures in Crontab</a>
+            <a href="/2014/05/12/gpg-crontab/" class="post-title-link" itemprop="url">解决gpg加密无法加入到crontab中的问题</a>
         </h2>
 
         <div class="post-meta">
@@ -193,7 +265,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:47:51" itemprop="dateModified" datetime="2026-04-29T08:47:51+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -207,10 +279,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>When GPG works in a shell but fails in cron, adding --no-tty and --homedir usually fixes it.</p>
+          <p>我最近写个每天自动加密文件的shell脚本时才发现，平时在命令行下直接可用的gpg加密语句放到脚本中，再加入到crontab中定时执行可能会失败。研究了下才发现，想在crontab中调用gpg加密还需要两个额外的参数才可以。  </p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/05/12/gpg-crontab/">
+              <a class="btn" href="/2014/05/12/gpg-crontab/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -248,7 +320,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/05/12/hive-in-not-in/" class="post-title-link" itemprop="url">How to Replace IN and NOT IN in Hive</a>
+            <a href="/2014/05/12/hive-in-not-in/" class="post-title-link" itemprop="url">hive中的in和not in</a>
         </h2>
 
         <div class="post-meta">
@@ -265,7 +337,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:53:27" itemprop="dateModified" datetime="2026-04-29T08:53:27+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -279,10 +351,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>Hive does not handle IN and NOT IN the same way as MySQL or PostgreSQL, so these patterns can be rewritten with joins.</p>
+          <p>hive中无法像postgresql和mysql一样使用in 和 not in 语句，类似的功能实现需要借助left join。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/05/12/hive-in-not-in/">
+              <a class="btn" href="/2014/05/12/hive-in-not-in/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -320,7 +392,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/05/11/linux-shell-traffic/" class="post-title-link" itemprop="url">A Simple Shell Script to Measure Linux Network Traffic</a>
+            <a href="/2014/05/11/linux-shell-traffic/" class="post-title-link" itemprop="url">Linux下测试网卡流量的Shell脚本</a>
         </h2>
 
         <div class="post-meta">
@@ -337,7 +409,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:56:08" itemprop="dateModified" datetime="2026-04-29T08:56:08+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -351,10 +423,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>A small shell script that estimates inbound traffic on a Linux network interface over a configurable time window.</p>
+          <p>很简陋的一个脚本，用于在linux下测试本机的网卡流量。使用时先修改配置，然后执行就可以了。<br>脚本中有两个配置项： eth_name=eth2 wait_time=100 第一个配置项为设置需要检查的网卡号。第二个配置项用于设置测试的时间，以秒为单位，由于脚本的执行也需要时间，所以wait_time设置的越长误差就越小。 以下是脚本全文：   </p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/05/11/linux-shell-traffic/">
+              <a class="btn" href="/2014/05/11/linux-shell-traffic/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -392,7 +464,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/05/10/crontab-not-working/" class="post-title-link" itemprop="url">Common Reasons Why Crontab Jobs Stop Working</a>
+            <a href="/2014/05/10/crontab-not-working/" class="post-title-link" itemprop="url">crontab失效的原因分析</a>
         </h2>
 
         <div class="post-meta">
@@ -409,7 +481,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:47:51" itemprop="dateModified" datetime="2026-04-29T08:47:51+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -423,10 +495,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>A quick checklist for troubleshooting broken crontab jobs, including syntax issues, service status, file format, and permissions.</p>
+          <p>在linux系统上部署程序，免不了要和crontab定时任务打交到。实际环境中我常遇到crontab失效的问题，在这里总结一下，方便以后查找吧。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/05/10/crontab-not-working/">
+              <a class="btn" href="/2014/05/10/crontab-not-working/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -481,7 +553,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:53:27" itemprop="dateModified" datetime="2026-04-29T08:53:27+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -495,15 +567,8 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>A short note about moving the blog and rebuilding it with GitHub Pages and Hexo.</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2014/05/04/hello-hexo/">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
+          <p>我的博客挂了似乎已经有一个月了，原因是空间到期，zz同学早就告诉了我要进行数据迁移，我却懒得去做，于是挂就挂吧，挂了一个月。<br>现在发现用github的pages功能可以轻松搭建blog，还有hexo这么给力的框架来实现静态的blog，文章内容还可以直接用markdown来写，甚爽。于是赶紧搭建了一个，以证明自己的存在吧。<br>所以，Hello Hexo！</p>
+
       
     </div>
 
@@ -553,7 +618,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:53:27" itemprop="dateModified" datetime="2026-04-29T08:53:27+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -567,15 +632,8 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>The default first post generated by Hexo.</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2014/05/04/hello-world/">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
+          <p>Welcome to <a target="_blank" rel="noopener" href="http://hexo.io/">Hexo</a>! This is your very first post. Check <a target="_blank" rel="noopener" href="http://hexo.io/docs">documentation</a> to learn how to use.</p>
+
       
     </div>
 
@@ -661,12 +719,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

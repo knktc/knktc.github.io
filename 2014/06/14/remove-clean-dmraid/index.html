@@ -20,20 +20,20 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="If a disk keeps getting claimed by LVM because of stale dmraid metadata, disabling and clearing the old RAID signature can help.">
+  <meta name="description" content="近期遇到一个问题，一台服务器的一个sdb磁盘总会被LVM接管，无法自由按照分区来挂载，且在将此磁盘进行格式化的时候会提示磁盘正在被占用，无法直接格式化磁盘。对此在网上查找了相关的资料，发现问题可能是由于该磁盘带有dmraid的残留信息才造成的。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Clean Up Leftover dmraid Metadata">
+<meta property="og:title" content="清除dmraid残留信息">
 <meta property="og:url" content="https://knktc.com/2014/06/14/remove-clean-dmraid/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="If a disk keeps getting claimed by LVM because of stale dmraid metadata, disabling and clearing the old RAID signature can help.">
+<meta property="og:description" content="近期遇到一个问题，一台服务器的一个sdb磁盘总会被LVM接管，无法自由按照分区来挂载，且在将此磁盘进行格式化的时候会提示磁盘正在被占用，无法直接格式化磁盘。对此在网上查找了相关的资料，发现问题可能是由于该磁盘带有dmraid的残留信息才造成的。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2014-06-14T00:57:48.000Z">
-<meta property="article:modified_time" content="2026-04-29T00:56:08.878Z">
+<meta property="article:modified_time" content="2019-05-26T05:17:12.000Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="lvm">
 <meta property="article:tag" content="dmraid">
+<meta property="article:tag" content="清除">
 <meta property="article:tag" content="raid">
-<meta property="article:tag" content="cleanup">
 <meta name="twitter:card" content="summary">
 
 <link rel="canonical" href="https://knktc.com/2014/06/14/remove-clean-dmraid/">
@@ -52,7 +52,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2014&#x2F;06&#x2F;14&#x2F;remove-clean-dmraid&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2014&#x2F;06&#x2F;14&#x2F;remove-clean-dmraid&#x2F;">
 
-  <title>Clean Up Leftover dmraid Metadata | knktc的杂乱空间</title>
+  <title>清除dmraid残留信息 | knktc的杂乱空间</title>
   
 
 
@@ -183,7 +183,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Clean Up Leftover dmraid Metadata
+          清除dmraid残留信息
         </h1>
 
         <div class="post-meta">
@@ -200,11 +200,10 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:56:08" itemprop="dateModified" datetime="2026-04-29T08:56:08+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
-            <div class="post-description">If a disk keeps getting claimed by LVM because of stale dmraid metadata, disabling and clearing the old RAID signature can help.</div>
 
         </div>
       </header>
@@ -215,30 +214,24 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>I recently ran into a problem where a server’s <code>sdb</code> disk kept getting claimed by LVM, so I could not mount it freely by partition. Formatting also complained that the disk was in use. After some research, I found that leftover <code>dmraid</code> metadata was probably the cause.</p>
+        <p>近期遇到一个问题，一台服务器的一个sdb磁盘总会被LVM接管，无法自由按照分区来挂载，且在将此磁盘进行格式化的时候会提示磁盘正在被占用，无法直接格式化磁盘。对此在网上查找了相关的资料，发现问题可能是由于该磁盘带有dmraid的残留信息才造成的。  </p>
 <span id="more"></span>
 
-<p><code>dmraid</code> stands for Device Mapper RAID. It uses the Linux kernel’s device-mapper mechanism to provide device files for various RAID implementations, allowing hardware RAID devices to be used from Red Hat Enterprise Linux and similar systems.</p>
-<p>Instead of going into all the background details, here is the practical cleanup process.</p>
-<p>To erase the leftover <code>dmraid</code> metadata from <code>/dev/sdb</code>, use the following steps:</p>
-<ol>
-<li>Check the current <code>dmraid</code> information:</li>
-</ol>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dmraid -r</span><br></pre></td></tr></table></figure>
-
-<p>At this point, you should be able to see that <code>/dev/sdb</code> belongs to a <code>dmraid</code> set.</p>
-<ol start="2">
-<li>Deactivate the <code>dmraid</code> device:</li>
-</ol>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dmraid -a n [raid_device]</span><br></pre></td></tr></table></figure>
-
-<p>If you do not specify a RAID device file, all detected <code>dmraid</code> devices on the system will be marked inactive.</p>
-<ol start="3">
-<li>Try removing the <code>dmraid</code> mapping:</li>
-</ol>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dmraid -x [raid_device]</span><br></pre></td></tr></table></figure>
-
-<p>This step is only a best effort, because in many cases the RAID entry still cannot be removed cleanly. At that point, you can simply reformat <code>/dev/sdb</code>. After formatting and rebooting, the device should no longer be automatically claimed by LVM.</p>
+<p>dmraid 全名为设备对应器磁盘阵列（Device Mapper RAID），利用Linux内核提供的设备对应器（Device Mapper）机制 ，为多种磁盘阵列设备提供磁盘阵列的设备文件，让用户可以在 Red Hat Enterprise Linux系统中使用硬件磁盘阵列设备。具体的信息可以在Google上找到，这里直接讲dmraid的残留信息的清除。   </p>
+<p>dmraid的相关操作在linux命令行环境中通过dmraid命令来实现，为了擦除sdb磁盘的残留信息，需要以下几步：   </p>
+<p>1.使用以下命令查看当前的dmraid信息：  </p>
+<blockquote>
+<p>dmraid -r   </p>
+</blockquote>
+<p>此时应该可以看到/dev/sdb磁盘属于一个dmraid组中<br>2.停用dmraid：   </p>
+<blockquote>
+<p>dmraid -a n [raid设备文件]   </p>
+</blockquote>
+<p>在不添加raid设备文件参数的情况下，可以将当前系统中所有的dmraid都设置为非活动状态<br>3.尝试删除dmraid</p>
+<blockquote>
+<p>dmraid -x [raid设备文件]   </p>
+</blockquote>
+<p>这一步只能作为尝试，因为很大的可能是该raid无法删除。此时只需要直接把/dev/sdb设备格式化就可以了。格式化完毕后尝试重启就可以发现，此时该设备已经不会被LVM接管了。</p>
 
     </div>
 
@@ -285,7 +278,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2014/06/14/remove-clean-dmraid/" title="Clean Up Leftover dmraid Metadata">https://knktc.com/2014/06/14/remove-clean-dmraid/</a>
+    <a href="https://knktc.com/2014/06/14/remove-clean-dmraid/" title="清除dmraid残留信息">https://knktc.com/2014/06/14/remove-clean-dmraid/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -317,8 +310,8 @@
           <div class="post-tags">
               <a href="/tags/lvm/" rel="tag"># lvm</a>
               <a href="/tags/dmraid/" rel="tag"># dmraid</a>
+              <a href="/tags/%E6%B8%85%E9%99%A4/" rel="tag"># 清除</a>
               <a href="/tags/raid/" rel="tag"># raid</a>
-              <a href="/tags/cleanup/" rel="tag"># cleanup</a>
           </div>
 
         
@@ -327,12 +320,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2014/06/05/easy_install-google-protobuf/" rel="prev" title="Install Google's protobuf with easy_install">
-      <i class="fa fa-chevron-left"></i> Install Google's protobuf with easy_install
+    <a href="/2014/06/05/easy_install-google-protobuf/" rel="prev" title="使用easy_install安装google protobuf">
+      <i class="fa fa-chevron-left"></i> 使用easy_install安装google protobuf
     </a></div>
       <div class="post-nav-item">
-    <a href="/2014/06/29/use-python-to-control-hive-hiveserver2/" rel="next" title="Use Python to Query Hive Through HiveServer2">
-      Use Python to Query Hive Through HiveServer2 <i class="fa fa-chevron-right"></i>
+    <a href="/2014/06/29/use-python-to-control-hive-hiveserver2/" rel="next" title="使用python来操作hive(通过pyhs2和HiveServer2)">
+      使用python来操作hive(通过pyhs2和HiveServer2) <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -417,12 +410,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

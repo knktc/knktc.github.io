@@ -20,15 +20,15 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="If Kibana 3 cannot connect to Elasticsearch even though the port is open, the real issue may be missing CORS headers.">
+  <meta name="description" content="最近准备升级下使用了很久的ELK组合，将kibana从3代升级到4代，将elasticsearch从1.3升级到1.5。升级完了一看，Kibana 4现在问题真的很多啊，功能是强大了，但是易用性也下降了，而且也不兼容Kibana 3的配置数据。没辙，只能把Kibana 4给降级回去。但是一降级，却发现Kibana不好使了，页面一直显示  “Error Could not contact Elast">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Fix &quot;Could not contact Elasticsearch&quot; in Kibana 3">
+<meta property="og:title" content="Kibana 3无法连接到elasticsearch">
 <meta property="og:url" content="https://knktc.com/2015/05/10/kibana-could-not-contact-elasticsearch/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="If Kibana 3 cannot connect to Elasticsearch even though the port is open, the real issue may be missing CORS headers.">
+<meta property="og:description" content="最近准备升级下使用了很久的ELK组合，将kibana从3代升级到4代，将elasticsearch从1.3升级到1.5。升级完了一看，Kibana 4现在问题真的很多啊，功能是强大了，但是易用性也下降了，而且也不兼容Kibana 3的配置数据。没辙，只能把Kibana 4给降级回去。但是一降级，却发现Kibana不好使了，页面一直显示  “Error Could not contact Elast">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2015-05-10T02:49:51.000Z">
-<meta property="article:modified_time" content="2026-04-29T01:04:56.848Z">
+<meta property="article:modified_time" content="2019-05-26T05:17:12.000Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="elasticsearch">
 <meta property="article:tag" content="kibana">
@@ -50,7 +50,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2015&#x2F;05&#x2F;10&#x2F;kibana-could-not-contact-elasticsearch&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2015&#x2F;05&#x2F;10&#x2F;kibana-could-not-contact-elasticsearch&#x2F;">
 
-  <title>Fix "Could not contact Elasticsearch" in Kibana 3 | knktc的杂乱空间</title>
+  <title>Kibana 3无法连接到elasticsearch | knktc的杂乱空间</title>
   
 
 
@@ -181,7 +181,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Fix "Could not contact Elasticsearch" in Kibana 3
+          Kibana 3无法连接到elasticsearch
         </h1>
 
         <div class="post-meta">
@@ -198,11 +198,10 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:04:56" itemprop="dateModified" datetime="2026-04-29T09:04:56+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
-            <div class="post-description">If Kibana 3 cannot connect to Elasticsearch even though the port is open, the real issue may be missing CORS headers.</div>
 
         </div>
       </header>
@@ -213,23 +212,22 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>I recently upgraded an old ELK stack, moving Kibana from version 3 to version 4 and Elasticsearch from 1.3 to 1.5. After the upgrade, Kibana 4 still felt rough, so I rolled it back to Kibana 3.</p>
-<p>After downgrading, Kibana stopped working and kept showing this message:</p>
+        <p>最近准备升级下使用了很久的ELK组合，将kibana从3代升级到4代，将elasticsearch从1.3升级到1.5。升级完了一看，Kibana 4现在问题真的很多啊，功能是强大了，但是易用性也下降了，而且也不兼容Kibana 3的配置数据。没辙，只能把Kibana 4给降级回去。但是一降级，却发现Kibana不好使了，页面一直显示</p>
 <blockquote>
-<p>Error Could not contact Elasticsearch at <a target="_blank" rel="noopener" href="http://elasticsearch.host:9200/">http://elasticsearch.host:9200</a>. Please ensure that Elasticsearch is reachable from your system.</p>
+<p>“Error Could not contact Elasticsearch at <a target="_blank" rel="noopener" href="http://elasticsearch.host:9200/">http://elasticsearch.host:9200</a>. Please ensure that Elasticsearch is reachable from your system.”</p>
 </blockquote>
+<p>Kibana不明原因地连接不到elasticsearch了。</p>
 <span id="more"></span>
 
-<p>Directly visiting port <code>9200</code> on the Elasticsearch host from the browser worked fine, which showed that Elasticsearch itself was reachable.</p>
-<p>Opening Chrome DevTools and checking the Console revealed the real error:</p>
+<p>从浏览器中直接访问elasticsearch主机的9200端口，没有问题，表明elasticsearch实际上是开启了端口的。于是问题就锁定到了Kibana 3和elasticsearch 1.5的兼容问题上了。这个时候尝试打开chrome开发者模式的Console窗口，发现了以下的报错：</p>
 <blockquote>
 <p>XMLHttpRequest cannot load <a target="_blank" rel="noopener" href="http://elasticsearch.host:9200/_nodes">http://elasticsearch.host:9200/_nodes</a>. No ‘Access-Control-Allow-Origin’ header is present on the requested resource. Origin ‘<a target="_blank" rel="noopener" href="http://log.host&/#39;">http://log.host&#39;</a> is therefore not allowed access.</p>
 </blockquote>
-<p>The fix is to enable CORS in <code>elasticsearch.yml</code>:</p>
-<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">http.cors.allow-origin:</span> <span class="string">&quot;/.*/&quot;</span></span><br><span class="line"><span class="attr">http.cors.enabled:</span> <span class="literal">true</span></span><br></pre></td></tr></table></figure>
+<p>google了下这个错误，果然有不少人也遇到过，似乎这问题是从elasticsearch 1.4.2版本就开始有了，找到的一个github的链接中描述了解决的方法：在elasticsearch的配置文件elastcisearch.yml中加入以下配置即可：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http.cors.allow-origin: &quot;&#x2F;.*&#x2F;&quot;http.cors.enabled: true</span><br></pre></td></tr></table></figure>
 
-<p>Reference:</p>
-<p><a target="_blank" rel="noopener" href="https://gist.github.com/rmoff/379e6ce46eb128110f38">https://gist.github.com/rmoff/379e6ce46eb128110f38</a></p>
+<p>该解决方案链接为：<a target="_blank" rel="noopener" href="https://gist.github.com/rmoff/379e6ce46eb128110f38">https://gist.github.com/rmoff/379e6ce46eb128110f38</a></p>
+<p>还是希望Kibana 4早日成型啊。</p>
 
     </div>
 
@@ -276,7 +274,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2015/05/10/kibana-could-not-contact-elasticsearch/" title="Fix &quot;Could not contact Elasticsearch&quot; in Kibana 3">https://knktc.com/2015/05/10/kibana-could-not-contact-elasticsearch/</a>
+    <a href="https://knktc.com/2015/05/10/kibana-could-not-contact-elasticsearch/" title="Kibana 3无法连接到elasticsearch">https://knktc.com/2015/05/10/kibana-could-not-contact-elasticsearch/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -316,12 +314,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2015/02/21/pg_dump-password/" rel="prev" title="Run pg_dump Without Entering a Password">
-      <i class="fa fa-chevron-left"></i> Run pg_dump Without Entering a Password
+    <a href="/2015/02/21/pg_dump-password/" rel="prev" title="pg_dump命令不输入密码">
+      <i class="fa fa-chevron-left"></i> pg_dump命令不输入密码
     </a></div>
       <div class="post-nav-item">
-    <a href="/2016/06/10/elasticsearch-multiple-instances/" rel="next" title="Run Multiple Elasticsearch Instances on One Server">
-      Run Multiple Elasticsearch Instances on One Server <i class="fa fa-chevron-right"></i>
+    <a href="/2016/06/10/elasticsearch-multiple-instances/" rel="next" title="ElasticSearch单机双实例的配置方法">
+      ElasticSearch单机双实例的配置方法 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -406,12 +404,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

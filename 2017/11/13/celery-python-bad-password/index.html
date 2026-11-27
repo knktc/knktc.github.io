@@ -20,21 +20,21 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="If a RabbitMQ password contains characters like ?, URL-encode it before building the Celery broker URL.">
+  <meta name="description" content="由于某些原因，我们会在密码中加入一些特殊字符，如标点符号等，来加强密码的强度，当在rabbitmq中使用这类包含问号等特殊字符的密码时，celery却遇到了处理错误的问题。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Fix Special Characters in Celery Broker Passwords">
+<meta property="og:title" content="解决celery中用户密码带有特殊字符的问题">
 <meta property="og:url" content="https://knktc.com/2017/11/13/celery-python-bad-password/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="If a RabbitMQ password contains characters like ?, URL-encode it before building the Celery broker URL.">
+<meta property="og:description" content="由于某些原因，我们会在密码中加入一些特殊字符，如标点符号等，来加强密码的强度，当在rabbitmq中使用这类包含问号等特殊字符的密码时，celery却遇到了处理错误的问题。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2017-11-13T08:43:49.000Z">
-<meta property="article:modified_time" content="2026-04-29T01:36:04.153Z">
+<meta property="article:modified_time" content="2019-05-26T05:17:12.000Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="celery">
 <meta property="article:tag" content="rabbitmq">
 <meta property="article:tag" content="python">
-<meta property="article:tag" content="password">
-<meta property="article:tag" content="escaping">
+<meta property="article:tag" content="密码">
+<meta property="article:tag" content="转义">
 <meta name="twitter:card" content="summary">
 
 <link rel="canonical" href="https://knktc.com/2017/11/13/celery-python-bad-password/">
@@ -53,7 +53,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2017&#x2F;11&#x2F;13&#x2F;celery-python-bad-password&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2017&#x2F;11&#x2F;13&#x2F;celery-python-bad-password&#x2F;">
 
-  <title>Fix Special Characters in Celery Broker Passwords | knktc的杂乱空间</title>
+  <title>解决celery中用户密码带有特殊字符的问题 | knktc的杂乱空间</title>
   
 
 
@@ -184,7 +184,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Fix Special Characters in Celery Broker Passwords
+          解决celery中用户密码带有特殊字符的问题
         </h1>
 
         <div class="post-meta">
@@ -201,11 +201,10 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:36:04" itemprop="dateModified" datetime="2026-04-29T09:36:04+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
-            <div class="post-description">If a RabbitMQ password contains characters like ?, URL-encode it before building the Celery broker URL.</div>
 
         </div>
       </header>
@@ -216,23 +215,22 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>For security reasons, passwords often include special characters such as punctuation. But when using RabbitMQ with Celery, a password containing characters like <code>?</code> can break broker URL parsing.</p>
-<span id="more"></span>
+        <p>由于某些原因，我们会在密码中加入一些特殊字符，如标点符号等，来加强密码的强度，当在rabbitmq中使用这类包含问号等特殊字符的密码时，celery却遇到了处理错误的问题。</p>
+<span id="more"></span>   
 
-<p>Suppose we want to connect to a RabbitMQ server with username <code>admin</code> and password <code>mypass?1234</code>. A broker URL might look like this:</p>
-<figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">amqp://admin:mypass?1234@test.knktc.com//</span><br></pre></td></tr></table></figure>
+<p>我们编写一个broker的url如下，我们需要连接一个rabbitmq服务器，使用的用户名为admin，密码为mypass?1234：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">amqp:&#x2F;&#x2F;admin:mypass?1234@test.knktc.com&#x2F;&#x2F;</span><br></pre></td></tr></table></figure>
 
-<p>And the Celery code might look like this:</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> celery <span class="keyword">import</span> Celery</span><br><span class="line"></span><br><span class="line">RMQ_URL = <span class="string">&#x27;amqp://admin:mypass?1234@test.knktc.com//&#x27;</span></span><br><span class="line">app = Celery(<span class="string">&#x27;tasks&#x27;</span>, broker=RMQ_URL)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="meta">@app.task</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">add</span>(<span class="params">x, y</span>):</span></span><br><span class="line">    <span class="keyword">return</span> x + y</span><br></pre></td></tr></table></figure>
+<p>把这个URL用于以下的代码中：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">from celery import Celery</span><br><span class="line"># config</span><br><span class="line">RMQ_URL &#x3D; &#39;amqp:&#x2F;&#x2F;admin:mypass?1234@test.knktc.com&#x2F;&#x2F;&#39;</span><br><span class="line">app &#x3D; Celery(&#39;tasks&#39;, broker&#x3D;RMQ_URL)</span><br><span class="line"> </span><br><span class="line">@app.task</span><br><span class="line">def add(x, y):</span><br><span class="line">    return x + y</span><br></pre></td></tr></table></figure>
 
-<p>Running that code produces an error like this:</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ValueError: invalid literal for int() with base 10: &#x27;mypass&#x27;</span><br></pre></td></tr></table></figure>
+<p>一运行就会报以下的错误：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ValueError: invalid literal for int() with base 10: &#39;mypass&#39;</span><br></pre></td></tr></table></figure>
 
-<p>The problem is that the <code>?</code> in the password is being interpreted as part of the URL syntax.</p>
-<p>The solution is to URL-encode the password first:</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> celery <span class="keyword">import</span> Celery</span><br><span class="line"><span class="keyword">from</span> urllib <span class="keyword">import</span> quote</span><br><span class="line"></span><br><span class="line">PASSWORD = quote(<span class="string">&#x27;mypass?1234&#x27;</span>)</span><br><span class="line">RMQ_URL = <span class="string">&#x27;amqp://admin:&#123;&#125;@test.knktc.com//&#x27;</span>.<span class="built_in">format</span>(PASSWORD)</span><br><span class="line">app = Celery(<span class="string">&#x27;tasks&#x27;</span>, broker=RMQ_URL)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="meta">@app.task</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">add</span>(<span class="params">x, y</span>):</span></span><br><span class="line">    <span class="keyword">return</span> x + y</span><br></pre></td></tr></table></figure>
+<p>原因就是因为密码中带有问号，导致了程序出错。<br>此时解决的方案就是把这个密码用urlencode处理下，处理后的代码如下：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">from celery import Celery</span><br><span class="line">from urllib import quote</span><br><span class="line"># config</span><br><span class="line">PASSWORD &#x3D; quote(&#39;mypass?1234&#39;)</span><br><span class="line">RMQ_URL &#x3D; &#39;amqp:&#x2F;&#x2F;admin:&#123;&#125;@test.knktc.com&#x2F;&#x2F;&#39;.format(PASSWORD)</span><br><span class="line">app &#x3D; Celery(&#39;tasks&#39;, broker&#x3D;RMQ_URL)</span><br><span class="line"> </span><br><span class="line">@app.task</span><br><span class="line">def add(x, y):</span><br><span class="line">    return x + y</span><br></pre></td></tr></table></figure>
 
-<p>After that, the connection works normally.</p>
+<p>这次就可以欢快地运行了。</p>
 
     </div>
 
@@ -279,7 +277,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2017/11/13/celery-python-bad-password/" title="Fix Special Characters in Celery Broker Passwords">https://knktc.com/2017/11/13/celery-python-bad-password/</a>
+    <a href="https://knktc.com/2017/11/13/celery-python-bad-password/" title="解决celery中用户密码带有特殊字符的问题">https://knktc.com/2017/11/13/celery-python-bad-password/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -312,8 +310,8 @@
               <a href="/tags/celery/" rel="tag"># celery</a>
               <a href="/tags/rabbitmq/" rel="tag"># rabbitmq</a>
               <a href="/tags/python/" rel="tag"># python</a>
-              <a href="/tags/password/" rel="tag"># password</a>
-              <a href="/tags/escaping/" rel="tag"># escaping</a>
+              <a href="/tags/%E5%AF%86%E7%A0%81/" rel="tag"># 密码</a>
+              <a href="/tags/%E8%BD%AC%E4%B9%89/" rel="tag"># 转义</a>
           </div>
 
         
@@ -322,12 +320,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2017/04/19/fedora-no-network-docker-not-start/" rel="prev" title="Fix Docker Not Starting on Fedora 25 Without a Network Connection">
-      <i class="fa fa-chevron-left"></i> Fix Docker Not Starting on Fedora 25 Without a Network Connection
+    <a href="/2017/04/19/fedora-no-network-docker-not-start/" rel="prev" title="解决fedora 25无网情况下docker无法启动的问题">
+      <i class="fa fa-chevron-left"></i> 解决fedora 25无网情况下docker无法启动的问题
     </a></div>
       <div class="post-nav-item">
-    <a href="/2018/05/26/pyajs/" rel="next" title="A New Casual Interest Group">
-      A New Casual Interest Group <i class="fa fa-chevron-right"></i>
+    <a href="/2018/05/26/pyajs/" rel="next" title="新成立的业余兴趣小组">
+      新成立的业余兴趣小组 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -412,12 +410,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

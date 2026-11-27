@@ -20,18 +20,19 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="How to use Celery broadcast queues so multiple workers can receive and run the same task at the same time.">
+  <meta name="description" content="最近琢磨给自己的系统加上个Agent来实现配置变更和监控信息采集等任务，因为这个系统是多实例部署的，所以这些Agent可能需要同时运行相同的任务。因为我们正好在用celery，celery支持广播任务，所有的worker都能收到相同的任务，正好就能用这个特性来实现Agent的功能了。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Using Celery broadcast tasks">
+<meta property="og:title" content="使用Celery来广播任务">
 <meta property="og:url" content="https://knktc.com/2022/03/26/use-celery-broadcast-queue/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="How to use Celery broadcast queues so multiple workers can receive and run the same task at the same time.">
+<meta property="og:description" content="最近琢磨给自己的系统加上个Agent来实现配置变更和监控信息采集等任务，因为这个系统是多实例部署的，所以这些Agent可能需要同时运行相同的任务。因为我们正好在用celery，celery支持广播任务，所有的worker都能收到相同的任务，正好就能用这个特性来实现Agent的功能了。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-03-26T13:35:13.000Z">
-<meta property="article:modified_time" content="2026-04-22T02:02:38.222Z">
+<meta property="article:modified_time" content="2022-03-26T15:15:15.000Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="celery">
 <meta property="article:tag" content="rabbitmq">
+<meta property="article:tag" content="广播">
 <meta property="article:tag" content="broadcast">
 <meta name="twitter:card" content="summary">
 
@@ -51,7 +52,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2022&#x2F;03&#x2F;26&#x2F;use-celery-broadcast-queue&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2022&#x2F;03&#x2F;26&#x2F;use-celery-broadcast-queue&#x2F;">
 
-  <title>Using Celery broadcast tasks | knktc的杂乱空间</title>
+  <title>使用Celery来广播任务 | knktc的杂乱空间</title>
   
 
 
@@ -182,7 +183,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Using Celery broadcast tasks
+          使用Celery来广播任务
         </h1>
 
         <div class="post-meta">
@@ -191,19 +192,12 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">发表于</span>
+              
 
-              <time title="创建时间：2022-03-26 21:35:13" itemprop="dateCreated datePublished" datetime="2022-03-26T21:35:13+08:00">2022-03-26</time>
+              <time title="创建时间：2022-03-26 21:35:13 / 修改时间：23:15:15" itemprop="dateCreated datePublished" datetime="2022-03-26T21:35:13+08:00">2022-03-26</time>
             </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-22 10:02:38" itemprop="dateModified" datetime="2026-04-22T10:02:38+08:00">2026-04-22</time>
-              </span>
 
           
-            <div class="post-description">How to use Celery broadcast queues so multiple workers can receive and run the same task at the same time.</div>
 
         </div>
       </header>
@@ -214,33 +208,34 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>I recently wanted to add an Agent component to one of my systems for tasks such as configuration updates and monitoring data collection.</p>
-<p>Because the system is deployed with multiple instances, those agents may need to run the same task at the same time. Since we were already using Celery, its broadcast feature turned out to be a good fit: the same task can be delivered to every worker.</p>
+        <p>最近琢磨给自己的系统加上个Agent来实现配置变更和监控信息采集等任务，因为这个系统是多实例部署的，所以这些Agent可能需要同时运行相同的任务。因为我们正好在用celery，celery支持广播任务，所有的worker都能收到相同的任务，正好就能用这个特性来实现Agent的功能了。</p>
 <span id="more"></span>
 
-<p>To test the idea, I first wrote a simple task:</p>
+
+
+<p>为了测试下广播任务的效果，先写个示例任务：</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># filename: agent.py</span></span><br><span class="line"><span class="keyword">import</span> datetime</span><br><span class="line"><span class="keyword">from</span> celery <span class="keyword">import</span> shared_task</span><br><span class="line"></span><br><span class="line"><span class="meta">@shared_task(<span class="params">bind=<span class="literal">True</span></span>)</span></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">test</span>(<span class="params">self</span>):</span></span><br><span class="line">    name = self.request.hostname</span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">f&#x27;/tmp/<span class="subst">&#123;name&#125;</span>&#x27;</span>, <span class="string">&#x27;w&#x27;</span>) <span class="keyword">as</span> f:</span><br><span class="line">        f.write(<span class="built_in">str</span>(datetime.datetime.now()))</span><br></pre></td></tr></table></figure>
 
-<p>This task reads the worker hostname from <code>self.request.hostname</code>, then creates a file under <code>/tmp</code> with that hostname as the filename and the execution time as the content.</p>
-<p>In other words, if the broadcast works correctly, multiple files should appear in <code>/tmp</code> at the same time, one for each worker bound to the queue.</p>
-<p>Then I added the following Celery app configuration:</p>
+<p>稍微解释下，test这个任务会获取执行该任务的worker的hostname，然后以该hostname为文件名在/tmp目录下创建出来文件，文件中包含有执行任务的时间。</p>
+<p>也就是说，如果测试ok的话，在这个test任务执行的时候，在/tmp目录下应该会同时生成多个文件：有几个worker绑定到这个队列就会有几个文件。</p>
+<p>然后在celery的app配置代码中加入以下的代码：</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> kombu.common <span class="keyword">import</span> Broadcast</span><br><span class="line"></span><br><span class="line">app.conf.task_queues = (Broadcast(<span class="string">&#x27;broadcast_tasks&#x27;</span>),)</span><br><span class="line">app.conf.task_routes = &#123;</span><br><span class="line">    <span class="string">&#x27;agent.test&#x27;</span>: &#123;</span><br><span class="line">        <span class="string">&#x27;queue&#x27;</span>: <span class="string">&#x27;broadcast_tasks&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;exchange&#x27;</span>: <span class="string">&#x27;broadcast_tasks&#x27;</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>This defines a queue named <code>broadcast_tasks</code>, and the <code>agent.test</code> task is routed through the <code>broadcast_tasks</code> exchange.</p>
-<p>On the worker side, I started two workers bound to <code>broadcast_tasks</code>, one named <code>agent1</code> and the other <code>agent2</code>:</p>
+<p>这里定义了一个名为broadcast_tasks的队列，然后agent.test的任务都会通过broadcast_tasks这个exchange来发出。</p>
+<p>在celery worker方面，试着启动这么两个worker绑定broadcast_tasks队列，这两个worker一个叫agent1，一个叫agent2：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">celery -A boss2_manager worker --pidfile=/var/run/celeryworker_agent1.pid -Q broadcast_tasks -n agent1@%h</span><br><span class="line">celery -A boss2_manager worker --pidfile=/var/run/celeryworker_agent2.pid -Q broadcast_tasks -n agent2@%h</span><br></pre></td></tr></table></figure>
 
-<p>If RabbitMQ is used as the broker, you can also see this in its management UI: a Celery broadcast queue is effectively a <code>fanout</code> exchange plus one queue per worker bound to it.</p>
-<p>Then I simply triggered the task with <code>delay()</code>:</p>
+<p>celery worker启动后，如果使用了RabbitMQ作为broker的话，可以在管理界面中看到，广播类型的队列对于RabbitMQ来说就是一个fanout类型的exchange外加多个队列：启动一个worker就创建一个队列绑定到这个fanout exchange上。</p>
+<p>试着直接用delay方法调用下这个test任务：</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> agent <span class="keyword">import</span> test</span><br><span class="line"></span><br><span class="line">test.delay()</span><br></pre></td></tr></table></figure>
 
-<p>Checking <code>/tmp</code> afterward, I found two files:</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">agent1@knktc-rmbp.local</span><br><span class="line">agent2@knktc-rmbp.local</span><br></pre></td></tr></table></figure>
+<p>然后去/tmp目录下看看，发现已经出现了两个文件，命名分别为：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">agent1@knktc-rmbp.local</span><br><span class="line">agent2@knktc-rmbp.local</span><br></pre></td></tr></table></figure>
 
-<p>The timestamps inside them were almost the same.</p>
-<p>That was enough to confirm the approach, so I ended up using this method for the Agent feature.</p>
-<h2 id="Reference"><a href="#Reference" class="headerlink" title="Reference"></a>Reference</h2><ul>
-<li>Celery broadcast documentation: <a target="_blank" rel="noopener" href="https://docs.celeryq.dev/en/stable/userguide/routing.html#broadcast">https://docs.celeryq.dev/en/stable/userguide/routing.html#broadcast</a></li>
+<p>打开文件看看内容，两个文件中记录的时间相差不大。</p>
+<p>OK，就用这个方法来做Agent吧。</p>
+<h1 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h1><ul>
+<li>Celery Broadcast的官方文档(吐槽下，最近官方把原来的celeryproject.org域名给搞丢了，最后只好搞了个新的~)：<a target="_blank" rel="noopener" href="https://docs.celeryq.dev/en/stable/userguide/routing.html#broadcast">https://docs.celeryq.dev/en/stable/userguide/routing.html#broadcast</a></li>
 </ul>
 
     </div>
@@ -288,7 +283,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2022/03/26/use-celery-broadcast-queue/" title="Using Celery broadcast tasks">https://knktc.com/2022/03/26/use-celery-broadcast-queue/</a>
+    <a href="https://knktc.com/2022/03/26/use-celery-broadcast-queue/" title="使用Celery来广播任务">https://knktc.com/2022/03/26/use-celery-broadcast-queue/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -320,6 +315,7 @@
           <div class="post-tags">
               <a href="/tags/celery/" rel="tag"># celery</a>
               <a href="/tags/rabbitmq/" rel="tag"># rabbitmq</a>
+              <a href="/tags/%E5%B9%BF%E6%92%AD/" rel="tag"># 广播</a>
               <a href="/tags/broadcast/" rel="tag"># broadcast</a>
           </div>
 
@@ -329,12 +325,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2022/03/23/where-to-place-mib-files-in-ubuntu/" rel="prev" title="How to import SNMP MIB files on Ubuntu">
-      <i class="fa fa-chevron-left"></i> How to import SNMP MIB files on Ubuntu
+    <a href="/2022/03/23/where-to-place-mib-files-in-ubuntu/" rel="prev" title="Ubuntu系统中如何导入SNMP MIB库文件">
+      <i class="fa fa-chevron-left"></i> Ubuntu系统中如何导入SNMP MIB库文件
     </a></div>
       <div class="post-nav-item">
-    <a href="/2022/04/22/set-mirror-when-installing-poerty/" rel="next" title="Using a mirror to speed up Poetry installation">
-      Using a mirror to speed up Poetry installation <i class="fa fa-chevron-right"></i>
+    <a href="/2022/04/22/set-mirror-when-installing-poerty/" rel="next" title="使用镜像来加快Poetry的安装">
+      使用镜像来加快Poetry的安装 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -394,7 +390,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Reference"><span class="nav-number">1.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%82%E8%80%83"><span class="nav-number">1.</span> <span class="nav-text">参考</span></a></li></ol></div>
           <div class="post-sidebar-wechat motion-element">
             <img
               class="post-sidebar-wechat-image"
@@ -420,12 +416,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

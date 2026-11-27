@@ -20,20 +20,20 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="A simple pyhs2 example for connecting to HiveServer2 from Python, running a query, and fetching the results.">
+  <meta name="description" content="HiveServer2为客户端在远程执行hive查询提供了接口，通过Thrift RPC来实现，还提供了多用户并发和认证功能。目前使用python的用户可以通过pyhs2这个模块来连接HiveServer2，实现查询和取回结果的操作。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Use Python to Query Hive Through HiveServer2">
+<meta property="og:title" content="使用python来操作hive(通过pyhs2和HiveServer2)">
 <meta property="og:url" content="https://knktc.com/2014/06/29/use-python-to-control-hive-hiveserver2/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="A simple pyhs2 example for connecting to HiveServer2 from Python, running a query, and fetching the results.">
+<meta property="og:description" content="HiveServer2为客户端在远程执行hive查询提供了接口，通过Thrift RPC来实现，还提供了多用户并发和认证功能。目前使用python的用户可以通过pyhs2这个模块来连接HiveServer2，实现查询和取回结果的操作。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2014-06-29T05:37:10.000Z">
-<meta property="article:modified_time" content="2026-04-29T02:01:23.634Z">
+<meta property="article:modified_time" content="2019-05-26T05:17:12.000Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="python">
 <meta property="article:tag" content="hive">
-<meta property="article:tag" content="hadoop">
 <meta property="article:tag" content="hiveserver2">
+<meta property="article:tag" content="hadoop">
 <meta property="article:tag" content="pyhs2">
 <meta name="twitter:card" content="summary">
 
@@ -53,7 +53,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2014&#x2F;06&#x2F;29&#x2F;use-python-to-control-hive-hiveserver2&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2014&#x2F;06&#x2F;29&#x2F;use-python-to-control-hive-hiveserver2&#x2F;">
 
-  <title>Use Python to Query Hive Through HiveServer2 | knktc的杂乱空间</title>
+  <title>使用python来操作hive(通过pyhs2和HiveServer2) | knktc的杂乱空间</title>
   
 
 
@@ -184,7 +184,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Use Python to Query Hive Through HiveServer2
+          使用python来操作hive(通过pyhs2和HiveServer2)
         </h1>
 
         <div class="post-meta">
@@ -201,11 +201,10 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 10:01:23" itemprop="dateModified" datetime="2026-04-29T10:01:23+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
-            <div class="post-description">A simple pyhs2 example for connecting to HiveServer2 from Python, running a query, and fetching the results.</div>
 
         </div>
       </header>
@@ -216,20 +215,19 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>HiveServer2 provides a remote interface for executing Hive queries, built on Thrift RPC, and also supports multi-user concurrency and authentication.</p>
-<p>For Python users, the <code>pyhs2</code> module can be used to connect to HiveServer2, execute queries, and fetch results.</p>
-<span id="more"></span>
+        <p>HiveServer2为客户端在远程执行hive查询提供了接口，通过Thrift RPC来实现，还提供了多用户并发和认证功能。目前使用python的用户可以通过pyhs2这个模块来连接HiveServer2，实现查询和取回结果的操作。    </p>
+<span id="more"></span>   
 
-<p>The <code>pyhs2</code> project is hosted on GitHub:</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/BradRuderman/pyhs2">https://github.com/BradRuderman/pyhs2</a></p>
-<p>It can be installed with:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">easy_install pyhs2</span><br></pre></td></tr></table></figure>
-
-<p>If installation fails, try installing these dependencies first:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">yum install cyrus-sasl-plain</span><br><span class="line">yum install cyrus-sasl-devel</span><br></pre></td></tr></table></figure>
-
-<p>Here is a simple test script. <code>pyhs2</code> provides the basics quite nicely, and since query results are returned as lists, it is convenient for daily scheduled scripts and lightweight automation.</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">#!/usr/bin/env python</span></span><br><span class="line"><span class="comment"># -*- coding: utf-8 -*-</span></span><br><span class="line"></span><br><span class="line">__author__ = <span class="string">&#x27;knktc&#x27;</span></span><br><span class="line">__version__ = <span class="string">&#x27;0.1&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> pyhs2</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">HiveClient</span>:</span></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">__init__</span>(<span class="params">self, db_host, user, password, database, port=<span class="number">10000</span>, authMechanism=<span class="string">&quot;PLAIN&quot;</span></span>):</span></span><br><span class="line">        self.conn = pyhs2.connect(host=db_host,</span><br><span class="line">                                  port=port,</span><br><span class="line">                                  authMechanism=authMechanism,</span><br><span class="line">                                  user=user,</span><br><span class="line">                                  password=password,</span><br><span class="line">                                  database=database)</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">query</span>(<span class="params">self, sql</span>):</span></span><br><span class="line">        <span class="keyword">with</span> self.conn.cursor() <span class="keyword">as</span> cursor:</span><br><span class="line">            cursor.execute(sql)</span><br><span class="line">            <span class="keyword">return</span> cursor.fetch()</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">close</span>(<span class="params">self</span>):</span></span><br><span class="line">        self.conn.close()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">main</span>():</span></span><br><span class="line">    hive_client = HiveClient(db_host=<span class="string">&#x27;hiveserver2.hadoop&#x27;</span>,</span><br><span class="line">                             port=<span class="number">10000</span>,</span><br><span class="line">                             user=<span class="string">&#x27;hdfs&#x27;</span>,</span><br><span class="line">                             password=<span class="string">&#x27;mypass&#x27;</span>,</span><br><span class="line">                             database=<span class="string">&#x27;test_log&#x27;</span>,</span><br><span class="line">                             authMechanism=<span class="string">&#x27;PLAIN&#x27;</span>)</span><br><span class="line">    result = hive_client.query(<span class="string">&#x27;select * from t_test limit 10&#x27;</span>)</span><br><span class="line">    <span class="built_in">print</span>(result)</span><br><span class="line">    hive_client.close()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&#x27;__main__&#x27;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+<p>pyhs2的项目托管在github之上，地址为<a target="_blank" rel="noopener" href="https://github.com/BradRuderman/pyhs2">https://github.com/BradRuderman/pyhs2</a><br>可通过以下方式来安装：</p>
+<blockquote>
+<p>easy_install pyhs2</p>
+</blockquote>
+<p>如果安装不成功，可以尝试先安装以下的组件：</p>
+<blockquote>
+<p>yum install cyrus-sasl-plain<br>yum install cyrus-sasl-devel</p>
+</blockquote>
+<p>以下为一段测试用的代码，pyhs2提供了基本的功能，查询输出的结果为list，做点每天的定时任务用这个来写脚本还是很方便的：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">#!/usr/bin/env python</span></span><br><span class="line"><span class="comment"># -*- coding: utf-8 -*-</span></span><br><span class="line"><span class="comment"># hive util with hive server2</span></span><br><span class="line"></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">@author:knktc</span></span><br><span class="line"><span class="string">@create:2014-04-08 16:55</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">__author__ = <span class="string">&#x27;knktc&#x27;</span></span><br><span class="line">__version__ = <span class="string">&#x27;0.1&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> pyhs2</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">HiveClient</span>:</span></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">__init__</span>(<span class="params">self, db_host, user, password, database, port=<span class="number">10000</span>, authMechanism=<span class="string">&quot;PLAIN&quot;</span></span>):</span></span><br><span class="line">        <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">        create connection to hive server2</span></span><br><span class="line"><span class="string">        &quot;&quot;&quot;</span></span><br><span class="line">        self.conn = pyhs2.connect(host=db_host,</span><br><span class="line">                                  port=port,</span><br><span class="line">                                  authMechanism=authMechanism,</span><br><span class="line">                                  user=user,</span><br><span class="line">                                  password=password,</span><br><span class="line">                                  database=database,</span><br><span class="line">                                  )</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">query</span>(<span class="params">self, sql</span>):</span></span><br><span class="line">        <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">        query</span></span><br><span class="line"><span class="string">        &quot;&quot;&quot;</span></span><br><span class="line">        <span class="keyword">with</span> self.conn.cursor() <span class="keyword">as</span> cursor:</span><br><span class="line">            cursor.execute(sql)</span><br><span class="line">            <span class="keyword">return</span> cursor.fetch()</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">def</span> <span class="title">close</span>(<span class="params">self</span>):</span></span><br><span class="line">        <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">        close connection</span></span><br><span class="line"><span class="string">        &quot;&quot;&quot;</span></span><br><span class="line">        self.conn.close()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">def</span> <span class="title">main</span>():</span></span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    main process</span></span><br><span class="line"><span class="string">    @rtype:</span></span><br><span class="line"><span class="string">    @return:</span></span><br><span class="line"><span class="string">    @note:</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    hive_client = HiveClient(db_host=<span class="string">&#x27;hiveserver2.hadoop&#x27;</span>, port=<span class="number">10000</span>, user=<span class="string">&#x27;hdfs&#x27;</span>, password=<span class="string">&#x27;mypass&#x27;</span>,</span><br><span class="line">                             database=<span class="string">&#x27;test_log&#x27;</span>, authMechanism=<span class="string">&#x27;PLAIN&#x27;</span>)</span><br><span class="line">    result = hive_client.query(<span class="string">&#x27;select * from t_test limit 10&#x27;</span>)</span><br><span class="line">    <span class="built_in">print</span> result</span><br><span class="line">    hive_client.close()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&#x27;__main__&#x27;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
 
     </div>
 
@@ -276,7 +274,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2014/06/29/use-python-to-control-hive-hiveserver2/" title="Use Python to Query Hive Through HiveServer2">https://knktc.com/2014/06/29/use-python-to-control-hive-hiveserver2/</a>
+    <a href="https://knktc.com/2014/06/29/use-python-to-control-hive-hiveserver2/" title="使用python来操作hive(通过pyhs2和HiveServer2)">https://knktc.com/2014/06/29/use-python-to-control-hive-hiveserver2/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -308,8 +306,8 @@
           <div class="post-tags">
               <a href="/tags/python/" rel="tag"># python</a>
               <a href="/tags/hive/" rel="tag"># hive</a>
-              <a href="/tags/hadoop/" rel="tag"># hadoop</a>
               <a href="/tags/hiveserver2/" rel="tag"># hiveserver2</a>
+              <a href="/tags/hadoop/" rel="tag"># hadoop</a>
               <a href="/tags/pyhs2/" rel="tag"># pyhs2</a>
           </div>
 
@@ -319,12 +317,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2014/06/14/remove-clean-dmraid/" rel="prev" title="Clean Up Leftover dmraid Metadata">
-      <i class="fa fa-chevron-left"></i> Clean Up Leftover dmraid Metadata
+    <a href="/2014/06/14/remove-clean-dmraid/" rel="prev" title="清除dmraid残留信息">
+      <i class="fa fa-chevron-left"></i> 清除dmraid残留信息
     </a></div>
       <div class="post-nav-item">
-    <a href="/2014/07/19/lftp-ftps-acesss-failed-521-must-be-encrypted/" rel="next" title="Fix "521 Data connections must be encrypted" in lftp over FTPS">
-      Fix "521 Data connections must be encrypted" in lftp over FTPS <i class="fa fa-chevron-right"></i>
+    <a href="/2014/07/19/lftp-ftps-acesss-failed-521-must-be-encrypted/" rel="next" title="Lftp put: Access failed: 521 Data connections must be encrypted的解决方案">
+      Lftp put: Access failed: 521 Data connections must be encrypted的解决方案 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -409,12 +407,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

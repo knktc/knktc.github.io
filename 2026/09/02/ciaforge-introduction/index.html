@@ -20,18 +20,18 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="After downloading 3DS games from Vimm&#39;s Lair and ending up with .cci or .3ds images, I built CiaForge: a cross-platform desktop converter with Codex, Tauri, and Rust.">
+  <meta name="description" content="从 Vimm&#39;s Lair 下载 3DS 游戏后，面对 .cci 和 .3ds 镜像、却只有命令行工具可用时，我用 Codex、Tauri 和 Rust 做了一个跨平台桌面转换器 CiaForge。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="I Built a 3DS Image Converter with Codex: CiaForge">
+<meta property="og:title" content="我用 Codex 写了一个 3DS 镜像转换工具：CiaForge">
 <meta property="og:url" content="https://knktc.com/2026/09/02/ciaforge-introduction/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="After downloading 3DS games from Vimm&#39;s Lair and ending up with .cci or .3ds images, I built CiaForge: a cross-platform desktop converter with Codex, Tauri, and Rust.">
+<meta property="og:description" content="从 Vimm&#39;s Lair 下载 3DS 游戏后，面对 .cci 和 .3ds 镜像、却只有命令行工具可用时，我用 Codex、Tauri 和 Rust 做了一个跨平台桌面转换器 CiaForge。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://knktc.com/2026/09/02/ciaforge-introduction/ciaforge-icon.png">
 <meta property="og:image" content="https://knktc.com/2026/09/02/ciaforge-introduction/ciaforge-empty-state.png">
 <meta property="og:image" content="https://knktc.com/2026/09/02/ciaforge-introduction/ciaforge-conversion-queue.png">
 <meta property="article:published_time" content="2026-09-02T02:30:00.000Z">
-<meta property="article:modified_time" content="2026-09-02T00:49:55.364Z">
+<meta property="article:modified_time" content="2026-09-02T00:49:55.309Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="codex">
 <meta property="article:tag" content="vibe-coding">
@@ -58,7 +58,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2026&#x2F;09&#x2F;02&#x2F;ciaforge-introduction&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2026&#x2F;09&#x2F;02&#x2F;ciaforge-introduction&#x2F;">
 
-  <title>I Built a 3DS Image Converter with Codex: CiaForge | knktc的杂乱空间</title>
+  <title>我用 Codex 写了一个 3DS 镜像转换工具：CiaForge | knktc的杂乱空间</title>
   
 
 
@@ -189,7 +189,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          I Built a 3DS Image Converter with Codex: CiaForge
+          我用 Codex 写了一个 3DS 镜像转换工具：CiaForge
         </h1>
 
         <div class="post-meta">
@@ -204,7 +204,7 @@
             </span>
 
           
-            <div class="post-description">After downloading 3DS games from Vimm's Lair and ending up with .cci or .3ds images, I built CiaForge: a cross-platform desktop converter with Codex, Tauri, and Rust.</div>
+            <div class="post-description">从 Vimm's Lair 下载 3DS 游戏后，面对 .cci 和 .3ds 镜像、却只有命令行工具可用时，我用 Codex、Tauri 和 Rust 做了一个跨平台桌面转换器 CiaForge。</div>
 
         </div>
       </header>
@@ -215,11 +215,11 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>I recently built a small desktop tool with Codex called <code>CiaForge</code>.</p>
-<p>The starting point was simple: when I download 3DS games from Vimm’s Lair, I usually end up with <code>.cci</code> or <code>.3ds</code> images, while <code>.cia</code> is the more commonly used format for installation on a 3DS. The existing Python project <a target="_blank" rel="noopener" href="https://github.com/ihaveamac/3dsconv">3dsconv</a> can do this conversion, but it is a command-line tool.</p>
-<p>I had also been meaning to take a proper look at what Tauri can do, so CiaForge came together naturally: a cross-platform desktop interface built with Tauri, with the core conversion logic from 3dsconv reimplemented in Rust. What used to happen in a terminal is now a small tool you can use by dragging files into a window.</p>
+        <p>最近我用 Codex 搓了一个小桌面工具，叫 <code>CiaForge</code>。</p>
+<p>事情的起点其实很简单：我从 Vimm’s Lair 下载 3DS 游戏时，拿到的通常是 <code>.cci</code> 或 <code>.3ds</code> 格式的镜像；而在 3DS 上安装时，更常用的是 <code>.cia</code>。现有的 Python 项目 <a target="_blank" rel="noopener" href="https://github.com/ihaveamac/3dsconv">3dsconv</a> 能完成这件事，但它是命令行工具。</p>
+<p>正好我也想认真看看 Tauri 能做到什么程度，于是就有了 CiaForge：用 Tauri 做跨平台桌面界面，用 Rust 重写 3dsconv 的基础转换逻辑，把原本需要在终端里完成的流程做成一个可以拖拽使用的小工具。</p>
 <blockquote>
-<p>CiaForge does not include game content, keys, or firmware material. Only convert and install files you are legally entitled to use.</p>
+<p>CiaForge 不包含游戏内容、密钥或固件资料；请只转换和安装自己有权使用的文件。</p>
 </blockquote>
 <p align="center">
   <img src="ciaforge-icon.png" alt="CiaForge logo" width="180">
@@ -227,41 +227,41 @@
 
 <span id="more"></span>
 
-<h2 id="From-the-command-line-to-a-convenient-desktop-app"><a href="#From-the-command-line-to-a-convenient-desktop-app" class="headerlink" title="From the command line to a convenient desktop app"></a>From the command line to a convenient desktop app</h2><p><code>3dsconv</code> already solves the core problem well: converting eligible 3DS images to CIA files. It is also the inspiration and reference point for CiaForge.</p>
-<p>But I wanted something that fit everyday use a little better: open the app, drag in the files, choose an output location, and see the progress and result for each item directly. When something fails, it should be obvious which file failed and why, instead of having to dig through terminal output.</p>
-<p>So CiaForge is not trying to reinvent a universal converter. It focuses on making one specific workflow easier:</p>
+<h2 id="从命令行到一个顺手的窗口"><a href="#从命令行到一个顺手的窗口" class="headerlink" title="从命令行到一个顺手的窗口"></a>从命令行到一个顺手的窗口</h2><p><code>3dsconv</code> 已经把最核心的事情解决得很好：把符合条件的 3DS 镜像转换成 CIA。它也正是 CiaForge 的灵感和参考来源。</p>
+<p>但我想要的体验更偏向日常使用：打开应用，把文件拖进去，选好输出位置，然后能直观看到每个文件的进度和结果。遇到失败时，也应该直接知道是哪一个文件、为什么失败，而不是从终端输出里翻。</p>
+<p>所以 CiaForge 的目标并不是重新发明一个万能转换器，而是把一个很具体的使用场景收拾得更轻一点：</p>
 <ul>
-<li>Use the native file picker or drag one or more <code>.cci</code> / <code>.3ds</code> files into the window.</li>
-<li>See file names, sizes, statuses, and per-file conversion progress in a queue.</li>
-<li>Choose whether to save next to the source file or in one shared output folder.</li>
-<li>Avoid name collisions automatically instead of overwriting an existing <code>.cia</code>.</li>
-<li>Reveal a successfully converted file in Finder.</li>
+<li>原生文件选择器，也支持把一个或多个 <code>.cci</code> / <code>.3ds</code> 文件拖进窗口；</li>
+<li>转换队列会显示文件名、大小、状态和单文件进度；</li>
+<li>可选择输出到源文件旁边，或统一输出到指定文件夹；</li>
+<li>自动避开重名，不会直接覆盖已有的 <code>.cia</code>；</li>
+<li>转换成功后可以直接在 Finder 里定位结果文件。</li>
 </ul>
-<p>Here is the empty import screen: essentially, drag files in or click to select them.</p>
-<p><img src="ciaforge-empty-state.png" alt="CiaForge empty state and drag-and-drop import"></p>
-<h2 id="Tauri-for-the-shell-Rust-for-the-conversion-logic"><a href="#Tauri-for-the-shell-Rust-for-the-conversion-logic" class="headerlink" title="Tauri for the shell, Rust for the conversion logic"></a>Tauri for the shell, Rust for the conversion logic</h2><p>Rather than packaging the Python command-line tool inside the app, I let Rust handle the conversion engine and Tauri connect native desktop capabilities with the frontend interaction.</p>
-<p>The frontend manages the queue, settings, and interactions. On the Rust side, the app reads the image structure, validates CCI / NCCH content, fills in the required CIA metadata, and writes content records with SHA-256 integrity data. Tauri connects that logic to desktop features such as file selection, drag and drop, and revealing a result in the file manager.</p>
-<p>Once conversion starts, the queue runs files one at a time and prevents the same batch from being started twice. Each file keeps its own state, so one failure does not make the rest of the batch ambiguous.</p>
-<p><img src="ciaforge-conversion-queue.png" alt="CiaForge conversion queue"></p>
-<h2 id="Why-I-chose-Tauri"><a href="#Why-I-chose-Tauri" class="headerlink" title="Why I chose Tauri"></a>Why I chose Tauri</h2><p>When I used to think about building a cross-platform tool with a UI, Electron was usually the first thing that came to mind. Its ecosystem is mature and it is straightforward to get started with, but for a focused app like CiaForge, the packaged size feels rather heavy.</p>
-<p>Tauri has felt like a great fit here: I can still build a familiar frontend, use Rust for native logic underneath, and keep the final package lean. CiaForge comes in at under 10 MB once packaged. For a desktop app whose job is simply to make image conversion more convenient, that is a very comfortable size.</p>
-<h2 id="What-it-supports-today-and-what-it-does-not"><a href="#What-it-supports-today-and-what-it-does-not" class="headerlink" title="What it supports today, and what it does not"></a>What it supports today, and what it does not</h2><p>There is one important boundary: CiaForge currently supports <strong>unencrypted NCCH content</strong> inside <code>.cci</code> and <code>.3ds</code> images.</p>
-<p>Inputs using original NCCH encryption or zero-key encryption are detected and rejected with a clear error. The app does not quietly produce a partial CIA. If I keep expanding the project, I would rather make the current path solid first, then decide whether supporting more formats and encryption scenarios is worthwhile.</p>
-<p>To me, this limitation is not merely a feature that has not been built yet. A desktop tool should not make you think conversion succeeded only for you to discover later that the output does not work on the device. Being explicit about the supported scope is more reliable than producing something that only looks finished.</p>
-<h2 id="What-using-Codex-felt-like-this-time"><a href="#What-using-Codex-felt-like-this-time" class="headerlink" title="What using Codex felt like this time"></a>What using Codex felt like this time</h2><p>Using Codex for this, the backend conversion flow was actually the smooth part: reimplementing the basic 3dsconv logic in Rust and getting real conversions working moved faster than I expected.</p>
-<p>The time-consuming part was the final UI logic and styling. Things like how the file queue should look, which buttons should be disabled during conversion, how to make error messages clear at a glance, and how the layout should stay comfortable as the window changes size all seem like small details. But getting them to the point where I would want to use the app long term still took quite a few rounds of adjustment.</p>
-<h2 id="Get-it-and-help-test-it"><a href="#Get-it-and-help-test-it" class="headerlink" title="Get it and help test it"></a>Get it and help test it</h2><p>The source code and installers are on GitHub:</p>
+<p>下面是空列表时的导入界面，基本就是“拖进来，或者点一下选择文件”。</p>
+<p><img src="ciaforge-empty-state.png" alt="CiaForge 空列表与拖拽导入界面"></p>
+<h2 id="用-Tauri-做壳，用-Rust-写转换逻辑"><a href="#用-Tauri-做壳，用-Rust-写转换逻辑" class="headerlink" title="用 Tauri 做壳，用 Rust 写转换逻辑"></a>用 Tauri 做壳，用 Rust 写转换逻辑</h2><p>这次我没有把 Python 命令行工具直接打包进应用里，而是让 Rust 负责转换引擎，Tauri 负责把原生能力和前端交互接起来。</p>
+<p>这样拆下来，前端处理队列、设置和交互；Rust 侧读取镜像结构、校验 CCI / NCCH 内容、补齐 CIA 所需的元数据并写入内容记录和 SHA-256 完整性数据。Tauri 则把文件选择、拖放和“在文件管理器中显示”这类桌面能力连到一起。</p>
+<p>转换开始后，队列会逐个执行，避免同一批任务被重复启动。每个文件的状态都能单独看，不会因为其中一个失败就让整批任务变得不清不楚。</p>
+<p><img src="ciaforge-conversion-queue.png" alt="CiaForge 转换队列"></p>
+<h2 id="为什么选-Tauri"><a href="#为什么选-Tauri" class="headerlink" title="为什么选 Tauri"></a>为什么选 Tauri</h2><p>以前想做一个跨平台、又带 UI 的小工具，脑子里第一个冒出来的通常就是 Electron。它生态成熟、上手也直接，但对 CiaForge 这种功能很聚焦的应用来说，打包体积确实有点重。</p>
+<p>Tauri 这次给我的感觉很好：前端照样可以写出熟悉的界面，底层又能用 Rust 做原生逻辑，最终体积也很克制。CiaForge 这个小工具打包完成后还不到 10MB；对于一个只是想把镜像转换过程变得顺手一点的桌面应用来说，这个大小就很舒服。</p>
+<h2 id="当前能处理什么，不能处理什么"><a href="#当前能处理什么，不能处理什么" class="headerlink" title="当前能处理什么，不能处理什么"></a>当前能处理什么，不能处理什么</h2><p>这里有一个很重要的边界：CiaForge 当前支持的是 <code>.cci</code> 和 <code>.3ds</code> 镜像中<strong>未加密的 NCCH 内容</strong>。</p>
+<p>对于原始 NCCH 加密或 zero-key 加密的输入，它会明确识别并报错，不会悄悄产出一个不完整的 CIA。后面如果继续做，我也会更倾向于先把已有路径打磨稳，再看是否值得扩展更多格式和加密场景。</p>
+<p>对我来说，这个限制并不只是“功能还没写完”。桌面工具最重要的一点，是不能让人误以为已经转换成功，最后才在设备上发现文件不能用。明确告诉用户支持范围，反而比勉强给一个看起来完成了的结果更靠谱。</p>
+<h2 id="这次用-Codex-的感觉"><a href="#这次用-Codex-的感觉" class="headerlink" title="这次用 Codex 的感觉"></a>这次用 Codex 的感觉</h2><p>这次用 Codex 做下来，后端的转换流程反而挺顺利：把 3dsconv 的基础逻辑用 Rust 重写出来、跑通实际转换，推进得比预想快。</p>
+<p>真正花时间的是最后的界面逻辑和样式调整。比如文件队列怎么展示、转换时哪些按钮该禁用、错误信息怎么让人一眼看明白，以及窗口尺寸变化后布局怎样保持顺手。这些看起来都是小细节，但要把它们调到自己愿意长期使用，还是来回改了不少轮。</p>
+<h2 id="获取与参与测试"><a href="#获取与参与测试" class="headerlink" title="获取与参与测试"></a>获取与参与测试</h2><p>项目源码和各平台安装包都放在 GitHub：</p>
 <ul>
 <li>GitHub: <a target="_blank" rel="noopener" href="https://github.com/knktc/CiaForge">https://github.com/knktc/CiaForge</a></li>
 <li>Releases: <a target="_blank" rel="noopener" href="https://github.com/knktc/CiaForge/releases">https://github.com/knktc/CiaForge/releases</a></li>
 </ul>
-<p>The CI currently builds installers for macOS Apple Silicon, macOS Intel, and Windows. The macOS builds are ad-hoc signed and not notarized, so Gatekeeper may block the app or report it as damaged the first time it is opened after downloading.</p>
-<h3 id="Installing-and-opening-on-macOS"><a href="#Installing-and-opening-on-macOS" class="headerlink" title="Installing and opening on macOS"></a>Installing and opening on macOS</h3><p>Download the DMG matching your Mac’s architecture from Releases. Open it, then drag <code>CiaForge.app</code> into <code>Applications</code>. If Gatekeeper blocks the first launch, first make sure the installer came from the GitHub Release above, then run this in Terminal:</p>
+<p>目前 CI 会分别构建 macOS Apple Silicon、macOS Intel 和 Windows 的安装包。macOS 版本暂时是 ad-hoc 签名、未公证的构建，因此第一次从网络下载后，Gatekeeper 可能会拦截或提示应用已损坏。</p>
+<h3 id="macOS-安装与打开方法"><a href="#macOS-安装与打开方法" class="headerlink" title="macOS 安装与打开方法"></a>macOS 安装与打开方法</h3><p>从 Release 下载与自己 Mac 架构匹配的 DMG，双击打开后，把 <code>CiaForge.app</code> 拖进 <code>Applications</code>。如果首次打开被 Gatekeeper 拦住，请先确认安装包来自上面的 GitHub Release，然后在终端执行：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">xattr -dr com.apple.quarantine <span class="string">&quot;/Applications/CiaForge.app&quot;</span></span><br><span class="line">open <span class="string">&quot;/Applications/CiaForge.app&quot;</span></span><br></pre></td></tr></table></figure>
 
-<p>The first command removes the download quarantine attribute for <strong>CiaForge.app only</strong>; it does not disable Gatekeeper system-wide. The second command opens the app immediately. After that, CiaForge can be launched normally from Applications.</p>
-<p>I currently only have an Apple Silicon (M-series) MacBook, so I have tested only the macOS ARM build. If you have an Intel Mac or a Windows machine, help testing the corresponding build would be very welcome. Please include your OS version, CPU architecture, CiaForge version, and any error messages in your feedback.</p>
-<p>I plan to keep iterating on CiaForge as a tool I genuinely use myself: keep its boundaries clear, remove unnecessary friction, and make the trip from an image to an installable file a little smoother.</p>
+<p>第一条命令只移除 <strong>CiaForge.app 这个应用</strong> 的下载隔离属性；它不会关闭系统全局的 Gatekeeper。第二条命令会立即打开应用。之后就可以从“应用程序”中正常启动 CiaForge 了。</p>
+<p>我目前只有一台 Apple Silicon（M 系列芯片）MacBook，因此只测试过 macOS ARM 版本。如果你有 Intel Mac 或 Windows 机器，欢迎帮忙测试对应版本；反馈时请带上系统版本、CPU 架构、CiaForge 版本和错误信息，会很有帮助。</p>
+<p>至于 CiaForge 本身，我会继续把它当成一个“我自己真会用”的小工具来迭代：保持边界清晰、少一点麻烦、把从镜像到可安装文件这一步做得更顺手。</p>
 
     </div>
 
@@ -308,7 +308,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2026/09/02/ciaforge-introduction/" title="I Built a 3DS Image Converter with Codex: CiaForge">https://knktc.com/2026/09/02/ciaforge-introduction/</a>
+    <a href="https://knktc.com/2026/09/02/ciaforge-introduction/" title="我用 Codex 写了一个 3DS 镜像转换工具：CiaForge">https://knktc.com/2026/09/02/ciaforge-introduction/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -352,12 +352,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2026/08/19/kftray-manage-kubernetes-port-forwards/" rel="prev" title="I Started Using kftray to Manage My Kubernetes Port Forwards">
-      <i class="fa fa-chevron-left"></i> I Started Using kftray to Manage My Kubernetes Port Forwards
+    <a href="/2026/08/19/kftray-manage-kubernetes-port-forwards/" rel="prev" title="我开始用 kftray 管理 Kubernetes port-forward 了">
+      <i class="fa fa-chevron-left"></i> 我开始用 kftray 管理 Kubernetes port-forward 了
     </a></div>
       <div class="post-nav-item">
-    <a href="/2026/10/12/kubernetes-swap-monitoring-in-ai-era/" rel="next" title="We Left Swap Out of Our Kubernetes Dashboard. It's Time to Add It.">
-      We Left Swap Out of Our Kubernetes Dashboard. It's Time to Add It. <i class="fa fa-chevron-right"></i>
+    <a href="/2026/10/12/kubernetes-swap-monitoring-in-ai-era/" rel="next" title="当年没给 Kubernetes 节点留的 swap 监控位，现在该补上了">
+      当年没给 Kubernetes 节点留的 swap 监控位，现在该补上了 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -417,7 +417,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#From-the-command-line-to-a-convenient-desktop-app"><span class="nav-number">1.</span> <span class="nav-text">From the command line to a convenient desktop app</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Tauri-for-the-shell-Rust-for-the-conversion-logic"><span class="nav-number">2.</span> <span class="nav-text">Tauri for the shell, Rust for the conversion logic</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Why-I-chose-Tauri"><span class="nav-number">3.</span> <span class="nav-text">Why I chose Tauri</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#What-it-supports-today-and-what-it-does-not"><span class="nav-number">4.</span> <span class="nav-text">What it supports today, and what it does not</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#What-using-Codex-felt-like-this-time"><span class="nav-number">5.</span> <span class="nav-text">What using Codex felt like this time</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Get-it-and-help-test-it"><span class="nav-number">6.</span> <span class="nav-text">Get it and help test it</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Installing-and-opening-on-macOS"><span class="nav-number">6.1.</span> <span class="nav-text">Installing and opening on macOS</span></a></li></ol></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8E%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%88%B0%E4%B8%80%E4%B8%AA%E9%A1%BA%E6%89%8B%E7%9A%84%E7%AA%97%E5%8F%A3"><span class="nav-number">1.</span> <span class="nav-text">从命令行到一个顺手的窗口</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8-Tauri-%E5%81%9A%E5%A3%B3%EF%BC%8C%E7%94%A8-Rust-%E5%86%99%E8%BD%AC%E6%8D%A2%E9%80%BB%E8%BE%91"><span class="nav-number">2.</span> <span class="nav-text">用 Tauri 做壳，用 Rust 写转换逻辑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E9%80%89-Tauri"><span class="nav-number">3.</span> <span class="nav-text">为什么选 Tauri</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BD%93%E5%89%8D%E8%83%BD%E5%A4%84%E7%90%86%E4%BB%80%E4%B9%88%EF%BC%8C%E4%B8%8D%E8%83%BD%E5%A4%84%E7%90%86%E4%BB%80%E4%B9%88"><span class="nav-number">4.</span> <span class="nav-text">当前能处理什么，不能处理什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%99%E6%AC%A1%E7%94%A8-Codex-%E7%9A%84%E6%84%9F%E8%A7%89"><span class="nav-number">5.</span> <span class="nav-text">这次用 Codex 的感觉</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%8E%B7%E5%8F%96%E4%B8%8E%E5%8F%82%E4%B8%8E%E6%B5%8B%E8%AF%95"><span class="nav-number">6.</span> <span class="nav-text">获取与参与测试</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#macOS-%E5%AE%89%E8%A3%85%E4%B8%8E%E6%89%93%E5%BC%80%E6%96%B9%E6%B3%95"><span class="nav-number">6.1.</span> <span class="nav-text">macOS 安装与打开方法</span></a></li></ol></li></ol></div>
           <div class="post-sidebar-wechat motion-element">
             <img
               class="post-sidebar-wechat-image"
@@ -443,12 +443,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

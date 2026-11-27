@@ -162,6 +162,77 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://knktc.com/2014/08/03/gpg-use-external-keyring/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/sonic_avatar.png">
+      <meta itemprop="name" content="knktc">
+      <meta itemprop="description" content="关注linux,云计算,python，杂乱之地...">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="knktc的杂乱空间">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2014/08/03/gpg-use-external-keyring/" class="post-title-link" itemprop="url">gpg使用外部密钥解密（不导入私钥和公钥）</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2014-08-03 17:20:36" itemprop="dateCreated datePublished" datetime="2014-08-03T17:20:36+08:00">2014-08-03</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
+              </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>使用gpg解密文件的常规做法是先导入自己的私钥和公钥，然后再用以下命令来解密： </p>
+<pre><code>gpg -o outputfile -d encryptfile
+</code></pre>
+<p>这种做法其实不很安全，当你在别人的机器上需要解密时怎么做？如果解密完成后忘记使用 gpg –delete-secret-keys 来删除密钥的话就可能会带来麻烦了。如果你习惯于在自己的U盘中或其他介质中携带自己的密钥，那么当你在其他电脑上需要解密的时候就需要用到以下的方法了： （windows下）如果你将自己的私钥secring.skr和公钥pubring.pkr放置于U盘根目录下，U盘插入电脑后盘符为F：，则可以这样来解密： </p>
+<pre><code>gpg --secret-keyring F:\secring.skr --keyring F:\pubring.pkr -o outputfile -d encryptfile
+</code></pre>
+<p>参数–secret-keyring和–keyring分别对应外部的私钥和公钥，这样就可以不必导入私钥和公钥就可以来解密文件了。</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="https://knktc.com/2014/07/19/lftp-ftps-acesss-failed-521-must-be-encrypted/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -176,7 +247,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/07/19/lftp-ftps-acesss-failed-521-must-be-encrypted/" class="post-title-link" itemprop="url">Fix "521 Data connections must be encrypted" in lftp over FTPS</a>
+            <a href="/2014/07/19/lftp-ftps-acesss-failed-521-must-be-encrypted/" class="post-title-link" itemprop="url">Lftp put: Access failed: 521 Data connections must be encrypted的解决方案</a>
         </h2>
 
         <div class="post-meta">
@@ -193,7 +264,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:04:56" itemprop="dateModified" datetime="2026-04-29T09:04:56+08:00">2026-04-29</time>
+                <time title="修改时间：2019-07-06 09:55:07" itemprop="dateModified" datetime="2019-07-06T09:55:07+08:00">2019-07-06</time>
               </span>
 
           
@@ -207,15 +278,23 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>If lftp can log in over FTPS but file uploads fail with a 521 error, enable ftp:ssl-protect-data.</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2014/07/19/lftp-ftps-acesss-failed-521-must-be-encrypted/">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
+          <p>最近使用lftp工具通过ftps协议来传输数据，可以成功登录但传输文件时却会爆出如下的错误：</p>
+<blockquote>
+<p>Lftp put: Access failed: 521 Data connections must be encrypted.</p>
+</blockquote>
+<p>出现这样的问题是由于lftp需要通过配置才能用于传输ftps的数据。解决这个问题的方法很简单，在当前用户的主目录下的.lftp目录中创建rc文件，如：    </p>
+<blockquote>
+<p>/root/.lftp/rc  </p>
+</blockquote>
+<p>在该文件中写入以下配置项即可：   </p>
+<blockquote>
+<p>set ftp:ssl-protect-data true</p>
+</blockquote>
+<p>当然也可以修改使用lftp的脚本，加上这条命令，如：</p>
+<blockquote>
+<p>lftp -u user ftp.test.com -e “set ftp:ssl-protect-data true;put -a file;exit”</p>
+</blockquote>
+
       
     </div>
 
@@ -248,7 +327,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/06/29/use-python-to-control-hive-hiveserver2/" class="post-title-link" itemprop="url">Use Python to Query Hive Through HiveServer2</a>
+            <a href="/2014/06/29/use-python-to-control-hive-hiveserver2/" class="post-title-link" itemprop="url">使用python来操作hive(通过pyhs2和HiveServer2)</a>
         </h2>
 
         <div class="post-meta">
@@ -265,7 +344,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 10:01:23" itemprop="dateModified" datetime="2026-04-29T10:01:23+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -279,10 +358,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>A simple pyhs2 example for connecting to HiveServer2 from Python, running a query, and fetching the results.</p>
+          <p>HiveServer2为客户端在远程执行hive查询提供了接口，通过Thrift RPC来实现，还提供了多用户并发和认证功能。目前使用python的用户可以通过pyhs2这个模块来连接HiveServer2，实现查询和取回结果的操作。    </p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/06/29/use-python-to-control-hive-hiveserver2/">
+              <a class="btn" href="/2014/06/29/use-python-to-control-hive-hiveserver2/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -320,7 +399,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/06/14/remove-clean-dmraid/" class="post-title-link" itemprop="url">Clean Up Leftover dmraid Metadata</a>
+            <a href="/2014/06/14/remove-clean-dmraid/" class="post-title-link" itemprop="url">清除dmraid残留信息</a>
         </h2>
 
         <div class="post-meta">
@@ -337,7 +416,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:56:08" itemprop="dateModified" datetime="2026-04-29T08:56:08+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -351,10 +430,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>If a disk keeps getting claimed by LVM because of stale dmraid metadata, disabling and clearing the old RAID signature can help.</p>
+          <p>近期遇到一个问题，一台服务器的一个sdb磁盘总会被LVM接管，无法自由按照分区来挂载，且在将此磁盘进行格式化的时候会提示磁盘正在被占用，无法直接格式化磁盘。对此在网上查找了相关的资料，发现问题可能是由于该磁盘带有dmraid的残留信息才造成的。  </p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/06/14/remove-clean-dmraid/">
+              <a class="btn" href="/2014/06/14/remove-clean-dmraid/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -392,7 +471,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/06/05/easy_install-google-protobuf/" class="post-title-link" itemprop="url">Install Google's protobuf with easy_install</a>
+            <a href="/2014/06/05/easy_install-google-protobuf/" class="post-title-link" itemprop="url">使用easy_install安装google protobuf</a>
         </h2>
 
         <div class="post-meta">
@@ -409,7 +488,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:04:56" itemprop="dateModified" datetime="2026-04-29T09:04:56+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -423,15 +502,15 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>If easy_install cannot find protobuf's setup script, try installing it again with an explicit allowed host.</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2014/06/05/easy_install-google-protobuf/">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
+          <p>直接使用easy_install来安装google的protobuf可能遇到以下的问题:</p>
+<blockquote>
+<p>error: Couldn’t find a setup script in /tmp/easy_install-9uwoys/protobuf-2.5.0.zip</p>
+</blockquote>
+<p>可以使用以下的方法来直接安装:</p>
+<blockquote>
+<p>easy_install –allow-hosts pypi.python.org protobuf</p>
+</blockquote>
+
       
     </div>
 
@@ -464,7 +543,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/06/03/resulting-partition-is-not-properly-aligned-for-best-performance/" class="post-title-link" itemprop="url">Fix "The resulting partition is not properly aligned for best performance"</a>
+            <a href="/2014/06/03/resulting-partition-is-not-properly-aligned-for-best-performance/" class="post-title-link" itemprop="url">The resulting partition is not properly aligned for best performance的解决方法</a>
         </h2>
 
         <div class="post-meta">
@@ -481,7 +560,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:56:08" itemprop="dateModified" datetime="2026-04-29T08:56:08+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -495,10 +574,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>How to choose a better starting sector in parted to avoid partition alignment warnings on large disks.</p>
+          <p>在linux下给容量大于2TB的硬盘分区，只能使用parted工具了。在使用parted工具的时候，可能会遇到一些问题，在fdisk下都是熟练地全默认设置，在parted下却不能这么做了。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/06/03/resulting-partition-is-not-properly-aligned-for-best-performance/">
+              <a class="btn" href="/2014/06/03/resulting-partition-is-not-properly-aligned-for-best-performance/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -536,7 +615,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/05/25/rabbitmq-guest-cannot-login/" class="post-title-link" itemprop="url">Why the RabbitMQ guest User Cannot Log In Remotely</a>
+            <a href="/2014/05/25/rabbitmq-guest-cannot-login/" class="post-title-link" itemprop="url">解决rabbitmq的web管理界面无法使用guest用户登录的问题</a>
         </h2>
 
         <div class="post-meta">
@@ -553,7 +632,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:47:51" itemprop="dateModified" datetime="2026-04-29T08:47:51+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -567,10 +646,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>RabbitMQ restricts the default guest user to localhost by default; here is how to change it, and why it is risky.</p>
+          <p>最近安装了一次rabbitmq server，安装过程依旧顺利，但是打开web管理界面之后，却发现使用默认的用户名guest和密码guest无法登录成功。这才开始查看rabbitmq的文档，发现现在的3.3.1版中，处于安全的考虑，guest这个默认的用户只能通过localhost来登录，其他的IP无法直接使用这个账号。    </p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/05/25/rabbitmq-guest-cannot-login/">
+              <a class="btn" href="/2014/05/25/rabbitmq-guest-cannot-login/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -608,7 +687,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/05/24/python-get-process-pool-count/" class="post-title-link" itemprop="url">Get the Number of Running Processes in a Python Pool</a>
+            <a href="/2014/05/24/python-get-process-pool-count/" class="post-title-link" itemprop="url">python获取进程池中运行的进程数量</a>
         </h2>
 
         <div class="post-meta">
@@ -625,7 +704,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:47:51" itemprop="dateModified" datetime="2026-04-29T08:47:51+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -639,10 +718,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>A simple way to inspect a multiprocessing Pool and estimate how many tasks are still running by checking pool._cache.</p>
+          <p>使用python编程时，为了充分利用cpu资源，我们会用到multiprocessing模块来创建多个进程执行任务，当任务数量较多时，我们还可以创建一个进程池，将任务异步添加到池中。在一般情况下，我们提前知道了有多少个任务，可以在创建进程池后一次性将任务添加到进程池中。但是如果我们使用多台服务器来处理动态数量的任务，则可以定时获取进程池中正在运行的进程数量，以实现动态的管理。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/05/24/python-get-process-pool-count/">
+              <a class="btn" href="/2014/05/24/python-get-process-pool-count/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -680,7 +759,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/05/18/mapreduce-streaming-python-library/" class="post-title-link" itemprop="url">Use Third-Party Python Libraries in Hadoop Streaming</a>
+            <a href="/2014/05/18/mapreduce-streaming-python-library/" class="post-title-link" itemprop="url">在Mapreduce streaming中使用python第三方库</a>
         </h2>
 
         <div class="post-meta">
@@ -697,7 +776,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:04:56" itemprop="dateModified" datetime="2026-04-29T09:04:56+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -711,10 +790,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>If a Hadoop Streaming Python job cannot import a third-party library, pass PYTHONPATH through -cmdenv.</p>
+          <p>在使用streaming模式来运行自己编写的python mapreduce程序时，如果python脚本中包含有第三方的库，则会发现mr任务会运行失败，查看日志时通常会发现错误发生在程序无法找和import这个第三方库。此时需要在执行mr任务的命令行中进行一下小的调整，才可以解决问题。    </p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/05/18/mapreduce-streaming-python-library/">
+              <a class="btn" href="/2014/05/18/mapreduce-streaming-python-library/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -752,7 +831,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2014/05/17/python-segmentation-fault/" class="post-title-link" itemprop="url">C Code for Reproducing a Segmentation Fault</a>
+            <a href="/2014/05/17/python-segmentation-fault/" class="post-title-link" itemprop="url">用于测试生成segmentation fault的C代码</a>
         </h2>
 
         <div class="post-meta">
@@ -769,7 +848,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:58:35" itemprop="dateModified" datetime="2026-04-29T09:58:35+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
@@ -783,82 +862,10 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <p>A tiny shared library that crashes on purpose, useful for testing how Python behaves when a ctypes-loaded C library segfaults.</p>
+          <p>我不会写C，但是得用到C写的东西。比如最近的一个测试任务中，需要使用python来调用一个so，很自然就要使用ctypes模块。但是在测试的过程中，发现不定期会出现segmentation fault的情况，此时调用so的python脚本也会退出。这种段错误，python无法使用try来捕获，一旦发生，直接就会让python程序崩溃。由于源程序的崩溃只是随机的发生，找不到什么固定的规律，为了测试该问题，我只好自己在网上找点资料来写个测试的so文件，每次都产生segmentation fault的情况，以测试好的解决方案。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2014/05/17/python-segmentation-fault/">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://knktc.com/2014/05/15/insecure-pssh/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/sonic_avatar.png">
-      <meta itemprop="name" content="knktc">
-      <meta itemprop="description" content="关注linux,云计算,python，杂乱之地...">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="knktc的杂乱空间">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2014/05/15/insecure-pssh/" class="post-title-link" itemprop="url">insecure_pssh: Parallel SSH with Per-Host Passwords</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2014-05-15 22:56:55" itemprop="dateCreated datePublished" datetime="2014-05-15T22:56:55+08:00">2014-05-15</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 08:53:40" itemprop="dateModified" datetime="2026-04-29T08:53:40+08:00">2026-04-29</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>A modified version of pssh that supports storing a different password for each host in the host list file.</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2014/05/15/insecure-pssh/">
+              <a class="btn" href="/2014/05/17/python-segmentation-fault/#more" rel="contents">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -949,12 +956,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

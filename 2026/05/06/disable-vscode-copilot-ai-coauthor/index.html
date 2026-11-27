@@ -20,22 +20,22 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="VS Code can automatically add a Co-authored-by line for GitHub Copilot to commit messages. Here is how to turn it off.">
+  <meta name="description" content="最近发现一个有点微妙的小变化：通过 VS Code + GitHub Copilot 提交代码以后，提交信息里多了一行： 1Co-authored-by: Copilot &lt;copilot@github.com&gt;">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Disable VS Code&#39;s Automatic GitHub Copilot Co-authored-by Line">
+<meta property="og:title" content="关闭 VS Code 中 GitHub Copilot 自动添加 Co-authored-by">
 <meta property="og:url" content="https://knktc.com/2026/05/06/disable-vscode-copilot-ai-coauthor/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="VS Code can automatically add a Co-authored-by line for GitHub Copilot to commit messages. Here is how to turn it off.">
+<meta property="og:description" content="最近发现一个有点微妙的小变化：通过 VS Code + GitHub Copilot 提交代码以后，提交信息里多了一行： 1Co-authored-by: Copilot &lt;copilot@github.com&gt;">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://knktc.com/2026/05/06/disable-vscode-copilot-ai-coauthor/info_info_commint.png">
 <meta property="og:image" content="https://knktc.com/2026/05/06/disable-vscode-copilot-ai-coauthor/turnoffaicoauthor.png">
 <meta property="article:published_time" content="2026-05-06T14:00:00.000Z">
-<meta property="article:modified_time" content="2026-05-06T04:09:21.153Z">
+<meta property="article:modified_time" content="2026-05-06T04:16:22.923Z">
 <meta property="article:author" content="knktc">
-<meta property="article:tag" content="github">
-<meta property="article:tag" content="git">
 <meta property="article:tag" content="vscode">
+<meta property="article:tag" content="github">
 <meta property="article:tag" content="copilot">
+<meta property="article:tag" content="git">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://knktc.com/2026/05/06/disable-vscode-copilot-ai-coauthor/info_info_commint.png">
 
@@ -55,7 +55,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2026&#x2F;05&#x2F;06&#x2F;disable-vscode-copilot-ai-coauthor&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2026&#x2F;05&#x2F;06&#x2F;disable-vscode-copilot-ai-coauthor&#x2F;">
 
-  <title>Disable VS Code's Automatic GitHub Copilot Co-authored-by Line | knktc的杂乱空间</title>
+  <title>关闭 VS Code 中 GitHub Copilot 自动添加 Co-authored-by | knktc的杂乱空间</title>
   
 
 
@@ -186,7 +186,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Disable VS Code's Automatic GitHub Copilot Co-authored-by Line
+          关闭 VS Code 中 GitHub Copilot 自动添加 Co-authored-by
         </h1>
 
         <div class="post-meta">
@@ -197,11 +197,10 @@
               <span class="post-meta-item-text">发表于</span>
               
 
-              <time title="创建时间：2026-05-06 22:00:00 / 修改时间：12:09:21" itemprop="dateCreated datePublished" datetime="2026-05-06T22:00:00+08:00">2026-05-06</time>
+              <time title="创建时间：2026-05-06 22:00:00 / 修改时间：12:16:22" itemprop="dateCreated datePublished" datetime="2026-05-06T22:00:00+08:00">2026-05-06</time>
             </span>
 
           
-            <div class="post-description">VS Code can automatically add a Co-authored-by line for GitHub Copilot to commit messages. Here is how to turn it off.</div>
 
         </div>
       </header>
@@ -212,28 +211,28 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>Recently I noticed a small but slightly surprising change. After committing code through VS Code with GitHub Copilot involved, my commit message contained this extra line:</p>
+        <p>最近发现一个有点微妙的小变化：通过 VS Code + GitHub Copilot 提交代码以后，提交信息里多了一行：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Co-authored-by: Copilot &lt;copilot@github.com&gt;</span><br></pre></td></tr></table></figure>
 
 <span id="more"></span>
 
-<p>It looked like this:</p>
-<p><img src="info_info_commint.png" alt="Copilot co-author line added to the commit message"></p>
-<p>My first reaction was basically: Microsoft has quietly added another little default.</p>
-<p>What this setting does is simple: when Copilot Chat or Agent participates in a code change, VS Code can automatically append an AI co-author trailer to the commit message. In some team workflows, that may be useful as a transparency signal. For everyday personal commits, though, it can make the history noisier than expected, especially because the default behavior is easy to miss.</p>
-<p>To turn it off:</p>
+<p>现象大概是这样：</p>
+<p><img src="info_info_commint.png" alt="提交信息中自动添加了 Copilot co-author"></p>
+<p>我第一反应是：原来微软又偷偷搞了点小动作。</p>
+<p>这个设置的意思是，当你使用 VS Code 里的 Copilot Chat 或 Agent 参与代码修改并提交时，VS Code 会自动给 commit message 加上 AI co-author 信息。对于某些协作场景，这也许算是一种透明披露；但对于日常个人提交来说，它很容易让提交历史变得有点吵，而且这个行为默认开启时并不算特别显眼。</p>
+<p>关闭方法也很简单：</p>
 <ol>
-<li>Open VS Code Settings.</li>
-<li>Search for <code>Add AI Co Author</code>.</li>
-<li>Find <code>Git: Add AI Co Author</code>.</li>
-<li>Change the default value from <code>chatAndAgent</code> to <code>off</code>.</li>
+<li>打开 VS Code Settings。</li>
+<li>搜索 <code>Add AI Co Author</code>。</li>
+<li>找到 <code>Git: Add AI Co Author</code>。</li>
+<li>将默认的 <code>chatAndAgent</code> 改成 <code>off</code>。</li>
 </ol>
-<p>The setting looks like this:</p>
-<p><img src="turnoffaicoauthor.png" alt="Turn off VS Code Git Add AI Co Author setting"></p>
-<p>After that, commits made from VS Code should stop automatically adding:</p>
+<p>配置界面如下：</p>
+<p><img src="turnoffaicoauthor.png" alt="关闭 VS Code Git Add AI Co Author 设置"></p>
+<p>改完以后，再通过 VS Code 提交代码，就不会继续自动追加这行：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Co-authored-by: Copilot &lt;copilot@github.com&gt;</span><br></pre></td></tr></table></figure>
 
-<p>If your team wants to keep AI involvement visible in commit history, leaving it enabled is reasonable. If you prefer cleaner commit messages, switching it to <code>off</code> does the job.</p>
+<p>如果团队本来就希望保留 AI 参与痕迹，那可以继续开着；如果只是想保持提交信息干净一点，把它关掉就好。</p>
 
     </div>
 
@@ -280,7 +279,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2026/05/06/disable-vscode-copilot-ai-coauthor/" title="Disable VS Code&#39;s Automatic GitHub Copilot Co-authored-by Line">https://knktc.com/2026/05/06/disable-vscode-copilot-ai-coauthor/</a>
+    <a href="https://knktc.com/2026/05/06/disable-vscode-copilot-ai-coauthor/" title="关闭 VS Code 中 GitHub Copilot 自动添加 Co-authored-by">https://knktc.com/2026/05/06/disable-vscode-copilot-ai-coauthor/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -310,10 +309,10 @@
 
       <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/github/" rel="tag"># github</a>
-              <a href="/tags/git/" rel="tag"># git</a>
               <a href="/tags/vscode/" rel="tag"># vscode</a>
+              <a href="/tags/github/" rel="tag"># github</a>
               <a href="/tags/copilot/" rel="tag"># copilot</a>
+              <a href="/tags/git/" rel="tag"># git</a>
           </div>
 
         
@@ -322,12 +321,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2026/03/07/tiny-requestbin-introduction/" rel="prev" title="tiny-requestbin: a lightweight HTTP request debugging tool written in Go">
-      <i class="fa fa-chevron-left"></i> tiny-requestbin: a lightweight HTTP request debugging tool written in Go
+    <a href="/2026/03/07/tiny-requestbin-introduction/" rel="prev" title="tiny-requestbin：一个用 Go 编写的轻量级 HTTP 请求调试工具">
+      <i class="fa fa-chevron-left"></i> tiny-requestbin：一个用 Go 编写的轻量级 HTTP 请求调试工具
     </a></div>
       <div class="post-nav-item">
-    <a href="/2026/05/21/tools-knktc-codex-vibe-coding-intro/" rel="next" title="I Built Myself a Handy Toolbox Site with Codex Vibe Coding: tools.knktc.com">
-      I Built Myself a Handy Toolbox Site with Codex Vibe Coding: tools.knktc.com <i class="fa fa-chevron-right"></i>
+    <a href="/2026/05/21/tools-knktc-codex-vibe-coding-intro/" rel="next" title="我用 Codex vibe coding 搓了一个顺手的工具站：tools.knktc.com">
+      我用 Codex vibe coding 搓了一个顺手的工具站：tools.knktc.com <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -412,12 +411,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

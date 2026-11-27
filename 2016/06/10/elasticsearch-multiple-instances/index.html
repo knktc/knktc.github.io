@@ -20,18 +20,18 @@
     var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="A practical guide for running two Elasticsearch instances on a single host by separating ports, paths, and per-instance config files.">
+  <meta name="description" content="从ElasticSearch官方的多份文档中可以看到，官方并不建议部署ES时为实例指定超过32GB的内存，但是现在内存的价格非常便宜，一台实体机服务器仅用32G内存显然是非常浪费的。所以我们要尝试在一个服务器上开多个ES实例，以便达到充分利用资源的目的。本文提供了一些ES单机双实例的配置要点，可扩展至单机多实例，供大家来实际参考。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Run Multiple Elasticsearch Instances on One Server">
+<meta property="og:title" content="ElasticSearch单机双实例的配置方法">
 <meta property="og:url" content="https://knktc.com/2016/06/10/elasticsearch-multiple-instances/">
 <meta property="og:site_name" content="knktc的杂乱空间">
-<meta property="og:description" content="A practical guide for running two Elasticsearch instances on a single host by separating ports, paths, and per-instance config files.">
+<meta property="og:description" content="从ElasticSearch官方的多份文档中可以看到，官方并不建议部署ES时为实例指定超过32GB的内存，但是现在内存的价格非常便宜，一台实体机服务器仅用32G内存显然是非常浪费的。所以我们要尝试在一个服务器上开多个ES实例，以便达到充分利用资源的目的。本文提供了一些ES单机双实例的配置要点，可扩展至单机多实例，供大家来实际参考。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2016-06-10T12:27:08.000Z">
-<meta property="article:modified_time" content="2026-04-29T01:04:56.729Z">
+<meta property="article:modified_time" content="2019-05-26T05:17:12.000Z">
 <meta property="article:author" content="knktc">
 <meta property="article:tag" content="elasticsearch">
-<meta property="article:tag" content="operations">
+<meta property="article:tag" content="运维">
 <meta name="twitter:card" content="summary">
 
 <link rel="canonical" href="https://knktc.com/2016/06/10/elasticsearch-multiple-instances/">
@@ -50,7 +50,7 @@
 <link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2016&#x2F;06&#x2F;10&#x2F;elasticsearch-multiple-instances&#x2F;">
 <link rel="alternate" hreflang="x-default" href="&#x2F;2016&#x2F;06&#x2F;10&#x2F;elasticsearch-multiple-instances&#x2F;">
 
-  <title>Run Multiple Elasticsearch Instances on One Server | knktc的杂乱空间</title>
+  <title>ElasticSearch单机双实例的配置方法 | knktc的杂乱空间</title>
   
 
 
@@ -181,7 +181,7 @@
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Run Multiple Elasticsearch Instances on One Server
+          ElasticSearch单机双实例的配置方法
         </h1>
 
         <div class="post-meta">
@@ -198,11 +198,10 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-04-29 09:04:56" itemprop="dateModified" datetime="2026-04-29T09:04:56+08:00">2026-04-29</time>
+                <time title="修改时间：2019-05-26 13:17:12" itemprop="dateModified" datetime="2019-05-26T13:17:12+08:00">2019-05-26</time>
               </span>
 
           
-            <div class="post-description">A practical guide for running two Elasticsearch instances on a single host by separating ports, paths, and per-instance config files.</div>
 
         </div>
       </header>
@@ -213,49 +212,46 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <p>Several official Elasticsearch documents recommend not assigning more than 32 GB of heap to a single instance. But memory is relatively cheap now, and limiting a physical server to a single 32 GB Elasticsearch node can feel wasteful. One practical way to use the hardware better is to run multiple Elasticsearch instances on the same server.</p>
-<p>This post summarizes the key points for running two Elasticsearch instances on one machine. The same idea can be extended to even more instances.</p>
+        <p>从ElasticSearch官方的多份文档中可以看到，官方并不建议部署ES时为实例指定超过32GB的内存，但是现在内存的价格非常便宜，一台实体机服务器仅用32G内存显然是非常浪费的。所以我们要尝试在一个服务器上开多个ES实例，以便达到充分利用资源的目的。本文提供了一些ES单机双实例的配置要点，可扩展至单机多实例，供大家来实际参考。</p>
 <span id="more"></span>
 
-<h2 id="Why-stay-under-32-GB"><a href="#Why-stay-under-32-GB" class="headerlink" title="Why stay under 32 GB?"></a>Why stay under 32 GB?</h2><p>The Elasticsearch documentation has long warned users not to cross the 32 GB heap boundary, for example in the well-known article <a target="_blank" rel="noopener" href="https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html#compressed_oops">Don’t Cross 32 GB!</a>.</p>
-<p>Because of that recommendation, running multiple instances on one host can sometimes make better use of a large-memory server.</p>
-<h2 id="Configuration-changes"><a href="#Configuration-changes" class="headerlink" title="Configuration changes"></a>Configuration changes</h2><p>To run multiple instances on a single host, the default configuration needs a few adjustments.</p>
-<h3 id="node-max-local-storage-nodes"><a href="#node-max-local-storage-nodes" class="headerlink" title="node.max_local_storage_nodes"></a><code>node.max_local_storage_nodes</code></h3><p>This setting limits how many local storage nodes can run on the same machine. Since we want multiple instances, it should be set to <code>2</code> or higher.</p>
-<h3 id="http-port"><a href="#http-port" class="headerlink" title="http.port"></a><code>http.port</code></h3><p>This is the HTTP port Elasticsearch exposes to clients. By default, Elasticsearch will try ports in the <code>9200</code> to <code>9299</code> range. If <code>9200</code> is in use, it will move to <code>9201</code> automatically.</p>
-<p>Technically you do not have to set this manually, but for clearer configuration management and easier compatibility with older setups, it is better to assign fixed ports. For example:</p>
-<ul>
-<li>instance 1: <code>9200</code></li>
-<li>instance 2: <code>9201</code></li>
+<h2 id="突破32G"><a href="#突破32G" class="headerlink" title="突破32G"></a>突破32G</h2><p>从ElasticSearch官方的多份文档中可以看到，官方并不建议部署ES时为实例指定超过32GB的内存，例如这些写着大字警告用户的文章： <a target="_blank" rel="noopener" href="https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html#compressed_oops">Don’t Cross 32 GB!</a></p>
+<p>但是现在内存的价格非常便宜，一台实体机服务器仅用32G内存显然是非常浪费的。所以我们要尝试在一个服务器上开多个ES实例，以便达到充分利用资源的目的。</p>
+<h2 id="配置变更"><a href="#配置变更" class="headerlink" title="配置变更"></a>配置变更</h2><p>要做到单机上开多个实例，需要修改ES的默认配置，以下是一些配置要点：</p>
+<h3 id="node-max-local-storage-nodes"><a href="#node-max-local-storage-nodes" class="headerlink" title="node.max_local_storage_nodes"></a>node.max_local_storage_nodes</h3><p>这个配置限制了单节点上可以开启的ES存储实例的个数，我们需要开多个实例，因此需要把这个配置写到配置文件中，并为这个配置赋值为2或者更高。</p>
+<h3 id="http-port"><a href="#http-port" class="headerlink" title="http.port"></a>http.port</h3><p>这个配置是elasticsearch对外提供服务的http端口配置，默认情况下ES会取用9200~9299之间的端口，如果9200被占用就会自动使用9201，在单机多实例的配置中这个配置实际是不需要修改的。</p>
+<p>但是为了更好地进行配置管理，以及和老的配置兼容，我们还是手动将第一个实例的http端口配置为9200，第二个实例配置为9201。</p>
+<h3 id="transport-tcp-port"><a href="#transport-tcp-port" class="headerlink" title="transport.tcp.port"></a>transport.tcp.port</h3><p>这个配置指定了elasticsearch集群内数据通讯使用的端口，默认情况下为9300，与上面的http.port配置类似，ES也会自动为已占用的端口选择下一个端口号。我们可以将第一个实例的tcp传输端口配置为9300，第二实例配置为9301。<br>discovery.zen.ping.unicast.hosts</p>
+<p>由于到了2.x版本之后，ES取消了默认的广播模式来发现master节点，需要使用该配置来指定发现master节点。这个配置在单机双实例的配置中需要特别注意下，因为习惯上我们配置时并未指定master节点的tcp端口，如果实例的transport.tcp.port配置为9301，那么实例启动后会认为discovery.zen.ping.unicast.hosts中指定的主机tcp端口也是9301，可能导致这些节点无法找到master节点。因此在该配置中需要指定master节点提供服务的tcp端口。</p>
+<p>配置示例：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">discovery.zen.ping.unicast.hosts: [&quot;testes.mydomain:9300&quot;]</span><br></pre></td></tr></table></figure>
+<h3 id="其他配置"><a href="#其他配置" class="headerlink" title="其他配置"></a>其他配置</h3><ul>
+<li><p>node.name</p>
+<p>  同一主机上的两个实例需要使用不同的node.name</p>
+</li>
+<li><p>path.data</p>
+<p>  同一主机上两个实例需要对应不同的数据目录</p>
+</li>
+<li><p>path.logs</p>
+<p>  由于默认情况下日志用集群名称来命名，因此同一主机两个实例对应的日志目录需要分开</p>
+</li>
 </ul>
-<h3 id="transport-tcp-port"><a href="#transport-tcp-port" class="headerlink" title="transport.tcp.port"></a><code>transport.tcp.port</code></h3><p>This is the port used for inter-node cluster communication. By default it starts from <code>9300</code>, and just like the HTTP port, Elasticsearch will move to the next available port if needed.</p>
-<p>Again, fixed values are easier to manage:</p>
-<ul>
-<li>instance 1: <code>9300</code></li>
-<li>instance 2: <code>9301</code></li>
-</ul>
-<h3 id="discovery-zen-ping-unicast-hosts"><a href="#discovery-zen-ping-unicast-hosts" class="headerlink" title="discovery.zen.ping.unicast.hosts"></a><code>discovery.zen.ping.unicast.hosts</code></h3><p>From Elasticsearch 2.x onward, the old multicast discovery mode is gone, so you need to specify master discovery targets explicitly.</p>
-<p>This is especially important when running multiple instances on one host. If an instance uses <code>transport.tcp.port: 9301</code> and you only specify a hostname without a port in <code>discovery.zen.ping.unicast.hosts</code>, the node may assume the peer is also on <code>9301</code>, which can prevent it from discovering the master correctly.</p>
-<p>So include the master’s transport port explicitly:</p>
-<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">discovery.zen.ping.unicast.hosts:</span> [<span class="string">&quot;testes.mydomain:9300&quot;</span>]</span><br></pre></td></tr></table></figure>
+<h3 id="完整配置示例"><a href="#完整配置示例" class="headerlink" title="完整配置示例"></a>完整配置示例</h3><p>以下提供两个完整的配置实例供参考：</p>
+<h4 id="实例1："><a href="#实例1：" class="headerlink" title="实例1："></a>实例1：</h4><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">cluster.name: testes</span><br><span class="line">node.name: $&#123;HOSTNAME&#125;</span><br><span class="line">node.box_type: M</span><br><span class="line">node.master: false</span><br><span class="line">node.data: true</span><br><span class="line">path.data: &#x2F;data&#x2F;disk01</span><br><span class="line">path.logs: &#x2F;home&#x2F;centos&#x2F;elasticsearch&#x2F;logs&#x2F;instance1</span><br><span class="line">network.host: 0.0.0.0</span><br><span class="line">http.port: 9200</span><br><span class="line">transport.tcp.port: 9300</span><br><span class="line">discovery.zen.ping.unicast.hosts: [&quot;testes.mydomain:9300&quot;]</span><br><span class="line">node.max_local_storage_nodes: 2</span><br><span class="line">threadpool.index.queue_size: 400</span><br><span class="line">threadpool.bulk.queue_size: 5000</span><br><span class="line">bootstrap.mlockall: false</span><br></pre></td></tr></table></figure>
 
-<h3 id="Other-settings"><a href="#Other-settings" class="headerlink" title="Other settings"></a>Other settings</h3><ul>
-<li><code>node.name</code>: two instances on the same host must have different node names</li>
-<li><code>path.data</code>: each instance needs its own data directory</li>
-<li><code>path.logs</code>: separate log directories are strongly recommended</li>
-</ul>
-<h2 id="Example-configurations"><a href="#Example-configurations" class="headerlink" title="Example configurations"></a>Example configurations</h2><h3 id="Instance-1"><a href="#Instance-1" class="headerlink" title="Instance 1"></a>Instance 1</h3><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">cluster.name:</span> <span class="string">testes</span></span><br><span class="line"><span class="attr">node.name:</span> <span class="string">$&#123;HOSTNAME&#125;</span></span><br><span class="line"><span class="attr">node.box_type:</span> <span class="string">M</span></span><br><span class="line"><span class="attr">node.master:</span> <span class="literal">false</span></span><br><span class="line"><span class="attr">node.data:</span> <span class="literal">true</span></span><br><span class="line"><span class="attr">path.data:</span> <span class="string">/data/disk01</span></span><br><span class="line"><span class="attr">path.logs:</span> <span class="string">/home/centos/elasticsearch/logs/instance1</span></span><br><span class="line"><span class="attr">network.host:</span> <span class="number">0.0</span><span class="number">.0</span><span class="number">.0</span></span><br><span class="line"><span class="attr">http.port:</span> <span class="number">9200</span></span><br><span class="line"><span class="attr">transport.tcp.port:</span> <span class="number">9300</span></span><br><span class="line"><span class="attr">discovery.zen.ping.unicast.hosts:</span> [<span class="string">&quot;testes.mydomain:9300&quot;</span>]</span><br><span class="line"><span class="attr">node.max_local_storage_nodes:</span> <span class="number">2</span></span><br><span class="line"><span class="attr">threadpool.index.queue_size:</span> <span class="number">400</span></span><br><span class="line"><span class="attr">threadpool.bulk.queue_size:</span> <span class="number">5000</span></span><br><span class="line"><span class="attr">bootstrap.mlockall:</span> <span class="literal">false</span></span><br></pre></td></tr></table></figure>
+<p>实例2：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">cluster.name: testes</span><br><span class="line">node.name: $&#123;HOSTNAME&#125;-2</span><br><span class="line">node.box_type: M</span><br><span class="line">node.master: false</span><br><span class="line">node.data: true</span><br><span class="line">path.data: &#x2F;data&#x2F;disk02</span><br><span class="line">path.logs: &#x2F;home&#x2F;centos&#x2F;elasticsearch&#x2F;logs&#x2F;instance2</span><br><span class="line">network.host: 0.0.0.0</span><br><span class="line">http.port: 9201</span><br><span class="line">transport.tcp.port: 9301</span><br><span class="line">discovery.zen.ping.unicast.hosts: [&quot;testes.mydomain:9300&quot;]</span><br><span class="line">node.max_local_storage_nodes: 2</span><br><span class="line">threadpool.index.queue_size: 400</span><br><span class="line">threadpool.bulk.queue_size: 5000</span><br><span class="line">bootstrap.mlockall: false</span><br></pre></td></tr></table></figure>
 
-<h3 id="Instance-2"><a href="#Instance-2" class="headerlink" title="Instance 2"></a>Instance 2</h3><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">cluster.name:</span> <span class="string">testes</span></span><br><span class="line"><span class="attr">node.name:</span> <span class="string">$&#123;HOSTNAME&#125;-2</span></span><br><span class="line"><span class="attr">node.box_type:</span> <span class="string">M</span></span><br><span class="line"><span class="attr">node.master:</span> <span class="literal">false</span></span><br><span class="line"><span class="attr">node.data:</span> <span class="literal">true</span></span><br><span class="line"><span class="attr">path.data:</span> <span class="string">/data/disk02</span></span><br><span class="line"><span class="attr">path.logs:</span> <span class="string">/home/centos/elasticsearch/logs/instance2</span></span><br><span class="line"><span class="attr">network.host:</span> <span class="number">0.0</span><span class="number">.0</span><span class="number">.0</span></span><br><span class="line"><span class="attr">http.port:</span> <span class="number">9201</span></span><br><span class="line"><span class="attr">transport.tcp.port:</span> <span class="number">9301</span></span><br><span class="line"><span class="attr">discovery.zen.ping.unicast.hosts:</span> [<span class="string">&quot;testes.mydomain:9300&quot;</span>]</span><br><span class="line"><span class="attr">node.max_local_storage_nodes:</span> <span class="number">2</span></span><br><span class="line"><span class="attr">threadpool.index.queue_size:</span> <span class="number">400</span></span><br><span class="line"><span class="attr">threadpool.bulk.queue_size:</span> <span class="number">5000</span></span><br><span class="line"><span class="attr">bootstrap.mlockall:</span> <span class="literal">false</span></span><br></pre></td></tr></table></figure>
+<h2 id="配置部署"><a href="#配置部署" class="headerlink" title="配置部署"></a>配置部署</h2><p>默认情况下ES启动时使用ES安装目录的config子目录下的elasticsearch.yml文件来作为配置文件，同时还用到了config子目录下的logging.yml文件来作为日志的配置文件。为了实现单机双实例的分别启动，我们需要创建两个目录来分别存储两个实例的配置文件，如：</p>
+<blockquote>
+<p>在config子目录下创建instance1和instance2两个目录，分别放置两个实例需要的elasticsearch.yml和logging.yml配置文件。</p>
+</blockquote>
+<p>注意，ES的配置文件必须使用elasticsearch.yml这个命名，因此必须创建出两个目录来。</p>
+<h2 id="启动实例"><a href="#启动实例" class="headerlink" title="启动实例"></a>启动实例</h2><p>以下是两条参考的命令，用于启动单机上的两个实例：</p>
+<h3 id="实例1"><a href="#实例1" class="headerlink" title="实例1:"></a>实例1:</h3><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bin&#x2F;elasticsearch -Des.path.conf&#x3D;config&#x2F;instance1 -d -p &#x2F;tmp&#x2F;elasticsearch_1.pid</span><br></pre></td></tr></table></figure>
 
-<h2 id="Deploying-the-configs"><a href="#Deploying-the-configs" class="headerlink" title="Deploying the configs"></a>Deploying the configs</h2><p>By default, Elasticsearch reads <code>config/elasticsearch.yml</code> and <code>config/logging.yml</code> from the installation directory.</p>
-<p>To start two instances separately, create two subdirectories such as:</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">config/instance1</span><br><span class="line">config/instance2</span><br></pre></td></tr></table></figure>
+<h3 id="实例2"><a href="#实例2" class="headerlink" title="实例2:"></a>实例2:</h3><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bin&#x2F;elasticsearch -Des.path.conf&#x3D;config&#x2F;instance2 -d -p &#x2F;tmp&#x2F;elasticsearch_2.pid</span><br></pre></td></tr></table></figure>
 
-<p>Each directory should contain its own <code>elasticsearch.yml</code> and <code>logging.yml</code>.</p>
-<p>The main config file must still be named <code>elasticsearch.yml</code>, so separate directories are the easiest approach.</p>
-<h2 id="Starting-the-instances"><a href="#Starting-the-instances" class="headerlink" title="Starting the instances"></a>Starting the instances</h2><h3 id="Instance-1-1"><a href="#Instance-1-1" class="headerlink" title="Instance 1"></a>Instance 1</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bin/elasticsearch -Des.path.conf=config/instance1 -d -p /tmp/elasticsearch_1.pid</span><br></pre></td></tr></table></figure>
-
-<h3 id="Instance-2-1"><a href="#Instance-2-1" class="headerlink" title="Instance 2"></a>Instance 2</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bin/elasticsearch -Des.path.conf=config/instance2 -d -p /tmp/elasticsearch_2.pid</span><br></pre></td></tr></table></figure>
 
     </div>
 
@@ -302,7 +298,7 @@
   </li>
   <li class="post-copyright-link">
     <strong>本文链接：</strong>
-    <a href="https://knktc.com/2016/06/10/elasticsearch-multiple-instances/" title="Run Multiple Elasticsearch Instances on One Server">https://knktc.com/2016/06/10/elasticsearch-multiple-instances/</a>
+    <a href="https://knktc.com/2016/06/10/elasticsearch-multiple-instances/" title="ElasticSearch单机双实例的配置方法">https://knktc.com/2016/06/10/elasticsearch-multiple-instances/</a>
   </li>
   <li class="post-copyright-license">
     <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
@@ -333,7 +329,7 @@
       <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/elasticsearch/" rel="tag"># elasticsearch</a>
-              <a href="/tags/operations/" rel="tag"># operations</a>
+              <a href="/tags/%E8%BF%90%E7%BB%B4/" rel="tag"># 运维</a>
           </div>
 
         
@@ -342,12 +338,12 @@
         
     <div class="post-nav">
       <div class="post-nav-item">
-    <a href="/2015/05/10/kibana-could-not-contact-elasticsearch/" rel="prev" title="Fix "Could not contact Elasticsearch" in Kibana 3">
-      <i class="fa fa-chevron-left"></i> Fix "Could not contact Elasticsearch" in Kibana 3
+    <a href="/2015/05/10/kibana-could-not-contact-elasticsearch/" rel="prev" title="Kibana 3无法连接到elasticsearch">
+      <i class="fa fa-chevron-left"></i> Kibana 3无法连接到elasticsearch
     </a></div>
       <div class="post-nav-item">
-    <a href="/2017/04/19/fedora-no-network-docker-not-start/" rel="next" title="Fix Docker Not Starting on Fedora 25 Without a Network Connection">
-      Fix Docker Not Starting on Fedora 25 Without a Network Connection <i class="fa fa-chevron-right"></i>
+    <a href="/2017/04/19/fedora-no-network-docker-not-start/" rel="next" title="解决fedora 25无网情况下docker无法启动的问题">
+      解决fedora 25无网情况下docker无法启动的问题 <i class="fa fa-chevron-right"></i>
     </a></div>
     </div>
       </footer>
@@ -407,7 +403,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Why-stay-under-32-GB"><span class="nav-number">1.</span> <span class="nav-text">Why stay under 32 GB?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Configuration-changes"><span class="nav-number">2.</span> <span class="nav-text">Configuration changes</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#node-max-local-storage-nodes"><span class="nav-number">2.1.</span> <span class="nav-text">node.max_local_storage_nodes</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#http-port"><span class="nav-number">2.2.</span> <span class="nav-text">http.port</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#transport-tcp-port"><span class="nav-number">2.3.</span> <span class="nav-text">transport.tcp.port</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#discovery-zen-ping-unicast-hosts"><span class="nav-number">2.4.</span> <span class="nav-text">discovery.zen.ping.unicast.hosts</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Other-settings"><span class="nav-number">2.5.</span> <span class="nav-text">Other settings</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Example-configurations"><span class="nav-number">3.</span> <span class="nav-text">Example configurations</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Instance-1"><span class="nav-number">3.1.</span> <span class="nav-text">Instance 1</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Instance-2"><span class="nav-number">3.2.</span> <span class="nav-text">Instance 2</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Deploying-the-configs"><span class="nav-number">4.</span> <span class="nav-text">Deploying the configs</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Starting-the-instances"><span class="nav-number">5.</span> <span class="nav-text">Starting the instances</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Instance-1-1"><span class="nav-number">5.1.</span> <span class="nav-text">Instance 1</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Instance-2-1"><span class="nav-number">5.2.</span> <span class="nav-text">Instance 2</span></a></li></ol></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AA%81%E7%A0%B432G"><span class="nav-number">1.</span> <span class="nav-text">突破32G</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E5%8F%98%E6%9B%B4"><span class="nav-number">2.</span> <span class="nav-text">配置变更</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#node-max-local-storage-nodes"><span class="nav-number">2.1.</span> <span class="nav-text">node.max_local_storage_nodes</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#http-port"><span class="nav-number">2.2.</span> <span class="nav-text">http.port</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#transport-tcp-port"><span class="nav-number">2.3.</span> <span class="nav-text">transport.tcp.port</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B6%E4%BB%96%E9%85%8D%E7%BD%AE"><span class="nav-number">2.4.</span> <span class="nav-text">其他配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="nav-number">2.5.</span> <span class="nav-text">完整配置示例</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%AE%9E%E4%BE%8B1%EF%BC%9A"><span class="nav-number">2.5.1.</span> <span class="nav-text">实例1：</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E9%83%A8%E7%BD%B2"><span class="nav-number">3.</span> <span class="nav-text">配置部署</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%AF%E5%8A%A8%E5%AE%9E%E4%BE%8B"><span class="nav-number">4.</span> <span class="nav-text">启动实例</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E4%BE%8B1"><span class="nav-number">4.1.</span> <span class="nav-text">实例1:</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E4%BE%8B2"><span class="nav-number">4.2.</span> <span class="nav-text">实例2:</span></a></li></ol></li></ol></div>
           <div class="post-sidebar-wechat motion-element">
             <img
               class="post-sidebar-wechat-image"
@@ -433,12 +429,12 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-count">87</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">247</span>
+        <span class="site-state-item-count">266</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>

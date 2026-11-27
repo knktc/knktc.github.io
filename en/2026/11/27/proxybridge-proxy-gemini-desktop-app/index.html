@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.4.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/en/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/en/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/en/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/en/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/en/css/main.css">
+
+
+<link rel="stylesheet" href="/en/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"knktc.com","root":"/en/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="A quick guide to routing the Gemini desktop app through a local SOCKS5 proxy on macOS with the open-source tool ProxyBridge—no global TUN mode or paid Proxifier needed.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Using ProxyBridge to Proxy the Gemini Desktop App on macOS">
+<meta property="og:url" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/">
+<meta property="og:site_name" content="knktc&#39;s Notes">
+<meta property="og:description" content="A quick guide to routing the Gemini desktop app through a local SOCKS5 proxy on macOS with the open-source tool ProxyBridge—no global TUN mode or paid Proxifier needed.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/macos-login-items-proxybridge.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/macos-enable-network-extension.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/proxy-settings-add.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/edit-proxy-socks5.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/edit-rule-gemini.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/connections-verify-gemini.webp">
+<meta property="article:published_time" content="2026-11-26T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-27T04:00:55.778Z">
+<meta property="article:author" content="knktc">
+<meta property="article:tag" content="macos">
+<meta property="article:tag" content="proxy">
+<meta property="article:tag" content="proxybridge">
+<meta property="article:tag" content="gemini">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/macos-login-items-proxybridge.webp">
+
+<link rel="canonical" href="https://knktc.com/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'en'
+  };
+</script>
+<link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2026&#x2F;11&#x2F;27&#x2F;proxybridge-proxy-gemini-desktop-app&#x2F;">
+<link rel="alternate" hreflang="zh-CN" href="&#x2F;2026&#x2F;11&#x2F;27&#x2F;proxybridge-proxy-gemini-desktop-app&#x2F;">
+<link rel="alternate" hreflang="x-default" href="&#x2F;2026&#x2F;11&#x2F;27&#x2F;proxybridge-proxy-gemini-desktop-app&#x2F;">
+
+  <title>Using ProxyBridge to Proxy the Gemini Desktop App on macOS | knktc's Notes</title>
+  
+
+
+
+
+<script>
+!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3RjPWBsCvGU6y84k",ck:"3RjPWBsCvGU6y84k"});
+</script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/en/atom.xml" title="knktc's Notes" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/en/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">knktc's Notes</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">python, cloud, linux...</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/en/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/en/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/en/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://knktc.com/2026/11/27/proxybridge-proxy-gemini-desktop-app/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/en/images/sonic_avatar.png">
+      <meta itemprop="name" content="knktc">
+      <meta itemprop="description" content="Notes on Python, Linux, and cloud infrastructure.">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="knktc's Notes">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Using ProxyBridge to Proxy the Gemini Desktop App on macOS
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">Posted on</span>
+              
+
+              <time title="Created: 2026-11-27 00:00:00 / Modified: 12:00:55" itemprop="dateCreated datePublished" datetime="2026-11-27T00:00:00+08:00">2026-11-27</time>
+            </span>
+
+          
+            <div class="post-description">A quick guide to routing the Gemini desktop app through a local SOCKS5 proxy on macOS with the open-source tool ProxyBridge—no global TUN mode or paid Proxifier needed.</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>When using the Gemini desktop app on macOS, turning on the system proxy alone doesn’t always work. Switching to global TUN mode to capture all system traffic can easily conflict with internal or corporate apps. In that situation, the cleanest approach is to route only this specific app through a proxy.</p>
+<p>Proxifier has long been the go-to tool for per-app proxying, though it’s paid software. Recently I tried <a target="_blank" rel="noopener" href="https://github.com/InterceptSuite/ProxyBridge">ProxyBridge</a>, an open-source alternative that uses a macOS Network Extension to intercept TCP and UDP traffic for specific processes and forward it to a SOCKS5 or HTTP proxy. It works nicely for the Gemini desktop app, so here’s a quick walkthrough of the setup.</p>
+<span id="more"></span>
+
+<h2 id="Install-and-Enable-the-Network-Extension"><a href="#Install-and-Enable-the-Network-Extension" class="headerlink" title="Install and Enable the Network Extension"></a>Install and Enable the Network Extension</h2><p>You can download the <code>.pkg</code> installer from <a target="_blank" rel="noopener" href="https://github.com/InterceptSuite/ProxyBridge/releases">GitHub Releases</a>, or install it via Homebrew:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install --cask proxybridge</span><br></pre></td></tr></table></figure>
+
+<p>After installation, you need to allow ProxyBridge’s network extension in macOS System Settings so it can intercept application traffic.</p>
+<p>Open <strong>System Settings → General → Login Items &amp; Extensions</strong>, locate <code>ProxyBridge</code> (Network Extension) in the list, and click the <code>i</code> icon on the right:</p>
+<p><img src="macos-login-items-proxybridge.webp" alt="Locate ProxyBridge in Login Items &amp; Extensions"></p>
+<p>Toggle <strong>Network Extensions</strong> on in the popup dialog, then click <strong>Done</strong>:</p>
+<p><img src="macos-enable-network-extension.webp" alt="Enable the ProxyBridge Network Extension"></p>
+<h2 id="Add-a-Local-Proxy"><a href="#Add-a-Local-Proxy" class="headerlink" title="Add a Local Proxy"></a>Add a Local Proxy</h2><p>Next, configure your local proxy server in ProxyBridge.</p>
+<p>Open <strong>Proxy Settings</strong> and click <strong>+ Add</strong> in the upper-right corner:</p>
+<p><img src="proxy-settings-add.webp" alt="Click Add in Proxy Settings"></p>
+<p>Using a typical local Clash proxy (<code>127.0.0.1:7890</code>) as an example, fill in the following fields:</p>
+<ul>
+<li><strong>Proxy Type</strong>: <code>SOCKS5</code> (required if you want to proxy UDP traffic in your rule)</li>
+<li><strong>Proxy IP/Domain</strong>: <code>127.0.0.1</code></li>
+<li><strong>Proxy Port</strong>: <code>7890</code> (replace with your local proxy’s actual port)</li>
+<li><strong>Username / Password</strong>: Leave empty if your local proxy doesn’t require authentication</li>
+<li><strong>Let proxy resolve DNS (send hostname)</strong>: Recommended to turn on so the proxy resolves hostnames directly (make sure <code>Enable DNS</code> is also enabled in the Proxy menu)</li>
+</ul>
+<p><img src="edit-proxy-socks5.webp" alt="Configure the local SOCKS5 proxy"></p>
+<p>Click <strong>Save</strong>. You can mark it as the default proxy (star icon) and click <code>Test</code> in the list to verify connectivity.</p>
+<h2 id="Add-a-Rule-for-the-Gemini-Desktop-App"><a href="#Add-a-Rule-for-the-Gemini-Desktop-App" class="headerlink" title="Add a Rule for the Gemini Desktop App"></a>Add a Rule for the Gemini Desktop App</h2><p>Once the proxy is set up, create a forwarding rule specifically for the Gemini desktop app:</p>
+<ul>
+<li><strong>Rule Name</strong>: <code>gemini</code> (any name you like)</li>
+<li><strong>Process / Bundle Identifier</strong>: <code>com.google.GeminiMacOS;Gemini;GeminiAppLauncher</code></li>
+<li><strong>Target hosts</strong>: <code>*</code></li>
+<li><strong>Target ports</strong>: <code>*</code></li>
+<li><strong>Protocol</strong>: <code>BOTH</code> (proxies both TCP and UDP; note that UDP only works with a SOCKS5 proxy that supports UDP)</li>
+</ul>
+<p><img src="edit-rule-gemini.webp" alt="Configure the proxy rule for the Gemini desktop app"></p>
+<p>Including the bundle ID, main process name, and launcher process name in <code>Process / Bundle Identifier</code> ensures related subprocesses aren’t missed. Click <strong>Save Rule</strong> when done.</p>
+<h2 id="Verify-That-Traffic-Goes-Through-the-Proxy"><a href="#Verify-That-Traffic-Goes-Through-the-Proxy" class="headerlink" title="Verify That Traffic Goes Through the Proxy"></a>Verify That Traffic Goes Through the Proxy</h2><p>Open (or restart) the Gemini desktop app, then switch to the <strong>Connections</strong> tab in ProxyBridge’s main window and filter by <code>gemini</code>:</p>
+<p><img src="connections-verify-gemini.webp" alt="Verify Gemini traffic through SOCKS5 in Connections"></p>
+<p>If you see <code>Gemini</code> connections (such as <code>www.googleapis.com:443</code> and DNS queries) being forwarded to <code>SOCKS5 127.0.0.1:7890</code>, the proxy rule is working.</p>
+<h2 id="Wrapping-Up"><a href="#Wrapping-Up" class="headerlink" title="Wrapping Up"></a>Wrapping Up</h2><p>The whole setup only takes a few minutes. You don’t have to turn on global TUN mode or buy Proxifier—just route the Gemini desktop app’s traffic to your local proxy and leave ProxyBridge running quietly in the background. If you run into similar per-app proxy issues on macOS, it’s worth a try.</p>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>如果我的文字帮到了您，那么可不可以请我喝罐可乐？</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    Donate
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/en/images/wechat.png" alt="knktc WeChat Pay">
+        <p>WeChat Pay</p>
+      </div>
+      
+      <div style="display: inline-block;">
+        <img src="/en/images/alipay.jpg" alt="knktc Alipay">
+        <p>Alipay</p>
+      </div>
+
+  </div>
+</div>
+
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6959365962327411"
+     data-ad-slot="4588493450"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>Post author:  </strong>knktc
+  </li>
+  <li class="post-copyright-link">
+    <strong>Post link: </strong>
+    <a href="https://knktc.com/2026/11/27/proxybridge-proxy-gemini-desktop-app/" title="Using ProxyBridge to Proxy the Gemini Desktop App on macOS">https://knktc.com/2026/11/27/proxybridge-proxy-gemini-desktop-app/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+        
+
+  <div class="followme">
+    <p>Welcome to my other publishing channels</p>
+
+    <div class="social-list">
+
+        <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+        </div>
+    </div>
+  </div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/en/tags/macos/" rel="tag"># macos</a>
+              <a href="/en/tags/proxy/" rel="tag"># proxy</a>
+              <a href="/en/tags/proxybridge/" rel="tag"># proxybridge</a>
+              <a href="/en/tags/gemini/" rel="tag"># gemini</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/en/2026/11/11/nxnative-emulation-beyond-ten-times/" rel="prev" title="Does Emulation Really Need Ten Times the Power? A Look at nxnative">
+      <i class="fa fa-chevron-left"></i> Does Emulation Really Need Ten Times the Power? A Look at nxnative
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Install-and-Enable-the-Network-Extension"><span class="nav-number">1.</span> <span class="nav-text">Install and Enable the Network Extension</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Add-a-Local-Proxy"><span class="nav-number">2.</span> <span class="nav-text">Add a Local Proxy</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Add-a-Rule-for-the-Gemini-Desktop-App"><span class="nav-number">3.</span> <span class="nav-text">Add a Rule for the Gemini Desktop App</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Verify-That-Traffic-Goes-Through-the-Proxy"><span class="nav-number">4.</span> <span class="nav-text">Verify That Traffic Goes Through the Proxy</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Wrapping-Up"><span class="nav-number">5.</span> <span class="nav-text">Wrapping Up</span></a></li></ol></div>
+          <div class="post-sidebar-wechat motion-element">
+            <img
+              class="post-sidebar-wechat-image"
+              src="/images/wechat-mp-qrcode.png"
+              alt="微信扫码关注我的公众号"
+              loading="lazy"
+            >
+            <p class="post-sidebar-wechat-name">中年工程师苟活指南</p>
+            <p class="post-sidebar-wechat-desc">微信扫码关注，获取更多新文章和实战折腾记录。</p>
+          </div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="knktc"
+      src="/en/images/sonic_avatar.png">
+  <p class="site-author-name" itemprop="name">knktc</p>
+  <div class="site-description" itemprop="description">Notes on Python, Linux, and cloud infrastructure.</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/en/archives/">
+        
+          <span class="site-state-item-count">86</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">244</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/knktc" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/knktc" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+  </div>
+
+<div class="wechat-mp-widget motion-element">
+  <img
+    class="wechat-mp-widget-image"
+    src="/images/wechat-mp-qrcode.png"
+    alt="微信扫码关注我的公众号"
+    loading="lazy"
+  >
+  <p class="wechat-mp-widget-name">中年工程师苟活指南</p>
+  <p class="wechat-mp-widget-desc">微信扫码关注，第一时间看到新文章和折腾记录。</p>
+</div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/en/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+  <div class="beian"><a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">鄂ICP备2021019593号-1 </a>
+      <img src="/en/images/beian.png" style="display: inline-block;"><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502005554" rel="noopener" target="_blank">鄂公网安备 42018502005554号 </a>
+  </div>
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">knktc</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a>
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/en/lib/anime.min.js"></script>
+
+<script src="/en/js/utils.js"></script>
+
+
+<script src="/en/js/schemes/pisces.js"></script>
+
+
+<script src="/en/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
