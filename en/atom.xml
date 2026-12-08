@@ -6,7 +6,7 @@
   <link href="https://knktc.com/en/atom.xml" rel="self"/>
   
   <link href="https://knktc.com/en/"/>
-  <updated>2026-11-27T11:45:23.961Z</updated>
+  <updated>2026-12-08T02:34:23.263Z</updated>
   <id>https://knktc.com/en/</id>
   
   <author>
@@ -15,6 +15,29 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>Patching the Spotify Desktop App on macOS with SpotX-Bash</title>
+    <link href="https://knktc.com/en/2026/12/08/spotx-bash-patch-spotify-macos/"/>
+    <id>https://knktc.com/en/2026/12/08/spotx-bash-patch-spotify-macos/</id>
+    <published>2026-12-07T16:00:00.000Z</published>
+    <updated>2026-12-08T02:34:23.263Z</updated>
+    
+    <content type="html"><![CDATA[<p>Listening to Spotify on the free tier on macOS means audio ads every few tracks along with banner prompts scattered across the UI. Over the past few days I tried <a href="https://github.com/SpotX-Official/SpotX-Bash">SpotX-Bash</a>, an open-source script that patches the local Spotify desktop client to remove ads. It has been working smoothly, so here’s a quick walkthrough of the setup and a macOS permission detail worth noting.</p><span id="more"></span><h2 id="Prerequisites"><a href="#Prerequisites" class="headerlink" title="Prerequisites"></a>Prerequisites</h2><p>Before running the script, make sure of two things:</p><ol><li><strong>Quit Spotify completely</strong> (<code>Cmd + Q</code>) so the app files aren’t locked during patching.</li><li><strong>Install Xcode Command Line Tools</strong>: SpotX-Bash re-signs <code>Spotify.app</code> with <code>codesign</code> after modifying it. If you don’t have the command line tools installed yet, run:</li></ol><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">xcode-select --install</span><br></pre></td></tr></table></figure><h2 id="Grant-“App-Management”-Permission-to-Your-Terminal"><a href="#Grant-“App-Management”-Permission-to-Your-Terminal" class="headerlink" title="Grant “App Management” Permission to Your Terminal"></a>Grant “App Management” Permission to Your Terminal</h2><p>On recent versions of macOS, terminal apps aren’t allowed to modify other application bundles under <code>/Applications</code> by default. Running the script without this permission can fail when updating <code>Spotify.app</code>.</p><p>Open <strong>System Settings → Privacy &amp; Security → App Management</strong>, find the terminal app you use, and toggle it on. I use <strong>Ghostty</strong>, so I enabled that; if you run commands in the built-in <strong>Terminal</strong> app, enable that instead:</p><p><img src="macos-app-management-permission.webp" alt="Grant App Management permission to your terminal in macOS System Settings"></p><p>Restart your terminal if macOS prompts you to after toggling the permission.</p><h2 id="Run-SpotX-Bash"><a href="#Run-SpotX-Bash" class="headerlink" title="Run SpotX-Bash"></a>Run SpotX-Bash</h2><p>With permissions in place, run the official one-liner in your terminal:</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh)</span><br></pre></td></tr></table></figure><p>The script detects your installed Spotify version, backs up the original files, applies the patches, and re-signs the app—all within a few seconds:</p><p><img src="spotx-bash-run-output.webp" alt="Terminal output after running SpotX-Bash"></p><p>From the output, you can see each step it performs:</p><ul><li><strong>Created backup</strong>: Saves a backup of the stock files so you can restore them later</li><li><strong>Applied free-tier plan patches</strong>: Blocks audio and banner ads on the free tier</li><li><strong>Enabled experimental features</strong>: Turns on select experimental client features</li><li><strong>Codesigned Spotify</strong>: Re-signs <code>Spotify.app</code> locally so macOS allows it to launch</li><li><strong>Deleted stock auto-update file</strong>: Cleans up any pending official auto-update package waiting to be installed</li></ul><p>Once you see <code>Finished</code>, relaunch Spotify and you’re good to go—no more audio or banner ads.</p><h2 id="Useful-Optional-Flags"><a href="#Useful-Optional-Flags" class="headerlink" title="Useful Optional Flags"></a>Useful Optional Flags</h2><p>You can pass flags directly after the command to customize what SpotX-Bash does:</p><ul><li><code>-B</code> (<code>--blockupdates</code>): Blocks Spotify auto-updates so a background update doesn’t wipe out your patch</li><li><code>-h</code> (<code>--hide</code>): Hides non-music items (podcasts, audiobooks, episodes) from the home screen</li><li><code>-c</code> (<code>--clearcache</code>): Clears the client cache during patching</li><li><code>-e</code> (<code>--noexp</code>): Skips enabling experimental features</li><li><code>--uninstall</code>: Restores the backup and removes all patches</li></ul><p>For example, to patch Spotify while also blocking auto-updates and hiding non-music content:</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh) -B -h</span><br></pre></td></tr></table></figure><p>To revert back to the stock client later:</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh) --uninstall</span><br></pre></td></tr></table></figure><h2 id="A-Few-Notes"><a href="#A-Few-Notes" class="headerlink" title="A Few Notes"></a>A Few Notes</h2><ul><li><strong>If ads come back after an update</strong>: If you didn’t pass <code>-B</code> and Spotify auto-updates later, simply re-run the patch command.</li><li><strong>Client-side only</strong>: SpotX-Bash only modifies the local desktop app to block ads and clean up the UI. Server-side Premium features like Very High audio quality or offline downloads still require a paid subscription.</li></ul><h2 id="Wrapping-Up"><a href="#Wrapping-Up" class="headerlink" title="Wrapping Up"></a>Wrapping Up</h2><p>All it takes is one permission toggle and a single command. For background music while coding on macOS, it makes the desktop Spotify client much nicer to live with. If you’re using the free tier on a Mac, it’s well worth a try.</p>]]></content>
+    
+    
+    <summary type="html">A quick guide to patching the Spotify desktop client on macOS with the open-source SpotX-Bash script to block ads, including App Management permissions, useful flags, and how to revert.</summary>
+    
+    
+    
+    
+    <category term="macos" scheme="https://knktc.com/en/tags/macos/"/>
+    
+    <category term="spotify" scheme="https://knktc.com/en/tags/spotify/"/>
+    
+    <category term="spotx-bash" scheme="https://knktc.com/en/tags/spotx-bash/"/>
+    
+  </entry>
   
   <entry>
     <title>Using ProxyBridge to Proxy the Gemini Desktop App on macOS</title>
@@ -510,29 +533,6 @@
     <category term="permission" scheme="https://knktc.com/en/tags/permission/"/>
     
     <category term="denied" scheme="https://knktc.com/en/tags/denied/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Fixing SyntaxWarning in python-memcached on Python 3.8</title>
-    <link href="https://knktc.com/en/2022/08/10/fix-python-memcached-3-8-syntax-warning/"/>
-    <id>https://knktc.com/en/2022/08/10/fix-python-memcached-3-8-syntax-warning/</id>
-    <published>2022-08-10T13:57:45.000Z</published>
-    <updated>2026-04-22T01:34:32.361Z</updated>
-    
-    <content type="html"><![CDATA[<p>We had been using the <code>python-memcached</code> library for memcached access for a long time, and recently noticed warnings like the following under Python 3.8:</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">memcache.py:1303: SyntaxWarning: &quot;is&quot; with a literal. Did you mean &quot;==&quot;?</span><br><span class="line">  if key is &#x27;&#x27;:</span><br><span class="line">memcache.py:1304: SyntaxWarning: &quot;is&quot; with a literal. Did you mean &quot;==&quot;?</span><br><span class="line">  if key_extra_len is 0:</span><br></pre></td></tr></table></figure><span id="more"></span><p>After checking the <code>python-memcached</code> source code, which is basically a single file, the problematic lines were easy to find:</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> key <span class="keyword">is</span> <span class="string">&#x27;&#x27;</span>:</span><br><span class="line">    <span class="keyword">if</span> key_extra_len <span class="keyword">is</span> <span class="number">0</span>:</span><br></pre></td></tr></table></figure><p>That pattern is no longer acceptable in Python 3.8.</p><p>Even though it is “just” a warning, it is still noisy and unpleasant in logs, so I wanted to fix it.</p><p>I then checked the official GitHub repository and found that the project has not really been maintained for quite a while. Even though there is already a PR for this issue, it has not been merged:</p><p><a href="https://github.com/linsomniac/python-memcached/issues/176">https://github.com/linsomniac/python-memcached/issues/176</a></p><p>So there are basically two practical options:</p><ol><li>Patch <code>memcache.py</code> directly in your environment and replace <code>is</code> with <code>==</code> in those lines.</li><li>Since we distribute a <code>requirements.txt</code>, I published a fixed package to PyPI, which you can install directly if needed:</li></ol><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install python-memcached-py38fix</span><br></pre></td></tr></table></figure><p>At this point, moving to <code>pymemcache</code> is probably the more sensible long-term direction anyway, especially since Django has already dropped support for <code>python-memcached</code>.</p>]]></content>
-    
-    
-    <summary type="html">How to deal with the is-vs-== SyntaxWarning raised by python-memcached under Python 3.8, and a practical workaround.</summary>
-    
-    
-    
-    
-    <category term="python" scheme="https://knktc.com/en/tags/python/"/>
-    
-    <category term="memcached" scheme="https://knktc.com/en/tags/memcached/"/>
-    
-    <category term="SyntaxWarning" scheme="https://knktc.com/en/tags/SyntaxWarning/"/>
     
   </entry>
   

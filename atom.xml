@@ -6,7 +6,7 @@
   <link href="https://knktc.com/atom.xml" rel="self"/>
   
   <link href="https://knktc.com/"/>
-  <updated>2026-11-27T11:45:22.788Z</updated>
+  <updated>2026-12-08T02:34:23.258Z</updated>
   <id>https://knktc.com/</id>
   
   <author>
@@ -15,6 +15,29 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>在 macOS 上使用 SpotX-Bash 给 Spotify 客户端去广告</title>
+    <link href="https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/"/>
+    <id>https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/</id>
+    <published>2026-12-07T16:00:00.000Z</published>
+    <updated>2026-12-08T02:34:23.258Z</updated>
+    
+    <content type="html"><![CDATA[<p>在 macOS 上用免费版 Spotify 听歌时，隔几首歌就会插播一段音频广告，界面里也有各种横幅和升级提示，听着挺打断节奏的。这几天试了一下开源脚本 <a href="https://github.com/SpotX-Official/SpotX-Bash">SpotX-Bash</a>，直接给本地的 Spotify 桌面客户端打个补丁，用起来清爽不少，这里顺手记录一下操作步骤和需要注意的地方。</p><span id="more"></span><h2 id="准备工作"><a href="#准备工作" class="headerlink" title="准备工作"></a>准备工作</h2><p>开始之前确认两件事：</p><ol><li><strong>先完全退出 Spotify</strong>（<code>Cmd + Q</code>），避免文件占用导致打补丁失败。</li><li><strong>已安装 Xcode Command Line Tools</strong>：SpotX-Bash 修改完 <code>Spotify.app</code> 后会重新对应用进行代码签名（<code>codesign</code>），如果系统里还没有装过命令行工具，可以先执行一次：</li></ol><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">xcode-select --install</span><br></pre></td></tr></table></figure><h2 id="给终端开启「App-管理」权限"><a href="#给终端开启「App-管理」权限" class="headerlink" title="给终端开启「App 管理」权限"></a>给终端开启「App 管理」权限</h2><p>在较新版本的 macOS 上，系统默认会限制终端应用去修改 <code>/Applications</code> 目录下的其他应用包。如果直接运行脚本，可能会遇到权限不足的问题。</p><p>打开 <strong>系统设置 → 隐私与安全 → App 管理</strong>，找到你实际用来执行命令的终端应用并打开开关——比如我平时用的是 <strong>Ghostty</strong>，如果你用的是系统自带的 <strong>终端（Terminal）</strong>，就把对应的那一项打开：</p><p><img src="macos-app-management-permission.webp" alt="在系统设置的 App 管理中为终端开启权限"></p><p>开完之后如果终端正在运行，按提示重启一下终端即可。</p><h2 id="运行-SpotX-Bash-打补丁"><a href="#运行-SpotX-Bash-打补丁" class="headerlink" title="运行 SpotX-Bash 打补丁"></a>运行 SpotX-Bash 打补丁</h2><p>权限准备好后，在终端里执行官方提供的一键脚本：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh)</span><br></pre></td></tr></table></figure><p>脚本会自动检测本机安装的 Spotify 版本并依次完成备份、打补丁、开启实验性功能以及重新签名，整个过程大概几秒钟：</p><p><img src="spotx-bash-run-output.webp" alt="SpotX-Bash 执行完成后的终端输出"></p><p>从输出可以看到脚本具体做了几件事：</p><ul><li><strong>Created backup</strong>：先备份原版客户端文件，方便后续还原</li><li><strong>Applied free-tier plan patches</strong>：应用免费版去广告补丁</li><li><strong>Enabled experimental features</strong>：开启部分实验性功能</li><li><strong>Codesigned Spotify</strong>：重新对 <code>Spotify.app</code> 进行本地签名，确保 macOS 能正常启动</li><li><strong>Deleted stock auto-update file</strong>：清理已经下载好、等待安装的官方自动更新包</li></ul><p>看到 <code>Finished</code> 之后，重新打开 Spotify 就可以直接听了，音频广告和界面广告都会消失。</p><h2 id="常用可选参数"><a href="#常用可选参数" class="headerlink" title="常用可选参数"></a>常用可选参数</h2><p>除了直接跑默认命令，SpotX-Bash 也支持在命令后面追加参数来定制行为，比如：</p><ul><li><code>-B</code>（<code>--blockupdates</code>）：屏蔽 Spotify 自动更新，避免过几天客户端一自动升级就把补丁覆盖掉</li><li><code>-h</code>（<code>--hide</code>）：隐藏首页的播客、有声书等非音乐内容，让界面更专注在音乐本身</li><li><code>-c</code>（<code>--clearcache</code>）：顺带清理客户端缓存</li><li><code>-e</code>（<code>--noexp</code>）：不启用实验性功能</li><li><code>--uninstall</code>：用之前的备份还原 Spotify，移除所有补丁</li></ul><p>例如想在打补丁的同时屏蔽自动更新并隐藏首页非音乐内容，可以这样运行：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh) -B -h</span><br></pre></td></tr></table></figure><p>想恢复原版的话，直接执行卸载参数即可：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh) --uninstall</span><br></pre></td></tr></table></figure><h2 id="几点说明"><a href="#几点说明" class="headerlink" title="几点说明"></a>几点说明</h2><ul><li><strong>客户端更新后失效怎么办</strong>：如果没有加 <code>-B</code> 参数，后面 Spotify 自动更新后广告可能会重新出现，到时候再重新跑一遍上面的命令就行。</li><li><strong>仅作用于本地客户端</strong>：SpotX-Bash 修改的是本地桌面客户端，用来屏蔽广告和优化界面体验没问题；但像极高音质、离线下载这类依赖服务端的 Premium 权益并不会因此解锁。</li></ul><h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>整个过程一条命令加一个权限开关就搞定了，平时在 Mac 上写代码当背景音乐听非常省心。如果你也是用 macOS 桌面版 Spotify 且被广告烦得不行，可以试试这个方案。</p>]]></content>
+    
+    
+    <summary type="html">记录在 macOS 上使用开源脚本 SpotX-Bash 为 Spotify 桌面客户端打补丁去广告的完整过程，包括终端 App 管理权限配置、常用参数与还原方式。</summary>
+    
+    
+    
+    
+    <category term="macos" scheme="https://knktc.com/tags/macos/"/>
+    
+    <category term="spotify" scheme="https://knktc.com/tags/spotify/"/>
+    
+    <category term="spotx-bash" scheme="https://knktc.com/tags/spotx-bash/"/>
+    
+  </entry>
   
   <entry>
     <title>在 macOS 上用 ProxyBridge 代理 Gemini 桌面应用</title>
@@ -519,36 +542,6 @@
     <category term="pandas" scheme="https://knktc.com/tags/pandas/"/>
     
     <category term="numpy" scheme="https://knktc.com/tags/numpy/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>修复升级Macos 13 Ventura后Git报Pemission Denied的问题</title>
-    <link href="https://knktc.com/2022/10/27/fix-mac-os-13-ventura-git-ssh-permission-denied/"/>
-    <id>https://knktc.com/2022/10/27/fix-mac-os-13-ventura-git-ssh-permission-denied/</id>
-    <published>2022-10-27T04:41:08.000Z</published>
-    <updated>2022-10-27T13:18:29.000Z</updated>
-    
-    <content type="html"><![CDATA[<p>最近尝鲜升级了mac os 13 ventura，结果发现git push代码的时候怎么都不行，直接报了个错误: </p><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Permission denied (publickey).</span><br><span class="line">fatal: Could not read from remote repository.</span><br><span class="line"></span><br><span class="line">Please make sure you have the correct access rights</span><br></pre></td></tr></table></figure><span id="more"></span><p>在反复确认自己的公钥已经放到gitlab上后，开始google，参考了下网上的讨论：<a href="https://superuser.com/questions/1749364/git-ssh-permission-denied-in-macos-13-ventura">https://superuser.com/questions/1749364/git-ssh-permission-denied-in-macos-13-ventura</a></p><p>应该是因为mac os 13中自带的OpenSSH_9.0p1默认禁止了RSA/SHA-1算法导致的。</p><p>解决方法的话，要么是生成一个新的ssh密钥，替换下（成本可能有点高）：</p><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh-keygen -t ed25519</span><br></pre></td></tr></table></figure><p>要么就是编辑 ~/.ssh/config配置文件，在文件中加入以下的配置即可(还可以应对服务端太老不支持新的加密算法的情况)：</p><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Host *</span><br><span class="line">    HostkeyAlgorithms +ssh-rsa</span><br><span class="line">    PubkeyAcceptedAlgorithms +ssh-rsa</span><br></pre></td></tr></table></figure>]]></content>
-    
-    
-    <summary type="html">&lt;p&gt;最近尝鲜升级了mac os 13 ventura，结果发现git push代码的时候怎么都不行，直接报了个错误: &lt;/p&gt;
-&lt;figure class=&quot;highlight plain&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;gutter&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;1&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;2&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;3&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;4&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;Permission denied (publickey).&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;fatal: Could not read from remote repository.&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;Please make sure you have the correct access rights&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;</summary>
-    
-    
-    
-    
-    <category term="git" scheme="https://knktc.com/tags/git/"/>
-    
-    <category term="macos" scheme="https://knktc.com/tags/macos/"/>
-    
-    <category term="ventura" scheme="https://knktc.com/tags/ventura/"/>
-    
-    <category term="ssh" scheme="https://knktc.com/tags/ssh/"/>
-    
-    <category term="permission" scheme="https://knktc.com/tags/permission/"/>
-    
-    <category term="denied" scheme="https://knktc.com/tags/denied/"/>
     
   </entry>
   

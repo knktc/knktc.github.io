@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.4.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/en/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/en/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/en/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/en/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/en/css/main.css">
+
+
+<link rel="stylesheet" href="/en/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"knktc.com","root":"/en/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="A quick guide to patching the Spotify desktop client on macOS with the open-source SpotX-Bash script to block ads, including App Management permissions, useful flags, and how to revert.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Patching the Spotify Desktop App on macOS with SpotX-Bash">
+<meta property="og:url" content="https://knktc.com/en/2026/12/08/spotx-bash-patch-spotify-macos/">
+<meta property="og:site_name" content="knktc&#39;s Notes">
+<meta property="og:description" content="A quick guide to patching the Spotify desktop client on macOS with the open-source SpotX-Bash script to block ads, including App Management permissions, useful flags, and how to revert.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://knktc.com/en/2026/12/08/spotx-bash-patch-spotify-macos/macos-app-management-permission.webp">
+<meta property="og:image" content="https://knktc.com/en/2026/12/08/spotx-bash-patch-spotify-macos/spotx-bash-run-output.webp">
+<meta property="article:published_time" content="2026-12-07T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-08T02:34:23.263Z">
+<meta property="article:author" content="knktc">
+<meta property="article:tag" content="macos">
+<meta property="article:tag" content="spotify">
+<meta property="article:tag" content="spotx-bash">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://knktc.com/en/2026/12/08/spotx-bash-patch-spotify-macos/macos-app-management-permission.webp">
+
+<link rel="canonical" href="https://knktc.com/en/2026/12/08/spotx-bash-patch-spotify-macos/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'en'
+  };
+</script>
+<link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2026&#x2F;12&#x2F;08&#x2F;spotx-bash-patch-spotify-macos&#x2F;">
+<link rel="alternate" hreflang="zh-CN" href="&#x2F;2026&#x2F;12&#x2F;08&#x2F;spotx-bash-patch-spotify-macos&#x2F;">
+<link rel="alternate" hreflang="x-default" href="&#x2F;2026&#x2F;12&#x2F;08&#x2F;spotx-bash-patch-spotify-macos&#x2F;">
+
+  <title>Patching the Spotify Desktop App on macOS with SpotX-Bash | knktc's Notes</title>
+  
+
+
+
+
+<script>
+!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3RjPWBsCvGU6y84k",ck:"3RjPWBsCvGU6y84k"});
+</script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/en/atom.xml" title="knktc's Notes" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/en/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">knktc's Notes</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">python, cloud, linux...</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/en/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/en/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/en/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/en/images/sonic_avatar.png">
+      <meta itemprop="name" content="knktc">
+      <meta itemprop="description" content="Notes on Python, Linux, and cloud infrastructure.">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="knktc's Notes">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Patching the Spotify Desktop App on macOS with SpotX-Bash
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">Posted on</span>
+              
+
+              <time title="Created: 2026-12-08 00:00:00 / Modified: 10:34:23" itemprop="dateCreated datePublished" datetime="2026-12-08T00:00:00+08:00">2026-12-08</time>
+            </span>
+
+          
+            <div class="post-description">A quick guide to patching the Spotify desktop client on macOS with the open-source SpotX-Bash script to block ads, including App Management permissions, useful flags, and how to revert.</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>Listening to Spotify on the free tier on macOS means audio ads every few tracks along with banner prompts scattered across the UI. Over the past few days I tried <a target="_blank" rel="noopener" href="https://github.com/SpotX-Official/SpotX-Bash">SpotX-Bash</a>, an open-source script that patches the local Spotify desktop client to remove ads. It has been working smoothly, so here’s a quick walkthrough of the setup and a macOS permission detail worth noting.</p>
+<span id="more"></span>
+
+<h2 id="Prerequisites"><a href="#Prerequisites" class="headerlink" title="Prerequisites"></a>Prerequisites</h2><p>Before running the script, make sure of two things:</p>
+<ol>
+<li><strong>Quit Spotify completely</strong> (<code>Cmd + Q</code>) so the app files aren’t locked during patching.</li>
+<li><strong>Install Xcode Command Line Tools</strong>: SpotX-Bash re-signs <code>Spotify.app</code> with <code>codesign</code> after modifying it. If you don’t have the command line tools installed yet, run:</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">xcode-select --install</span><br></pre></td></tr></table></figure>
+
+<h2 id="Grant-“App-Management”-Permission-to-Your-Terminal"><a href="#Grant-“App-Management”-Permission-to-Your-Terminal" class="headerlink" title="Grant “App Management” Permission to Your Terminal"></a>Grant “App Management” Permission to Your Terminal</h2><p>On recent versions of macOS, terminal apps aren’t allowed to modify other application bundles under <code>/Applications</code> by default. Running the script without this permission can fail when updating <code>Spotify.app</code>.</p>
+<p>Open <strong>System Settings → Privacy &amp; Security → App Management</strong>, find the terminal app you use, and toggle it on. I use <strong>Ghostty</strong>, so I enabled that; if you run commands in the built-in <strong>Terminal</strong> app, enable that instead:</p>
+<p><img src="macos-app-management-permission.webp" alt="Grant App Management permission to your terminal in macOS System Settings"></p>
+<p>Restart your terminal if macOS prompts you to after toggling the permission.</p>
+<h2 id="Run-SpotX-Bash"><a href="#Run-SpotX-Bash" class="headerlink" title="Run SpotX-Bash"></a>Run SpotX-Bash</h2><p>With permissions in place, run the official one-liner in your terminal:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh)</span><br></pre></td></tr></table></figure>
+
+<p>The script detects your installed Spotify version, backs up the original files, applies the patches, and re-signs the app—all within a few seconds:</p>
+<p><img src="spotx-bash-run-output.webp" alt="Terminal output after running SpotX-Bash"></p>
+<p>From the output, you can see each step it performs:</p>
+<ul>
+<li><strong>Created backup</strong>: Saves a backup of the stock files so you can restore them later</li>
+<li><strong>Applied free-tier plan patches</strong>: Blocks audio and banner ads on the free tier</li>
+<li><strong>Enabled experimental features</strong>: Turns on select experimental client features</li>
+<li><strong>Codesigned Spotify</strong>: Re-signs <code>Spotify.app</code> locally so macOS allows it to launch</li>
+<li><strong>Deleted stock auto-update file</strong>: Cleans up any pending official auto-update package waiting to be installed</li>
+</ul>
+<p>Once you see <code>Finished</code>, relaunch Spotify and you’re good to go—no more audio or banner ads.</p>
+<h2 id="Useful-Optional-Flags"><a href="#Useful-Optional-Flags" class="headerlink" title="Useful Optional Flags"></a>Useful Optional Flags</h2><p>You can pass flags directly after the command to customize what SpotX-Bash does:</p>
+<ul>
+<li><code>-B</code> (<code>--blockupdates</code>): Blocks Spotify auto-updates so a background update doesn’t wipe out your patch</li>
+<li><code>-h</code> (<code>--hide</code>): Hides non-music items (podcasts, audiobooks, episodes) from the home screen</li>
+<li><code>-c</code> (<code>--clearcache</code>): Clears the client cache during patching</li>
+<li><code>-e</code> (<code>--noexp</code>): Skips enabling experimental features</li>
+<li><code>--uninstall</code>: Restores the backup and removes all patches</li>
+</ul>
+<p>For example, to patch Spotify while also blocking auto-updates and hiding non-music content:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh) -B -h</span><br></pre></td></tr></table></figure>
+
+<p>To revert back to the stock client later:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh) --uninstall</span><br></pre></td></tr></table></figure>
+
+<h2 id="A-Few-Notes"><a href="#A-Few-Notes" class="headerlink" title="A Few Notes"></a>A Few Notes</h2><ul>
+<li><strong>If ads come back after an update</strong>: If you didn’t pass <code>-B</code> and Spotify auto-updates later, simply re-run the patch command.</li>
+<li><strong>Client-side only</strong>: SpotX-Bash only modifies the local desktop app to block ads and clean up the UI. Server-side Premium features like Very High audio quality or offline downloads still require a paid subscription.</li>
+</ul>
+<h2 id="Wrapping-Up"><a href="#Wrapping-Up" class="headerlink" title="Wrapping Up"></a>Wrapping Up</h2><p>All it takes is one permission toggle and a single command. For background music while coding on macOS, it makes the desktop Spotify client much nicer to live with. If you’re using the free tier on a Mac, it’s well worth a try.</p>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>如果我的文字帮到了您，那么可不可以请我喝罐可乐？</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    Donate
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/en/images/wechat.png" alt="knktc WeChat Pay">
+        <p>WeChat Pay</p>
+      </div>
+      
+      <div style="display: inline-block;">
+        <img src="/en/images/alipay.jpg" alt="knktc Alipay">
+        <p>Alipay</p>
+      </div>
+
+  </div>
+</div>
+
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6959365962327411"
+     data-ad-slot="4588493450"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>Post author:  </strong>knktc
+  </li>
+  <li class="post-copyright-link">
+    <strong>Post link: </strong>
+    <a href="https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/" title="Patching the Spotify Desktop App on macOS with SpotX-Bash">https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+        
+
+  <div class="followme">
+    <p>Welcome to my other publishing channels</p>
+
+    <div class="social-list">
+
+        <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+        </div>
+    </div>
+  </div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/en/tags/macos/" rel="tag"># macos</a>
+              <a href="/en/tags/spotify/" rel="tag"># spotify</a>
+              <a href="/en/tags/spotx-bash/" rel="tag"># spotx-bash</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/en/2026/11/27/proxybridge-proxy-gemini-desktop-app/" rel="prev" title="Using ProxyBridge to Proxy the Gemini Desktop App on macOS">
+      <i class="fa fa-chevron-left"></i> Using ProxyBridge to Proxy the Gemini Desktop App on macOS
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Prerequisites"><span class="nav-number">1.</span> <span class="nav-text">Prerequisites</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Grant-%E2%80%9CApp-Management%E2%80%9D-Permission-to-Your-Terminal"><span class="nav-number">2.</span> <span class="nav-text">Grant “App Management” Permission to Your Terminal</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Run-SpotX-Bash"><span class="nav-number">3.</span> <span class="nav-text">Run SpotX-Bash</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Useful-Optional-Flags"><span class="nav-number">4.</span> <span class="nav-text">Useful Optional Flags</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#A-Few-Notes"><span class="nav-number">5.</span> <span class="nav-text">A Few Notes</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Wrapping-Up"><span class="nav-number">6.</span> <span class="nav-text">Wrapping Up</span></a></li></ol></div>
+          <div class="post-sidebar-wechat motion-element">
+            <img
+              class="post-sidebar-wechat-image"
+              src="/images/wechat-mp-qrcode.png"
+              alt="微信扫码关注我的公众号"
+              loading="lazy"
+            >
+            <p class="post-sidebar-wechat-name">中年工程师苟活指南</p>
+            <p class="post-sidebar-wechat-desc">微信扫码关注，获取更多新文章和实战折腾记录。</p>
+          </div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="knktc"
+      src="/en/images/sonic_avatar.png">
+  <p class="site-author-name" itemprop="name">knktc</p>
+  <div class="site-description" itemprop="description">Notes on Python, Linux, and cloud infrastructure.</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/en/archives/">
+        
+          <span class="site-state-item-count">87</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">246</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/knktc" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/knktc" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+  </div>
+
+<div class="wechat-mp-widget motion-element">
+  <img
+    class="wechat-mp-widget-image"
+    src="/images/wechat-mp-qrcode.png"
+    alt="微信扫码关注我的公众号"
+    loading="lazy"
+  >
+  <p class="wechat-mp-widget-name">中年工程师苟活指南</p>
+  <p class="wechat-mp-widget-desc">微信扫码关注，第一时间看到新文章和折腾记录。</p>
+</div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/en/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+  <div class="beian"><a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">鄂ICP备2021019593号-1 </a>
+      <img src="/en/images/beian.png" style="display: inline-block;"><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502005554" rel="noopener" target="_blank">鄂公网安备 42018502005554号 </a>
+  </div>
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">knktc</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a>
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/en/lib/anime.min.js"></script>
+
+<script src="/en/js/utils.js"></script>
+
+
+<script src="/en/js/schemes/pisces.js"></script>
+
+
+<script src="/en/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

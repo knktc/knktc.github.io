@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.4.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"knktc.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="记录在 macOS 上使用开源脚本 SpotX-Bash 为 Spotify 桌面客户端打补丁去广告的完整过程，包括终端 App 管理权限配置、常用参数与还原方式。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="在 macOS 上使用 SpotX-Bash 给 Spotify 客户端去广告">
+<meta property="og:url" content="https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/">
+<meta property="og:site_name" content="knktc的杂乱空间">
+<meta property="og:description" content="记录在 macOS 上使用开源脚本 SpotX-Bash 为 Spotify 桌面客户端打补丁去广告的完整过程，包括终端 App 管理权限配置、常用参数与还原方式。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/macos-app-management-permission.webp">
+<meta property="og:image" content="https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/spotx-bash-run-output.webp">
+<meta property="article:published_time" content="2026-12-07T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-08T02:34:23.258Z">
+<meta property="article:author" content="knktc">
+<meta property="article:tag" content="macos">
+<meta property="article:tag" content="spotify">
+<meta property="article:tag" content="spotx-bash">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/macos-app-management-permission.webp">
+
+<link rel="canonical" href="https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+<link rel="alternate" hreflang="zh-CN" href="&#x2F;2026&#x2F;12&#x2F;08&#x2F;spotx-bash-patch-spotify-macos&#x2F;">
+<link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2026&#x2F;12&#x2F;08&#x2F;spotx-bash-patch-spotify-macos&#x2F;">
+<link rel="alternate" hreflang="x-default" href="&#x2F;2026&#x2F;12&#x2F;08&#x2F;spotx-bash-patch-spotify-macos&#x2F;">
+
+  <title>在 macOS 上使用 SpotX-Bash 给 Spotify 客户端去广告 | knktc的杂乱空间</title>
+  
+
+
+
+
+<script>
+!function(p){"use strict";!function(t){var s=window,e=document,i=p,c="".concat("https:"===e.location.protocol?"https://":"http://","sdk.51.la/js-sdk-pro.min.js"),n=e.createElement("script"),r=e.getElementsByTagName("script")[0];n.type="text/javascript",n.setAttribute("charset","UTF-8"),n.async=!0,n.src=c,n.id="LA_COLLECT",i.d=n;var o=function(){s.LA.ids.push(i)};s.LA?s.LA.ids&&o():(s.LA=p,s.LA.ids=[],o()),r.parentNode.insertBefore(n,r)}()}({id:"3RjPWBsCvGU6y84k",ck:"3RjPWBsCvGU6y84k"});
+</script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/atom.xml" title="knktc的杂乱空间" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">knktc的杂乱空间</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">python,cloud,linux...</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/sonic_avatar.png">
+      <meta itemprop="name" content="knktc">
+      <meta itemprop="description" content="关注linux,云计算,python，杂乱之地...">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="knktc的杂乱空间">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          在 macOS 上使用 SpotX-Bash 给 Spotify 客户端去广告
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-08 00:00:00 / 修改时间：10:34:23" itemprop="dateCreated datePublished" datetime="2026-12-08T00:00:00+08:00">2026-12-08</time>
+            </span>
+
+          
+            <div class="post-description">记录在 macOS 上使用开源脚本 SpotX-Bash 为 Spotify 桌面客户端打补丁去广告的完整过程，包括终端 App 管理权限配置、常用参数与还原方式。</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>在 macOS 上用免费版 Spotify 听歌时，隔几首歌就会插播一段音频广告，界面里也有各种横幅和升级提示，听着挺打断节奏的。这几天试了一下开源脚本 <a target="_blank" rel="noopener" href="https://github.com/SpotX-Official/SpotX-Bash">SpotX-Bash</a>，直接给本地的 Spotify 桌面客户端打个补丁，用起来清爽不少，这里顺手记录一下操作步骤和需要注意的地方。</p>
+<span id="more"></span>
+
+<h2 id="准备工作"><a href="#准备工作" class="headerlink" title="准备工作"></a>准备工作</h2><p>开始之前确认两件事：</p>
+<ol>
+<li><strong>先完全退出 Spotify</strong>（<code>Cmd + Q</code>），避免文件占用导致打补丁失败。</li>
+<li><strong>已安装 Xcode Command Line Tools</strong>：SpotX-Bash 修改完 <code>Spotify.app</code> 后会重新对应用进行代码签名（<code>codesign</code>），如果系统里还没有装过命令行工具，可以先执行一次：</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">xcode-select --install</span><br></pre></td></tr></table></figure>
+
+<h2 id="给终端开启「App-管理」权限"><a href="#给终端开启「App-管理」权限" class="headerlink" title="给终端开启「App 管理」权限"></a>给终端开启「App 管理」权限</h2><p>在较新版本的 macOS 上，系统默认会限制终端应用去修改 <code>/Applications</code> 目录下的其他应用包。如果直接运行脚本，可能会遇到权限不足的问题。</p>
+<p>打开 <strong>系统设置 → 隐私与安全 → App 管理</strong>，找到你实际用来执行命令的终端应用并打开开关——比如我平时用的是 <strong>Ghostty</strong>，如果你用的是系统自带的 <strong>终端（Terminal）</strong>，就把对应的那一项打开：</p>
+<p><img src="macos-app-management-permission.webp" alt="在系统设置的 App 管理中为终端开启权限"></p>
+<p>开完之后如果终端正在运行，按提示重启一下终端即可。</p>
+<h2 id="运行-SpotX-Bash-打补丁"><a href="#运行-SpotX-Bash-打补丁" class="headerlink" title="运行 SpotX-Bash 打补丁"></a>运行 SpotX-Bash 打补丁</h2><p>权限准备好后，在终端里执行官方提供的一键脚本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh)</span><br></pre></td></tr></table></figure>
+
+<p>脚本会自动检测本机安装的 Spotify 版本并依次完成备份、打补丁、开启实验性功能以及重新签名，整个过程大概几秒钟：</p>
+<p><img src="spotx-bash-run-output.webp" alt="SpotX-Bash 执行完成后的终端输出"></p>
+<p>从输出可以看到脚本具体做了几件事：</p>
+<ul>
+<li><strong>Created backup</strong>：先备份原版客户端文件，方便后续还原</li>
+<li><strong>Applied free-tier plan patches</strong>：应用免费版去广告补丁</li>
+<li><strong>Enabled experimental features</strong>：开启部分实验性功能</li>
+<li><strong>Codesigned Spotify</strong>：重新对 <code>Spotify.app</code> 进行本地签名，确保 macOS 能正常启动</li>
+<li><strong>Deleted stock auto-update file</strong>：清理已经下载好、等待安装的官方自动更新包</li>
+</ul>
+<p>看到 <code>Finished</code> 之后，重新打开 Spotify 就可以直接听了，音频广告和界面广告都会消失。</p>
+<h2 id="常用可选参数"><a href="#常用可选参数" class="headerlink" title="常用可选参数"></a>常用可选参数</h2><p>除了直接跑默认命令，SpotX-Bash 也支持在命令后面追加参数来定制行为，比如：</p>
+<ul>
+<li><code>-B</code>（<code>--blockupdates</code>）：屏蔽 Spotify 自动更新，避免过几天客户端一自动升级就把补丁覆盖掉</li>
+<li><code>-h</code>（<code>--hide</code>）：隐藏首页的播客、有声书等非音乐内容，让界面更专注在音乐本身</li>
+<li><code>-c</code>（<code>--clearcache</code>）：顺带清理客户端缓存</li>
+<li><code>-e</code>（<code>--noexp</code>）：不启用实验性功能</li>
+<li><code>--uninstall</code>：用之前的备份还原 Spotify，移除所有补丁</li>
+</ul>
+<p>例如想在打补丁的同时屏蔽自动更新并隐藏首页非音乐内容，可以这样运行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh) -B -h</span><br></pre></td></tr></table></figure>
+
+<p>想恢复原版的话，直接执行卸载参数即可：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(curl -sSL https://spotx-official.github.io/run.sh) --uninstall</span><br></pre></td></tr></table></figure>
+
+<h2 id="几点说明"><a href="#几点说明" class="headerlink" title="几点说明"></a>几点说明</h2><ul>
+<li><strong>客户端更新后失效怎么办</strong>：如果没有加 <code>-B</code> 参数，后面 Spotify 自动更新后广告可能会重新出现，到时候再重新跑一遍上面的命令就行。</li>
+<li><strong>仅作用于本地客户端</strong>：SpotX-Bash 修改的是本地桌面客户端，用来屏蔽广告和优化界面体验没问题；但像极高音质、离线下载这类依赖服务端的 Premium 权益并不会因此解锁。</li>
+</ul>
+<h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>整个过程一条命令加一个权限开关就搞定了，平时在 Mac 上写代码当背景音乐听非常省心。如果你也是用 macOS 桌面版 Spotify 且被广告烦得不行，可以试试这个方案。</p>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>如果我的文字帮到了您，那么可不可以请我喝罐可乐？</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    打赏
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/images/wechat.png" alt="knktc 微信支付">
+        <p>微信支付</p>
+      </div>
+      
+      <div style="display: inline-block;">
+        <img src="/images/alipay.jpg" alt="knktc 支付宝">
+        <p>支付宝</p>
+      </div>
+
+  </div>
+</div>
+
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6959365962327411"
+     data-ad-slot="4588493450"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>本文作者： </strong>knktc
+  </li>
+  <li class="post-copyright-link">
+    <strong>本文链接：</strong>
+    <a href="https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/" title="在 macOS 上使用 SpotX-Bash 给 Spotify 客户端去广告">https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+        
+
+  <div class="followme">
+    <p>欢迎关注我的其它发布渠道</p>
+
+    <div class="social-list">
+
+        <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+        </div>
+    </div>
+  </div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/macos/" rel="tag"># macos</a>
+              <a href="/tags/spotify/" rel="tag"># spotify</a>
+              <a href="/tags/spotx-bash/" rel="tag"># spotx-bash</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/11/27/proxybridge-proxy-gemini-desktop-app/" rel="prev" title="在 macOS 上用 ProxyBridge 代理 Gemini 桌面应用">
+      <i class="fa fa-chevron-left"></i> 在 macOS 上用 ProxyBridge 代理 Gemini 桌面应用
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C"><span class="nav-number">1.</span> <span class="nav-text">准备工作</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%99%E7%BB%88%E7%AB%AF%E5%BC%80%E5%90%AF%E3%80%8CApp-%E7%AE%A1%E7%90%86%E3%80%8D%E6%9D%83%E9%99%90"><span class="nav-number">2.</span> <span class="nav-text">给终端开启「App 管理」权限</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%90%E8%A1%8C-SpotX-Bash-%E6%89%93%E8%A1%A5%E4%B8%81"><span class="nav-number">3.</span> <span class="nav-text">运行 SpotX-Bash 打补丁</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E7%94%A8%E5%8F%AF%E9%80%89%E5%8F%82%E6%95%B0"><span class="nav-number">4.</span> <span class="nav-text">常用可选参数</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%87%A0%E7%82%B9%E8%AF%B4%E6%98%8E"><span class="nav-number">5.</span> <span class="nav-text">几点说明</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E5%90%8E"><span class="nav-number">6.</span> <span class="nav-text">最后</span></a></li></ol></div>
+          <div class="post-sidebar-wechat motion-element">
+            <img
+              class="post-sidebar-wechat-image"
+              src="/images/wechat-mp-qrcode.png"
+              alt="微信扫码关注我的公众号"
+              loading="lazy"
+            >
+            <p class="post-sidebar-wechat-name">中年工程师苟活指南</p>
+            <p class="post-sidebar-wechat-desc">微信扫码关注，获取更多新文章和实战折腾记录。</p>
+          </div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="knktc"
+      src="/images/sonic_avatar.png">
+  <p class="site-author-name" itemprop="name">knktc</p>
+  <div class="site-description" itemprop="description">关注linux,云计算,python，杂乱之地...</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">88</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">268</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/knktc" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/knktc" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+  </div>
+
+<div class="wechat-mp-widget motion-element">
+  <img
+    class="wechat-mp-widget-image"
+    src="/images/wechat-mp-qrcode.png"
+    alt="微信扫码关注我的公众号"
+    loading="lazy"
+  >
+  <p class="wechat-mp-widget-name">中年工程师苟活指南</p>
+  <p class="wechat-mp-widget-desc">微信扫码关注，第一时间看到新文章和折腾记录。</p>
+</div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+  <div class="beian"><a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">鄂ICP备2021019593号-1 </a>
+      <img src="/images/beian.png" style="display: inline-block;"><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502005554" rel="noopener" target="_blank">鄂公网安备 42018502005554号 </a>
+  </div>
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">knktc</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://knktc.com/2026/12/08/spotx-bash-patch-spotify-macos/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
     <loc>https://knktc.com/2026/11/27/proxybridge-proxy-gemini-desktop-app/</loc>
     <lastmod>2026-11-27</lastmod>
   </url>
@@ -241,19 +245,19 @@
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
-    <loc>https://knktc.com/2016/06/10/elasticsearch-multiple-instances/</loc>
-    <lastmod>2019-05-26</lastmod>
-  </url>
-  <url>
     <loc>https://knktc.com/2017/04/19/fedora-no-network-docker-not-start/</loc>
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
-    <loc>https://knktc.com/2014/05/12/gpg-crontab/</loc>
+    <loc>https://knktc.com/2016/06/10/elasticsearch-multiple-instances/</loc>
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
     <loc>https://knktc.com/2014/08/03/gpg-use-external-keyring/</loc>
+    <lastmod>2019-05-26</lastmod>
+  </url>
+  <url>
+    <loc>https://knktc.com/2014/05/12/gpg-crontab/</loc>
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
@@ -269,6 +273,10 @@
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
+    <loc>https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/</loc>
+    <lastmod>2019-05-26</lastmod>
+  </url>
+  <url>
     <loc>https://knktc.com/2014/05/15/insecure-pssh/</loc>
     <lastmod>2019-05-26</lastmod>
   </url>
@@ -277,15 +285,11 @@
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
-    <loc>https://knktc.com/2018/06/12/how-to-duplicate-kvm-snapshot/</loc>
+    <loc>https://knktc.com/2014/05/11/linux-shell-traffic/</loc>
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
     <loc>https://knktc.com/2015/05/10/kibana-could-not-contact-elasticsearch/</loc>
-    <lastmod>2019-05-26</lastmod>
-  </url>
-  <url>
-    <loc>https://knktc.com/2014/05/11/linux-shell-traffic/</loc>
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
@@ -317,19 +321,19 @@
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
-    <loc>https://knktc.com/2018/06/10/python3-uwsgi-no-python-application-found/</loc>
-    <lastmod>2019-05-26</lastmod>
-  </url>
-  <url>
     <loc>https://knktc.com/2014/05/25/rabbitmq-guest-cannot-login/</loc>
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
-    <loc>https://knktc.com/2014/06/03/resulting-partition-is-not-properly-aligned-for-best-performance/</loc>
+    <loc>https://knktc.com/2014/06/14/remove-clean-dmraid/</loc>
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
-    <loc>https://knktc.com/2014/06/14/remove-clean-dmraid/</loc>
+    <loc>https://knktc.com/2018/06/10/python3-uwsgi-no-python-application-found/</loc>
+    <lastmod>2019-05-26</lastmod>
+  </url>
+  <url>
+    <loc>https://knktc.com/2014/06/03/resulting-partition-is-not-properly-aligned-for-best-performance/</loc>
     <lastmod>2019-05-26</lastmod>
   </url>
   <url>
