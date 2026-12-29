@@ -6,7 +6,7 @@
   <link href="https://knktc.com/en/atom.xml" rel="self"/>
   
   <link href="https://knktc.com/en/"/>
-  <updated>2026-12-08T02:34:23.263Z</updated>
+  <updated>2026-12-21T06:46:50.898Z</updated>
   <id>https://knktc.com/en/</id>
   
   <author>
@@ -15,6 +15,31 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>Creating Multiple Switch Nintendo eShop Sub-Accounts with Gmail Plus Aliases</title>
+    <link href="https://knktc.com/en/2026/12/21/switch-eshop-sub-account-gmail-plus/"/>
+    <id>https://knktc.com/en/2026/12/21/switch-eshop-sub-account-gmail-plus/</id>
+    <published>2026-12-20T16:00:00.000Z</published>
+    <updated>2026-12-21T06:46:50.898Z</updated>
+    
+    <content type="html"><![CDATA[<p>If you play on Nintendo Switch, sooner or later you’ll want to browse more than one regional eShop—whether for a Japan-only release or a better sale on the US or Hong Kong store. Switching the country/region on your main Nintendo Account sounds easy until you hit the usual blockers: a tiny leftover eShop balance, an active subscription, or an open pre-order.</p><p>A cleaner approach is to keep a separate sub-account for each region. The annoying part is that Nintendo requires a unique email address for every account. If you already use Gmail, you can skip creating throwaway email accounts altogether by using <strong>Gmail plus (<code>+</code>) aliases</strong>—all verification codes and receipts still land in the same inbox. Here’s how to set it up and a few details worth keeping in mind.</p><span id="more"></span><h2 id="How-Gmail-Plus-Aliases-Work"><a href="#How-Gmail-Plus-Aliases-Work" class="headerlink" title="How Gmail Plus Aliases Work"></a>How Gmail Plus Aliases Work</h2><p>Gmail supports subaddressing with a <code>+</code> sign followed by any tag after your username. If your main address is <code>example@gmail.com</code>, all of the following route straight to the same inbox:</p><ul><li><code>example+jp@gmail.com</code> (Japan)</li><li><code>example+us@gmail.com</code> (US)</li><li><code>example+hk@gmail.com</code> (Hong Kong)</li></ul><p>To Nintendo’s account system, each string is treated as a <strong>distinct email address</strong>. That avoids the “email address is already in use” error while letting you manage everything from one mailbox.</p><p>As a bonus, because each alias keeps its own <code>To</code> address, you can set up Gmail filters (for example, <code>to:example+jp@gmail.com</code>) and labels to keep receipts and verification codes neatly sorted by region.</p><p>(Gmail also ignores dots in the username, so <code>ex.ample@gmail.com</code> lands in the same inbox too—though <code>+jp</code> and <code>+us</code> are far easier to tell apart at a glance.)</p><h2 id="Step-1-Register-the-Nintendo-Account-in-a-Browser"><a href="#Step-1-Register-the-Nintendo-Account-in-a-Browser" class="headerlink" title="Step 1: Register the Nintendo Account in a Browser"></a>Step 1: Register the Nintendo Account in a Browser</h2><p>Doing this on your phone or computer is much faster than typing on the Switch’s on-screen keyboard:</p><ol><li>Open the Nintendo Account registration page: <a href="https://accounts.nintendo.com/register">https://accounts.nintendo.com/register</a></li><li>Fill in the key fields carefully:<ul><li><strong>Nickname</strong>: Consider adding the region tag (e.g., <code>knktc-jp</code>) so it’s easy to spot when picking a user profile on the Switch.</li><li><strong>Email address</strong>: Enter your Gmail alias with the <code>+</code> tag, such as <code>example+jp@gmail.com</code>.</li><li><strong>Country/Region</strong>: Select the target eShop region (Japan, United States, Hong Kong, etc.).</li><li><strong>Date of birth</strong>: Use a consistent adult date of birth (some settings and age gates reference it later).</li></ul></li><li>Grab the verification code from your main Gmail inbox, enter it on the page, and finish creating the account.</li></ol><p>Repeat the process with <code>+us</code>, <code>+hk</code>, or whatever regions you need, and save each alias, password, and date of birth in your password manager.</p><h2 id="Step-2-Add-a-New-User-on-Your-Switch-and-Link-the-Account"><a href="#Step-2-Add-a-New-User-on-Your-Switch-and-Link-the-Account" class="headerlink" title="Step 2: Add a New User on Your Switch and Link the Account"></a>Step 2: Add a New User on Your Switch and Link the Account</h2><p>Once the account is created, link it to a new local user profile on your console:</p><ol><li>Go to <strong>System Settings → Users → Add User</strong> (or tap the user icon shortcut from the home screen).</li><li>Pick an avatar and a clear nickname that includes the region (<code>JP</code>, <code>US</code>, <code>HK</code>, etc.).</li><li>Choose <strong>Link a Nintendo Account</strong> and sign in with the new alias email and password.</li><li>Launch the <strong>Nintendo eShop</strong> from the home screen and pick the new user profile—it will open directly into that region’s store.</li></ol><p>A single Switch console supports up to <strong>8 local user profiles</strong>, and each one can be linked to its own Nintendo Account—plenty of room for your main account plus a few regional stores.</p><h2 id="Strongly-Recommended-Enable-a-Passkey-for-Every-Account"><a href="#Strongly-Recommended-Enable-a-Passkey-for-Every-Account" class="headerlink" title="Strongly Recommended: Enable a Passkey for Every Account"></a>Strongly Recommended: Enable a Passkey for Every Account</h2><p>Once your accounts are set up, <strong>it’s well worth enabling a Passkey on every single one</strong> (both your main account and all your regional sub-accounts).</p><p>Sign in at <a href="https://accounts.nintendo.com/">accounts.nintendo.com</a>, go to <strong>Sign-in and security settings → Passkey</strong>, and register a passkey using Face ID / Touch ID, iCloud Keychain, Google Password Manager, or whatever password manager you prefer.</p><p>The quality-of-life upgrade is huge when juggling multiple accounts: instead of remembering which <code>+</code> alias and password belong to which region every time you log in, <strong>you just pick the account directly from the passkey prompt</strong> and confirm. It’s faster and more secure at the same time.</p><h2 id="Things-to-Keep-in-Mind"><a href="#Things-to-Keep-in-Mind" class="headerlink" title="Things to Keep in Mind"></a>Things to Keep in Mind</h2><h3 id="1-Don’t-Drop-the-Suffix-When-Signing-In-Manually"><a href="#1-Don’t-Drop-the-Suffix-When-Signing-In-Manually" class="headerlink" title="1. Don’t Drop the + Suffix When Signing In Manually"></a>1. Don’t Drop the <code>+</code> Suffix When Signing In Manually</h3><p>Gmail merges <code>example+jp@gmail.com</code> into <code>example@gmail.com</code> when <strong>receiving</strong> mail, but Nintendo has no idea they’re the same inbox. If you ever sign in without a passkey—or need to reset a password—make sure you enter the full address including <code>+jp</code>.</p><h3 id="2-Games-Bought-on-a-Sub-Account-Work-on-Your-Main-Profile"><a href="#2-Games-Bought-on-a-Sub-Account-Work-on-Your-Main-Profile" class="headerlink" title="2. Games Bought on a Sub-Account Work on Your Main Profile"></a>2. Games Bought on a Sub-Account Work on Your Main Profile</h3><p>On the same Switch console, as long as the digital game’s <strong>Virtual Game Card</strong> is loaded onto that system, your main profile (and any other local user) can launch and play it—while keeping save data completely separate per user. You can buy on the regional sub-account and keep playing on your main profile as usual.</p><p>(A single Virtual Game Card can only be loaded onto one console at a time, and two profiles can’t play the same digital copy online simultaneously.)</p><h3 id="3-Regional-Payment-Restrictions"><a href="#3-Regional-Payment-Restrictions" class="headerlink" title="3. Regional Payment Restrictions"></a>3. Regional Payment Restrictions</h3><p>Opening a regional account is the easy part; paying on it depends on that region’s rules. For example, since March 2025 the Japanese Nintendo eShop no longer accepts overseas-issued credit cards or non-Japanese PayPal accounts, so buying from Japan generally requires either a Japan-issued card or a Japanese eShop prepaid gift card. On the US eShop, remember to enter a valid ZIP code for your chosen state (many people pick a sales-tax-free state such as Oregon or Delaware).</p><h3 id="4-Secure-Your-Main-Gmail-Account"><a href="#4-Secure-Your-Main-Gmail-Account" class="headerlink" title="4. Secure Your Main Gmail Account"></a>4. Secure Your Main Gmail Account</h3><p>Because verification codes, purchase receipts, and security alerts for every sub-account flow into the same inbox, your main Gmail becomes the single point of failure. Make sure 2-Step Verification is turned on for Gmail, and alongside passkeys, give each Nintendo Account a strong, unique password (plus TOTP if you want an extra layer).</p><h3 id="5-Does-This-Work-with-Other-Email-Providers"><a href="#5-Does-This-Work-with-Other-Email-Providers" class="headerlink" title="5. Does This Work with Other Email Providers?"></a>5. Does This Work with Other Email Providers?</h3><p>Yes—<code>+</code> subaddressing (RFC 5233) is supported by several other providers, including Outlook, iCloud, Fastmail, and ProtonMail. Gmail just tends to be the most predictable choice for signup compatibility and mail delivery.</p><h2 id="Wrapping-Up"><a href="#Wrapping-Up" class="headerlink" title="Wrapping Up"></a>Wrapping Up</h2><p>Pairing Gmail <code>+</code> aliases with dedicated Switch sub-accounts is a simple trick that saves a lot of hassle: no throwaway email accounts to keep track of, and no getting stuck unable to switch regions because of a few cents left in your main wallet. If you’re still bouncing a single account between regions—or about to set up a Japan or US eShop account—doing it this way once makes everything much cleaner going forward.</p>]]></content>
+    
+    
+    <summary type="html">How to use Gmail plus-addressing (+) to create multiple regional Nintendo Accounts from a single inbox and link them as Switch eShop sub-accounts without juggling extra email addresses or constantly switching regions.</summary>
+    
+    
+    
+    
+    <category term="switch" scheme="https://knktc.com/en/tags/switch/"/>
+    
+    <category term="nintendo" scheme="https://knktc.com/en/tags/nintendo/"/>
+    
+    <category term="eshop" scheme="https://knktc.com/en/tags/eshop/"/>
+    
+    <category term="gmail" scheme="https://knktc.com/en/tags/gmail/"/>
+    
+  </entry>
   
   <entry>
     <title>Patching the Spotify Desktop App on macOS with SpotX-Bash</title>
@@ -310,13 +335,13 @@
     
     
     
-    <category term="chrome" scheme="https://knktc.com/en/tags/chrome/"/>
-    
-    <category term="extension" scheme="https://knktc.com/en/tags/extension/"/>
-    
     <category term="codex" scheme="https://knktc.com/en/tags/codex/"/>
     
     <category term="vibe-coding" scheme="https://knktc.com/en/tags/vibe-coding/"/>
+    
+    <category term="chrome" scheme="https://knktc.com/en/tags/chrome/"/>
+    
+    <category term="extension" scheme="https://knktc.com/en/tags/extension/"/>
     
     <category term="envmate" scheme="https://knktc.com/en/tags/envmate/"/>
     
@@ -504,35 +529,6 @@
     <category term="pandas" scheme="https://knktc.com/en/tags/pandas/"/>
     
     <category term="numpy" scheme="https://knktc.com/en/tags/numpy/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Fix Git SSH Permission Denied After Upgrading to macOS 13 Ventura</title>
-    <link href="https://knktc.com/en/2022/10/27/fix-mac-os-13-ventura-git-ssh-permission-denied/"/>
-    <id>https://knktc.com/en/2022/10/27/fix-mac-os-13-ventura-git-ssh-permission-denied/</id>
-    <published>2022-10-27T04:41:08.000Z</published>
-    <updated>2026-04-29T01:41:14.877Z</updated>
-    
-    <content type="html"><![CDATA[<p>After upgrading to macOS 13 Ventura, I suddenly found that <code>git push</code> stopped working and failed with:</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Permission denied (publickey).</span><br><span class="line">fatal: Could not read from remote repository.</span><br></pre></td></tr></table></figure><span id="more"></span><p>After repeatedly confirming that my public key was still present on GitLab, I found discussions مثل this one:</p><p><a href="https://superuser.com/questions/1749364/git-ssh-permission-denied-in-macos-13-ventura">https://superuser.com/questions/1749364/git-ssh-permission-denied-in-macos-13-ventura</a></p><p>The likely cause is that the bundled <code>OpenSSH_9.0p1</code> in macOS 13 disables RSA/SHA-1 by default.</p><p>There are two main ways to fix it.</p><h2 id="Option-1-Generate-a-new-key"><a href="#Option-1-Generate-a-new-key" class="headerlink" title="Option 1: Generate a new key"></a>Option 1: Generate a new key</h2><p>This is the cleaner option, though it can be more expensive if you need to update the key in multiple places:</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh-keygen -t ed25519</span><br></pre></td></tr></table></figure><h2 id="Option-2-Re-enable-RSA-in-SSH-config"><a href="#Option-2-Re-enable-RSA-in-SSH-config" class="headerlink" title="Option 2: Re-enable RSA in SSH config"></a>Option 2: Re-enable RSA in SSH config</h2><p>Edit <code>~/.ssh/config</code> and add:</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Host *</span><br><span class="line">    HostkeyAlgorithms +ssh-rsa</span><br><span class="line">    PubkeyAcceptedAlgorithms +ssh-rsa</span><br></pre></td></tr></table></figure><p>This can also help when the remote server is too old to support newer algorithms.</p>]]></content>
-    
-    
-    <summary type="html">macOS Ventura&#39;s newer OpenSSH defaults can reject older RSA/SHA-1 server setups, causing git push to fail with Permission denied (publickey).</summary>
-    
-    
-    
-    
-    <category term="git" scheme="https://knktc.com/en/tags/git/"/>
-    
-    <category term="macos" scheme="https://knktc.com/en/tags/macos/"/>
-    
-    <category term="ventura" scheme="https://knktc.com/en/tags/ventura/"/>
-    
-    <category term="ssh" scheme="https://knktc.com/en/tags/ssh/"/>
-    
-    <category term="permission" scheme="https://knktc.com/en/tags/permission/"/>
-    
-    <category term="denied" scheme="https://knktc.com/en/tags/denied/"/>
     
   </entry>
   

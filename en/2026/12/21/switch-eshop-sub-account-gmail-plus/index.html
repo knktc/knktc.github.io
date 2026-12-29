@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.4.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/en/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/en/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/en/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/en/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/en/css/main.css">
+
+
+<link rel="stylesheet" href="/en/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"knktc.com","root":"/en/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="How to use Gmail plus-addressing (+) to create multiple regional Nintendo Accounts from a single inbox and link them as Switch eShop sub-accounts without juggling extra email addresses or constantly s">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Creating Multiple Switch Nintendo eShop Sub-Accounts with Gmail Plus Aliases">
+<meta property="og:url" content="https://knktc.com/en/2026/12/21/switch-eshop-sub-account-gmail-plus/">
+<meta property="og:site_name" content="knktc&#39;s Notes">
+<meta property="og:description" content="How to use Gmail plus-addressing (+) to create multiple regional Nintendo Accounts from a single inbox and link them as Switch eShop sub-accounts without juggling extra email addresses or constantly s">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-20T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-21T06:46:50.898Z">
+<meta property="article:author" content="knktc">
+<meta property="article:tag" content="switch">
+<meta property="article:tag" content="nintendo">
+<meta property="article:tag" content="eshop">
+<meta property="article:tag" content="gmail">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://knktc.com/en/2026/12/21/switch-eshop-sub-account-gmail-plus/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'en'
+  };
+</script>
+<link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2026&#x2F;12&#x2F;21&#x2F;switch-eshop-sub-account-gmail-plus&#x2F;">
+<link rel="alternate" hreflang="zh-CN" href="&#x2F;2026&#x2F;12&#x2F;21&#x2F;switch-eshop-sub-account-gmail-plus&#x2F;">
+<link rel="alternate" hreflang="x-default" href="&#x2F;2026&#x2F;12&#x2F;21&#x2F;switch-eshop-sub-account-gmail-plus&#x2F;">
+
+  <title>Creating Multiple Switch Nintendo eShop Sub-Accounts with Gmail Plus Aliases | knktc's Notes</title>
+  
+
+
+
+
+<script defer src="https://analytics.knktc.com/script.js"></script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/en/atom.xml" title="knktc's Notes" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/en/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">knktc's Notes</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">python, cloud, linux...</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/en/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/en/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/en/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://knktc.com/2026/12/21/switch-eshop-sub-account-gmail-plus/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/en/images/sonic_avatar.png">
+      <meta itemprop="name" content="knktc">
+      <meta itemprop="description" content="Notes on Python, Linux, and cloud infrastructure.">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="knktc's Notes">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Creating Multiple Switch Nintendo eShop Sub-Accounts with Gmail Plus Aliases
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">Posted on</span>
+              
+
+              <time title="Created: 2026-12-21 00:00:00 / Modified: 14:46:50" itemprop="dateCreated datePublished" datetime="2026-12-21T00:00:00+08:00">2026-12-21</time>
+            </span>
+
+          
+            <div class="post-description">How to use Gmail plus-addressing (+) to create multiple regional Nintendo Accounts from a single inbox and link them as Switch eShop sub-accounts without juggling extra email addresses or constantly switching regions.</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>If you play on Nintendo Switch, sooner or later you’ll want to browse more than one regional eShop—whether for a Japan-only release or a better sale on the US or Hong Kong store. Switching the country/region on your main Nintendo Account sounds easy until you hit the usual blockers: a tiny leftover eShop balance, an active subscription, or an open pre-order.</p>
+<p>A cleaner approach is to keep a separate sub-account for each region. The annoying part is that Nintendo requires a unique email address for every account. If you already use Gmail, you can skip creating throwaway email accounts altogether by using <strong>Gmail plus (<code>+</code>) aliases</strong>—all verification codes and receipts still land in the same inbox. Here’s how to set it up and a few details worth keeping in mind.</p>
+<span id="more"></span>
+
+<h2 id="How-Gmail-Plus-Aliases-Work"><a href="#How-Gmail-Plus-Aliases-Work" class="headerlink" title="How Gmail Plus Aliases Work"></a>How Gmail Plus Aliases Work</h2><p>Gmail supports subaddressing with a <code>+</code> sign followed by any tag after your username. If your main address is <code>example@gmail.com</code>, all of the following route straight to the same inbox:</p>
+<ul>
+<li><code>example+jp@gmail.com</code> (Japan)</li>
+<li><code>example+us@gmail.com</code> (US)</li>
+<li><code>example+hk@gmail.com</code> (Hong Kong)</li>
+</ul>
+<p>To Nintendo’s account system, each string is treated as a <strong>distinct email address</strong>. That avoids the “email address is already in use” error while letting you manage everything from one mailbox.</p>
+<p>As a bonus, because each alias keeps its own <code>To</code> address, you can set up Gmail filters (for example, <code>to:example+jp@gmail.com</code>) and labels to keep receipts and verification codes neatly sorted by region.</p>
+<p>(Gmail also ignores dots in the username, so <code>ex.ample@gmail.com</code> lands in the same inbox too—though <code>+jp</code> and <code>+us</code> are far easier to tell apart at a glance.)</p>
+<h2 id="Step-1-Register-the-Nintendo-Account-in-a-Browser"><a href="#Step-1-Register-the-Nintendo-Account-in-a-Browser" class="headerlink" title="Step 1: Register the Nintendo Account in a Browser"></a>Step 1: Register the Nintendo Account in a Browser</h2><p>Doing this on your phone or computer is much faster than typing on the Switch’s on-screen keyboard:</p>
+<ol>
+<li>Open the Nintendo Account registration page: <a target="_blank" rel="noopener" href="https://accounts.nintendo.com/register">https://accounts.nintendo.com/register</a></li>
+<li>Fill in the key fields carefully:<ul>
+<li><strong>Nickname</strong>: Consider adding the region tag (e.g., <code>knktc-jp</code>) so it’s easy to spot when picking a user profile on the Switch.</li>
+<li><strong>Email address</strong>: Enter your Gmail alias with the <code>+</code> tag, such as <code>example+jp@gmail.com</code>.</li>
+<li><strong>Country/Region</strong>: Select the target eShop region (Japan, United States, Hong Kong, etc.).</li>
+<li><strong>Date of birth</strong>: Use a consistent adult date of birth (some settings and age gates reference it later).</li>
+</ul>
+</li>
+<li>Grab the verification code from your main Gmail inbox, enter it on the page, and finish creating the account.</li>
+</ol>
+<p>Repeat the process with <code>+us</code>, <code>+hk</code>, or whatever regions you need, and save each alias, password, and date of birth in your password manager.</p>
+<h2 id="Step-2-Add-a-New-User-on-Your-Switch-and-Link-the-Account"><a href="#Step-2-Add-a-New-User-on-Your-Switch-and-Link-the-Account" class="headerlink" title="Step 2: Add a New User on Your Switch and Link the Account"></a>Step 2: Add a New User on Your Switch and Link the Account</h2><p>Once the account is created, link it to a new local user profile on your console:</p>
+<ol>
+<li>Go to <strong>System Settings → Users → Add User</strong> (or tap the user icon shortcut from the home screen).</li>
+<li>Pick an avatar and a clear nickname that includes the region (<code>JP</code>, <code>US</code>, <code>HK</code>, etc.).</li>
+<li>Choose <strong>Link a Nintendo Account</strong> and sign in with the new alias email and password.</li>
+<li>Launch the <strong>Nintendo eShop</strong> from the home screen and pick the new user profile—it will open directly into that region’s store.</li>
+</ol>
+<p>A single Switch console supports up to <strong>8 local user profiles</strong>, and each one can be linked to its own Nintendo Account—plenty of room for your main account plus a few regional stores.</p>
+<h2 id="Strongly-Recommended-Enable-a-Passkey-for-Every-Account"><a href="#Strongly-Recommended-Enable-a-Passkey-for-Every-Account" class="headerlink" title="Strongly Recommended: Enable a Passkey for Every Account"></a>Strongly Recommended: Enable a Passkey for Every Account</h2><p>Once your accounts are set up, <strong>it’s well worth enabling a Passkey on every single one</strong> (both your main account and all your regional sub-accounts).</p>
+<p>Sign in at <a target="_blank" rel="noopener" href="https://accounts.nintendo.com/">accounts.nintendo.com</a>, go to <strong>Sign-in and security settings → Passkey</strong>, and register a passkey using Face ID / Touch ID, iCloud Keychain, Google Password Manager, or whatever password manager you prefer.</p>
+<p>The quality-of-life upgrade is huge when juggling multiple accounts: instead of remembering which <code>+</code> alias and password belong to which region every time you log in, <strong>you just pick the account directly from the passkey prompt</strong> and confirm. It’s faster and more secure at the same time.</p>
+<h2 id="Things-to-Keep-in-Mind"><a href="#Things-to-Keep-in-Mind" class="headerlink" title="Things to Keep in Mind"></a>Things to Keep in Mind</h2><h3 id="1-Don’t-Drop-the-Suffix-When-Signing-In-Manually"><a href="#1-Don’t-Drop-the-Suffix-When-Signing-In-Manually" class="headerlink" title="1. Don’t Drop the + Suffix When Signing In Manually"></a>1. Don’t Drop the <code>+</code> Suffix When Signing In Manually</h3><p>Gmail merges <code>example+jp@gmail.com</code> into <code>example@gmail.com</code> when <strong>receiving</strong> mail, but Nintendo has no idea they’re the same inbox. If you ever sign in without a passkey—or need to reset a password—make sure you enter the full address including <code>+jp</code>.</p>
+<h3 id="2-Games-Bought-on-a-Sub-Account-Work-on-Your-Main-Profile"><a href="#2-Games-Bought-on-a-Sub-Account-Work-on-Your-Main-Profile" class="headerlink" title="2. Games Bought on a Sub-Account Work on Your Main Profile"></a>2. Games Bought on a Sub-Account Work on Your Main Profile</h3><p>On the same Switch console, as long as the digital game’s <strong>Virtual Game Card</strong> is loaded onto that system, your main profile (and any other local user) can launch and play it—while keeping save data completely separate per user. You can buy on the regional sub-account and keep playing on your main profile as usual.</p>
+<p>(A single Virtual Game Card can only be loaded onto one console at a time, and two profiles can’t play the same digital copy online simultaneously.)</p>
+<h3 id="3-Regional-Payment-Restrictions"><a href="#3-Regional-Payment-Restrictions" class="headerlink" title="3. Regional Payment Restrictions"></a>3. Regional Payment Restrictions</h3><p>Opening a regional account is the easy part; paying on it depends on that region’s rules. For example, since March 2025 the Japanese Nintendo eShop no longer accepts overseas-issued credit cards or non-Japanese PayPal accounts, so buying from Japan generally requires either a Japan-issued card or a Japanese eShop prepaid gift card. On the US eShop, remember to enter a valid ZIP code for your chosen state (many people pick a sales-tax-free state such as Oregon or Delaware).</p>
+<h3 id="4-Secure-Your-Main-Gmail-Account"><a href="#4-Secure-Your-Main-Gmail-Account" class="headerlink" title="4. Secure Your Main Gmail Account"></a>4. Secure Your Main Gmail Account</h3><p>Because verification codes, purchase receipts, and security alerts for every sub-account flow into the same inbox, your main Gmail becomes the single point of failure. Make sure 2-Step Verification is turned on for Gmail, and alongside passkeys, give each Nintendo Account a strong, unique password (plus TOTP if you want an extra layer).</p>
+<h3 id="5-Does-This-Work-with-Other-Email-Providers"><a href="#5-Does-This-Work-with-Other-Email-Providers" class="headerlink" title="5. Does This Work with Other Email Providers?"></a>5. Does This Work with Other Email Providers?</h3><p>Yes—<code>+</code> subaddressing (RFC 5233) is supported by several other providers, including Outlook, iCloud, Fastmail, and ProtonMail. Gmail just tends to be the most predictable choice for signup compatibility and mail delivery.</p>
+<h2 id="Wrapping-Up"><a href="#Wrapping-Up" class="headerlink" title="Wrapping Up"></a>Wrapping Up</h2><p>Pairing Gmail <code>+</code> aliases with dedicated Switch sub-accounts is a simple trick that saves a lot of hassle: no throwaway email accounts to keep track of, and no getting stuck unable to switch regions because of a few cents left in your main wallet. If you’re still bouncing a single account between regions—or about to set up a Japan or US eShop account—doing it this way once makes everything much cleaner going forward.</p>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>如果我的文字帮到了您，那么可不可以请我喝罐可乐？</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    Donate
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/en/images/wechat.png" alt="knktc WeChat Pay">
+        <p>WeChat Pay</p>
+      </div>
+      
+      <div style="display: inline-block;">
+        <img src="/en/images/alipay.jpg" alt="knktc Alipay">
+        <p>Alipay</p>
+      </div>
+
+  </div>
+</div>
+
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6959365962327411"
+     data-ad-slot="4588493450"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>Post author:  </strong>knktc
+  </li>
+  <li class="post-copyright-link">
+    <strong>Post link: </strong>
+    <a href="https://knktc.com/2026/12/21/switch-eshop-sub-account-gmail-plus/" title="Creating Multiple Switch Nintendo eShop Sub-Accounts with Gmail Plus Aliases">https://knktc.com/2026/12/21/switch-eshop-sub-account-gmail-plus/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+        
+
+  <div class="followme">
+    <p>Welcome to my other publishing channels</p>
+
+    <div class="social-list">
+
+        <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+        </div>
+    </div>
+  </div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/en/tags/switch/" rel="tag"># switch</a>
+              <a href="/en/tags/nintendo/" rel="tag"># nintendo</a>
+              <a href="/en/tags/eshop/" rel="tag"># eshop</a>
+              <a href="/en/tags/gmail/" rel="tag"># gmail</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/en/2026/12/08/spotx-bash-patch-spotify-macos/" rel="prev" title="Patching the Spotify Desktop App on macOS with SpotX-Bash">
+      <i class="fa fa-chevron-left"></i> Patching the Spotify Desktop App on macOS with SpotX-Bash
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#How-Gmail-Plus-Aliases-Work"><span class="nav-number">1.</span> <span class="nav-text">How Gmail Plus Aliases Work</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Step-1-Register-the-Nintendo-Account-in-a-Browser"><span class="nav-number">2.</span> <span class="nav-text">Step 1: Register the Nintendo Account in a Browser</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Step-2-Add-a-New-User-on-Your-Switch-and-Link-the-Account"><span class="nav-number">3.</span> <span class="nav-text">Step 2: Add a New User on Your Switch and Link the Account</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Strongly-Recommended-Enable-a-Passkey-for-Every-Account"><span class="nav-number">4.</span> <span class="nav-text">Strongly Recommended: Enable a Passkey for Every Account</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Things-to-Keep-in-Mind"><span class="nav-number">5.</span> <span class="nav-text">Things to Keep in Mind</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Don%E2%80%99t-Drop-the-Suffix-When-Signing-In-Manually"><span class="nav-number">5.1.</span> <span class="nav-text">1. Don’t Drop the + Suffix When Signing In Manually</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Games-Bought-on-a-Sub-Account-Work-on-Your-Main-Profile"><span class="nav-number">5.2.</span> <span class="nav-text">2. Games Bought on a Sub-Account Work on Your Main Profile</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-Regional-Payment-Restrictions"><span class="nav-number">5.3.</span> <span class="nav-text">3. Regional Payment Restrictions</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-Secure-Your-Main-Gmail-Account"><span class="nav-number">5.4.</span> <span class="nav-text">4. Secure Your Main Gmail Account</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-Does-This-Work-with-Other-Email-Providers"><span class="nav-number">5.5.</span> <span class="nav-text">5. Does This Work with Other Email Providers?</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Wrapping-Up"><span class="nav-number">6.</span> <span class="nav-text">Wrapping Up</span></a></li></ol></div>
+          <div class="post-sidebar-wechat motion-element">
+            <img
+              class="post-sidebar-wechat-image"
+              src="/images/wechat-mp-qrcode.png"
+              alt="微信扫码关注我的公众号"
+              loading="lazy"
+            >
+            <p class="post-sidebar-wechat-name">中年工程师苟活指南</p>
+            <p class="post-sidebar-wechat-desc">微信扫码关注，获取更多新文章和实战折腾记录。</p>
+          </div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="knktc"
+      src="/en/images/sonic_avatar.png">
+  <p class="site-author-name" itemprop="name">knktc</p>
+  <div class="site-description" itemprop="description">Notes on Python, Linux, and cloud infrastructure.</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/en/archives/">
+        
+          <span class="site-state-item-count">88</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">249</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/knktc" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/knktc" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+  </div>
+
+<div class="wechat-mp-widget motion-element">
+  <img
+    class="wechat-mp-widget-image"
+    src="/images/wechat-mp-qrcode.png"
+    alt="微信扫码关注我的公众号"
+    loading="lazy"
+  >
+  <p class="wechat-mp-widget-name">中年工程师苟活指南</p>
+  <p class="wechat-mp-widget-desc">微信扫码关注，第一时间看到新文章和折腾记录。</p>
+</div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/en/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+  <div class="beian"><a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">鄂ICP备2021019593号-1 </a>
+      <img src="/en/images/beian.png" style="display: inline-block;"><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502005554" rel="noopener" target="_blank">鄂公网安备 42018502005554号 </a>
+  </div>
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">knktc</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a>
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/en/lib/anime.min.js"></script>
+
+<script src="/en/js/utils.js"></script>
+
+
+<script src="/en/js/schemes/pisces.js"></script>
+
+
+<script src="/en/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
