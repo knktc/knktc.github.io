@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.4.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/en/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/en/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/en/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/en/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/en/css/main.css">
+
+
+<link rel="stylesheet" href="/en/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"knktc.com","root":"/en/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="Standard NTP uses UDP port 123 and cannot go through an HTTP proxy. This post covers the problem we ran into on air-gapped clusters, our single-node HTTP Date header calibration + internal chrony dist">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Sync Cluster Time via an HTTP Proxy Without Public Internet Access">
+<meta property="og:url" content="https://knktc.com/en/2026/12/30/sync-cluster-time-via-http-proxy/">
+<meta property="og:site_name" content="knktc&#39;s Notes">
+<meta property="og:description" content="Standard NTP uses UDP port 123 and cannot go through an HTTP proxy. This post covers the problem we ran into on air-gapped clusters, our single-node HTTP Date header calibration + internal chrony dist">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-29T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T07:59:22.161Z">
+<meta property="article:author" content="knktc">
+<meta property="article:tag" content="linux">
+<meta property="article:tag" content="proxy">
+<meta property="article:tag" content="ntp">
+<meta property="article:tag" content="chrony">
+<meta property="article:tag" content="ops">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://knktc.com/en/2026/12/30/sync-cluster-time-via-http-proxy/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'en'
+  };
+</script>
+<link rel="alternate" hreflang="en" href="&#x2F;en&#x2F;2026&#x2F;12&#x2F;30&#x2F;sync-cluster-time-via-http-proxy&#x2F;">
+<link rel="alternate" hreflang="zh-CN" href="&#x2F;2026&#x2F;12&#x2F;30&#x2F;sync-cluster-time-via-http-proxy&#x2F;">
+<link rel="alternate" hreflang="x-default" href="&#x2F;2026&#x2F;12&#x2F;30&#x2F;sync-cluster-time-via-http-proxy&#x2F;">
+
+  <title>How to Sync Cluster Time via an HTTP Proxy Without Public Internet Access | knktc's Notes</title>
+  
+
+
+
+
+<script defer src="https://analytics.knktc.com/script.js"></script>
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+<link rel="alternate" href="/en/atom.xml" title="knktc's Notes" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/en/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">knktc's Notes</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">python, cloud, linux...</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/en/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/en/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/en/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://knktc.com/2026/12/30/sync-cluster-time-via-http-proxy/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/en/images/sonic_avatar.png">
+      <meta itemprop="name" content="knktc">
+      <meta itemprop="description" content="Notes on Python, Linux, and cloud infrastructure.">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="knktc's Notes">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          How to Sync Cluster Time via an HTTP Proxy Without Public Internet Access
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">Posted on</span>
+              
+
+              <time title="Created: 2026-12-30 00:00:00 / Modified: 15:59:22" itemprop="dateCreated datePublished" datetime="2026-12-30T00:00:00+08:00">2026-12-30</time>
+            </span>
+
+          
+            <div class="post-description">Standard NTP uses UDP port 123 and cannot go through an HTTP proxy. This post covers the problem we ran into on air-gapped clusters, our single-node HTTP Date header calibration + internal chrony distribution setup, and a few pitfalls we hit along the way.</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>While maintaining a few isolated clusters with no public internet access, we noticed that node clocks were slowly drifting—already several minutes behind real time. The clusters already had <code>chrony</code> configured, but the only outbound path available was an HTTP proxy.</p>
+<p>Standard NTP runs over <strong>UDP port 123</strong>, whereas an HTTP proxy only forwards TCP/HTTP traffic. That means pointing <code>chrony</code> or <code>ntpd</code> at public NTP servers won’t work. In the end, we settled on a lightweight workaround: periodically fetch the <code>Date</code> response header from multiple HTTPS endpoints via the HTTP proxy on the cluster’s single upstream time node, and let the rest of the cluster keep following it over internal <code>chrony</code>. Here is a summary of the problem, the solution, and a few practical gotchas we encountered.</p>
+<span id="more"></span>
+
+<h2 id="The-Problem"><a href="#The-Problem" class="headerlink" title="The Problem"></a>The Problem</h2><p>After checking the cluster configuration, the internal time sync topology itself was actually fine:</p>
+<ul>
+<li><strong>Upstream primary node</strong>: Configured with public NTP pools, plus <code>local stratum 10</code> as a fallback, serving NTP to the internal network.</li>
+<li><strong>All other nodes</strong>: Other control-plane nodes and worker nodes were already configured with <code>chrony</code> pointing at the upstream primary node (with worker nodes acting strictly as internal clients).</li>
+</ul>
+<p>The issue was purely at the <strong>source</strong>: because the upstream primary node couldn’t reach public NTP servers, <code>chronyc sources</code> stayed empty and it fell back to its local clock (<code>local stratum 10</code>). As a result, all nodes stayed tightly in sync with each other (within microseconds), while <strong>the entire cluster drifted together behind a slowly lagging clock</strong>.</p>
+<h2 id="The-Solution-Single-Node-HTTP-Calibration-Internal-chrony-Distribution"><a href="#The-Solution-Single-Node-HTTP-Calibration-Internal-chrony-Distribution" class="headerlink" title="The Solution: Single-Node HTTP Calibration + Internal chrony Distribution"></a>The Solution: Single-Node HTTP Calibration + Internal chrony Distribution</h2><p>When only an HTTP proxy is available, the most reliable zero-dependency option is to read the <strong><code>Date</code> header from HTTP(S) responses</strong> (standard UTC/GMT time, typically accurate to within ±1 second—plenty for most workloads).</p>
+<p>More importantly, <strong>there is no need for every node in the cluster to talk to the HTTP proxy</strong>:</p>
+<ol>
+<li>Deploy a cron script <strong>only on the upstream primary time node</strong>. Every hour, it queries several HTTPS endpoints through the HTTP proxy, parses their <code>Date</code> headers, checks them for consensus, updates the system clock, and writes it back to the hardware clock (RTC).</li>
+<li><strong>Leave <code>chrony</code> untouched on all other nodes</strong>. They continue syncing from the primary node over internal NTP (UDP 123), maintaining microsecond- or nanosecond-level alignment with each other.</li>
+</ol>
+<p>This keeps the blast radius minimal (only one node changes) and avoids turning the HTTP proxy into a frequent dependency for the whole cluster.</p>
+<h2 id="Implementation"><a href="#Implementation" class="headerlink" title="Implementation"></a>Implementation</h2><h3 id="1-Confirm-the-Primary-Node-Timezone"><a href="#1-Confirm-the-Primary-Node-Timezone" class="headerlink" title="1. Confirm the Primary Node Timezone"></a>1. Confirm the Primary Node Timezone</h3><p>Make sure the primary node is set to the expected timezone (for example, <code>Asia/Shanghai</code>):</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo timedatectl set-timezone Asia/Shanghai</span><br><span class="line">timedatectl status | grep <span class="string">&quot;Time zone&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="2-Create-the-Sync-Script-usr-local-bin-sync-time-http-sh"><a href="#2-Create-the-Sync-Script-usr-local-bin-sync-time-http-sh" class="headerlink" title="2. Create the Sync Script /usr/local/bin/sync-time-http.sh"></a>2. Create the Sync Script <code>/usr/local/bin/sync-time-http.sh</code></h3><p>To prevent a misbehaving proxy or a stale response from setting the clock wildly off, the script adds three safety checks:</p>
+<ul>
+<li>Require at least 2 valid timestamps from the configured sources.</li>
+<li>Sort the results, pick the median, and require at least 2 sources to agree within <code>±5</code> seconds of the median.</li>
+<li>Refuse to step automatically if the offset exceeds 1 day (<code>86400</code> seconds), leaving large jumps for manual inspection.</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#!/usr/bin/env bash</span></span><br><span class="line"><span class="built_in">set</span> -euo pipefail</span><br><span class="line"></span><br><span class="line">PROXY=<span class="string">&quot;http://proxy.example.com:8080&quot;</span>   <span class="comment"># Replace with your actual HTTP proxy</span></span><br><span class="line">SOURCES=(</span><br><span class="line">  <span class="string">&quot;https://www.baidu.com&quot;</span></span><br><span class="line">  <span class="string">&quot;https://www.aliyun.com&quot;</span></span><br><span class="line">  <span class="string">&quot;https://www.qq.com&quot;</span></span><br><span class="line">)</span><br><span class="line">MAX_DIFF_SECONDS=86400</span><br><span class="line">MIN_VALID_TS=1735689600 <span class="comment"># 2025-01-01T00:00:00Z, filters obviously bogus old dates</span></span><br><span class="line">CONSENSUS_TOLERANCE=5</span><br><span class="line"></span><br><span class="line">timestamps=()</span><br><span class="line"><span class="keyword">for</span> url <span class="keyword">in</span> <span class="string">&quot;<span class="variable">$&#123;SOURCES[@]&#125;</span>&quot;</span>; <span class="keyword">do</span></span><br><span class="line">  date_header=$(curl -sI -x <span class="string">&quot;<span class="variable">$PROXY</span>&quot;</span> --connect-timeout 3 --max-time 5 <span class="string">&quot;<span class="variable">$url</span>&quot;</span> 2&gt;/dev/null \</span><br><span class="line">    | awk <span class="string">&#x27;BEGIN&#123;IGNORECASE=1&#125; /^date:/ &#123;sub(/\r$/, &quot;&quot;); sub(/^[^:]+:[ \t]*/, &quot;&quot;); val=$0&#125; END&#123;if (val!=&quot;&quot;) print val&#125;&#x27;</span> || <span class="literal">true</span>)</span><br><span class="line">  <span class="keyword">if</span> [[ -n <span class="string">&quot;<span class="variable">$date_header</span>&quot;</span> ]]; <span class="keyword">then</span></span><br><span class="line">    ts=$(date -d <span class="string">&quot;<span class="variable">$date_header</span>&quot;</span> +%s 2&gt;/dev/null || <span class="literal">true</span>)</span><br><span class="line">    <span class="keyword">if</span> [[ -n <span class="string">&quot;<span class="variable">$ts</span>&quot;</span> &amp;&amp; <span class="string">&quot;<span class="variable">$ts</span>&quot;</span> -gt <span class="string">&quot;<span class="variable">$MIN_VALID_TS</span>&quot;</span> ]]; <span class="keyword">then</span></span><br><span class="line">      timestamps+=(<span class="string">&quot;<span class="variable">$ts</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"><span class="keyword">done</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> [[ <span class="variable">$&#123;#timestamps[@]&#125;</span> -lt 2 ]]; <span class="keyword">then</span></span><br><span class="line">  <span class="built_in">echo</span> <span class="string">&quot;<span class="subst">$(date -Is)</span> ERROR: available time sources &lt; 2 (got <span class="variable">$&#123;#timestamps[@]&#125;</span>)&quot;</span> &gt;&amp;2</span><br><span class="line">  <span class="built_in">exit</span> 1</span><br><span class="line"><span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">IFS=$<span class="string">&#x27;\n&#x27;</span> sorted=($(sort -n &lt;&lt;&lt;<span class="string">&quot;<span class="variable">$&#123;timestamps[*]&#125;</span>&quot;</span>)); <span class="built_in">unset</span> IFS</span><br><span class="line">count=<span class="variable">$&#123;#sorted[@]&#125;</span></span><br><span class="line">mid=$(( count / <span class="number">2</span> ))</span><br><span class="line">target_ts=<span class="string">&quot;<span class="variable">$&#123;sorted[$mid]&#125;</span>&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Require at least 2 sources within ±CONSENSUS_TOLERANCE seconds of the median</span></span><br><span class="line">agree=0</span><br><span class="line"><span class="keyword">for</span> ts <span class="keyword">in</span> <span class="string">&quot;<span class="variable">$&#123;sorted[@]&#125;</span>&quot;</span>; <span class="keyword">do</span></span><br><span class="line">  delta=$(( ts - target_ts ))</span><br><span class="line">  abs_delta=<span class="variable">$&#123;delta#-&#125;</span></span><br><span class="line">  <span class="keyword">if</span> [[ <span class="string">&quot;<span class="variable">$abs_delta</span>&quot;</span> -le <span class="string">&quot;<span class="variable">$CONSENSUS_TOLERANCE</span>&quot;</span> ]]; <span class="keyword">then</span></span><br><span class="line">    agree=$(( agree + <span class="number">1</span> ))</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line"><span class="keyword">done</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> [[ <span class="string">&quot;<span class="variable">$agree</span>&quot;</span> -lt 2 ]]; <span class="keyword">then</span></span><br><span class="line">  <span class="built_in">echo</span> <span class="string">&quot;<span class="subst">$(date -Is)</span> ERROR: no consensus among sources (<span class="variable">$&#123;sorted[*]&#125;</span>)&quot;</span> &gt;&amp;2</span><br><span class="line">  <span class="built_in">exit</span> 1</span><br><span class="line"><span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line">now_ts=$(date +%s)</span><br><span class="line">diff=$(( target_ts - now_ts ))</span><br><span class="line">abs_diff=<span class="variable">$&#123;diff#-&#125;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> [[ <span class="string">&quot;<span class="variable">$abs_diff</span>&quot;</span> -le 1 ]]; <span class="keyword">then</span></span><br><span class="line">  <span class="built_in">echo</span> <span class="string">&quot;<span class="subst">$(date -Is)</span> OK: offset <span class="variable">$&#123;diff&#125;</span>s (sources=<span class="variable">$&#123;count&#125;</span>, agree=<span class="variable">$&#123;agree&#125;</span>), no change&quot;</span></span><br><span class="line">  <span class="built_in">exit</span> 0</span><br><span class="line"><span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> [[ <span class="string">&quot;<span class="variable">$abs_diff</span>&quot;</span> -gt <span class="string">&quot;<span class="variable">$MAX_DIFF_SECONDS</span>&quot;</span> ]]; <span class="keyword">then</span></span><br><span class="line">  <span class="built_in">echo</span> <span class="string">&quot;<span class="subst">$(date -Is)</span> ERROR: offset too large (<span class="variable">$&#123;diff&#125;</span>s &gt; <span class="variable">$&#123;MAX_DIFF_SECONDS&#125;</span>s), skip&quot;</span> &gt;&amp;2</span><br><span class="line">  <span class="built_in">exit</span> 1</span><br><span class="line"><span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Set the system clock using a UTC epoch timestamp to avoid timezone conversion issues</span></span><br><span class="line">date -u -s <span class="string">&quot;@<span class="variable">$&#123;target_ts&#125;</span>&quot;</span> &gt;/dev/null</span><br><span class="line"><span class="keyword">if</span> <span class="built_in">command</span> -v hwclock &gt;/dev/null 2&gt;&amp;1; <span class="keyword">then</span></span><br><span class="line">  hwclock -w 2&gt;/dev/null || <span class="literal">true</span></span><br><span class="line"><span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;<span class="subst">$(date -Is)</span> OK: synced (old offset=<span class="variable">$&#123;diff&#125;</span>s, sources=<span class="variable">$&#123;count&#125;</span>, agree=<span class="variable">$&#123;agree&#125;</span>)&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>Make the script executable and run it manually once to verify:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo chmod +x /usr/<span class="built_in">local</span>/bin/sync-time-http.sh</span><br><span class="line">sudo /usr/<span class="built_in">local</span>/bin/sync-time-http.sh</span><br></pre></td></tr></table></figure>
+
+<p>Output like this confirms the primary node has been calibrated:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">2026-12-30T10:27:24+08:00 OK: synced (old offset=229s, sources=3, agree=3)</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-Schedule-It-with-Cron"><a href="#3-Schedule-It-with-Cron" class="headerlink" title="3. Schedule It with Cron"></a>3. Schedule It with Cron</h3><p>Create <code>/etc/cron.d/sync-time-http</code> to run once an hour at minute 5 (slightly off the top of the hour):</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">SHELL&#x3D;&#x2F;bin&#x2F;bash</span><br><span class="line">PATH&#x3D;&#x2F;usr&#x2F;local&#x2F;sbin:&#x2F;usr&#x2F;local&#x2F;bin:&#x2F;sbin:&#x2F;bin:&#x2F;usr&#x2F;sbin:&#x2F;usr&#x2F;bin</span><br><span class="line">5 * * * * root &#x2F;usr&#x2F;local&#x2F;bin&#x2F;sync-time-http.sh &gt;&gt; &#x2F;var&#x2F;log&#x2F;sync-time-http.log 2&gt;&amp;1</span><br></pre></td></tr></table></figure>
+
+<h2 id="Pitfalls-We-Ran-Into"><a href="#Pitfalls-We-Ran-Into" class="headerlink" title="Pitfalls We Ran Into"></a>Pitfalls We Ran Into</h2><p>The approach is straightforward, but a few real-world details stood out during rollout:</p>
+<h3 id="1-Don’t-Trust-a-Single-Source—Some-CDN-Date-Headers-Lag"><a href="#1-Don’t-Trust-a-Single-Source—Some-CDN-Date-Headers-Lag" class="headerlink" title="1. Don’t Trust a Single Source—Some CDN Date Headers Lag"></a>1. Don’t Trust a Single Source—Some CDN <code>Date</code> Headers Lag</h3><p>Initially, we also included <code>https://www.taobao.com</code> in the source list. During testing, its <code>Date</code> header lagged behind the other three sources by 4 seconds, and at one point by <strong>39 seconds</strong> (likely due to CDN edge clock skew or caching). Fortunately, the multi-source consensus check caught it and refused to apply a bad offset. We removed it and kept only the three sources that consistently agreed.</p>
+<h3 id="2-Don’t-Pass-f-to-curl"><a href="#2-Don’t-Pass-f-to-curl" class="headerlink" title="2. Don’t Pass -f to curl"></a>2. Don’t Pass <code>-f</code> to <code>curl</code></h3><p>The script uses <code>curl -sI</code> (<code>HEAD</code> requests). Some sites aren’t fond of <code>HEAD</code> and return HTTP <code>403</code> or <code>501</code>—even though the <code>Date</code> header in the response is completely accurate. Adding <code>-f</code> (<code>--fail</code>) would make <code>curl</code> exit with an error and discard a valid timestamp.</p>
+<h3 id="3-Downstream-chrony-Nodes-Won’t-Immediately-Jump-After-the-First-Large-Fix"><a href="#3-Downstream-chrony-Nodes-Won’t-Immediately-Jump-After-the-First-Large-Fix" class="headerlink" title="3. Downstream chrony Nodes Won’t Immediately Jump After the First Large Fix"></a>3. Downstream <code>chrony</code> Nodes Won’t Immediately Jump After the First Large Fix</h3><p>Once the primary node jumps forward by several minutes, downstream nodes won’t immediately follow. The common <code>chrony.conf</code> directive:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">makestep 1.0 3</span><br></pre></td></tr></table></figure>
+
+<p>only allows stepping the clock during the <strong>first 3 updates after <code>chronyd</code> starts</strong>. On a long-running cluster, a sudden multi-minute offset is corrected by slowly slewing instead, which can take a very long time to catch up.</p>
+<p>Once you’ve confirmed your workloads can tolerate a one-time clock step, you can trigger it on the remaining nodes with:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">chronyc makestep</span><br></pre></td></tr></table></figure>
+
+<p>If a node has <code>bindcmdaddress 0.0.0.0</code> in <code>chrony.conf</code>, <code>chronyc makestep</code> may fail with <code>501 Not authorised</code>. In that case, simply restart the service so <code>makestep 1.0 3</code> kicks in again:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl restart chrony</span><br></pre></td></tr></table></figure>
+
+<p>Wait 10–30 seconds and check <code>chronyc tracking</code>—the <code>System time</code> offset should be back down to microseconds or nanoseconds.</p>
+<h3 id="4-timedatectl-Showing-synchronized-no-on-the-Primary-Node-Is-Expected"><a href="#4-timedatectl-Showing-synchronized-no-on-the-Primary-Node-Is-Expected" class="headerlink" title="4. timedatectl Showing synchronized: no on the Primary Node Is Expected"></a>4. <code>timedatectl</code> Showing <code>synchronized: no</code> on the Primary Node Is Expected</h3><p>Even after calibration, running <code>timedatectl status</code> on the primary node will still report:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">System clock synchronized: no</span><br></pre></td></tr></table></figure>
+
+<p>That’s normal. <code>chronyd</code> on the primary node still can’t reach any upstream NTP server, so it remains on <code>local stratum 10</code>. As long as <code>/var/log/sync-time-http.log</code> keeps updating cleanly and the other nodes stay synced to the primary node, everything is working as intended.</p>
+<h2 id="Operations-amp-Long-Term-Notes"><a href="#Operations-amp-Long-Term-Notes" class="headerlink" title="Operations &amp; Long-Term Notes"></a>Operations &amp; Long-Term Notes</h2><ul>
+<li>To verify ongoing sync status, check <code>/var/log/sync-time-http.log</code> on the primary node.</li>
+<li>To change the proxy address later, just update the <code>PROXY</code> variable in <code>/usr/local/bin/sync-time-http.sh</code>—no service restarts needed.</li>
+<li>This setup is a pragmatic workaround for environments without outbound UDP 123. If an internal NTP server ever becomes reachable, switching the primary node’s <code>chrony.conf</code> back to standard NTP and removing the cron job will give you better accuracy and lower maintenance overhead.</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+        <div class="reward-container">
+  <div>如果我的文字帮到了您，那么可不可以请我喝罐可乐？</div>
+  <button onclick="var qr = document.getElementById('qr'); qr.style.display = (qr.style.display === 'none') ? 'block' : 'none';">
+    Donate
+  </button>
+  <div id="qr" style="display: none;">
+      
+      <div style="display: inline-block;">
+        <img src="/en/images/wechat.png" alt="knktc WeChat Pay">
+        <p>WeChat Pay</p>
+      </div>
+      
+      <div style="display: inline-block;">
+        <img src="/en/images/alipay.jpg" alt="knktc Alipay">
+        <p>Alipay</p>
+      </div>
+
+  </div>
+</div>
+
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6959365962327411"
+     data-ad-slot="4588493450"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>Post author:  </strong>knktc
+  </li>
+  <li class="post-copyright-link">
+    <strong>Post link: </strong>
+    <a href="https://knktc.com/2026/12/30/sync-cluster-time-via-http-proxy/" title="How to Sync Cluster Time via an HTTP Proxy Without Public Internet Access">https://knktc.com/2026/12/30/sync-cluster-time-via-http-proxy/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+        
+
+  <div class="followme">
+    <p>Welcome to my other publishing channels</p>
+
+    <div class="social-list">
+
+        <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+        </div>
+    </div>
+  </div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/en/tags/linux/" rel="tag"># linux</a>
+              <a href="/en/tags/proxy/" rel="tag"># proxy</a>
+              <a href="/en/tags/ntp/" rel="tag"># ntp</a>
+              <a href="/en/tags/chrony/" rel="tag"># chrony</a>
+              <a href="/en/tags/ops/" rel="tag"># ops</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/en/2026/12/21/switch-eshop-sub-account-gmail-plus/" rel="prev" title="Creating Multiple Switch Nintendo eShop Sub-Accounts with Gmail Plus Aliases">
+      <i class="fa fa-chevron-left"></i> Creating Multiple Switch Nintendo eShop Sub-Accounts with Gmail Plus Aliases
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#The-Problem"><span class="nav-number">1.</span> <span class="nav-text">The Problem</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#The-Solution-Single-Node-HTTP-Calibration-Internal-chrony-Distribution"><span class="nav-number">2.</span> <span class="nav-text">The Solution: Single-Node HTTP Calibration + Internal chrony Distribution</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Implementation"><span class="nav-number">3.</span> <span class="nav-text">Implementation</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Confirm-the-Primary-Node-Timezone"><span class="nav-number">3.1.</span> <span class="nav-text">1. Confirm the Primary Node Timezone</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Create-the-Sync-Script-usr-local-bin-sync-time-http-sh"><span class="nav-number">3.2.</span> <span class="nav-text">2. Create the Sync Script &#x2F;usr&#x2F;local&#x2F;bin&#x2F;sync-time-http.sh</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-Schedule-It-with-Cron"><span class="nav-number">3.3.</span> <span class="nav-text">3. Schedule It with Cron</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Pitfalls-We-Ran-Into"><span class="nav-number">4.</span> <span class="nav-text">Pitfalls We Ran Into</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Don%E2%80%99t-Trust-a-Single-Source%E2%80%94Some-CDN-Date-Headers-Lag"><span class="nav-number">4.1.</span> <span class="nav-text">1. Don’t Trust a Single Source—Some CDN Date Headers Lag</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Don%E2%80%99t-Pass-f-to-curl"><span class="nav-number">4.2.</span> <span class="nav-text">2. Don’t Pass -f to curl</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-Downstream-chrony-Nodes-Won%E2%80%99t-Immediately-Jump-After-the-First-Large-Fix"><span class="nav-number">4.3.</span> <span class="nav-text">3. Downstream chrony Nodes Won’t Immediately Jump After the First Large Fix</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-timedatectl-Showing-synchronized-no-on-the-Primary-Node-Is-Expected"><span class="nav-number">4.4.</span> <span class="nav-text">4. timedatectl Showing synchronized: no on the Primary Node Is Expected</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Operations-amp-Long-Term-Notes"><span class="nav-number">5.</span> <span class="nav-text">Operations &amp; Long-Term Notes</span></a></li></ol></div>
+          <div class="post-sidebar-wechat motion-element">
+            <img
+              class="post-sidebar-wechat-image"
+              src="/images/wechat-mp-qrcode.png"
+              alt="微信扫码关注我的公众号"
+              loading="lazy"
+            >
+            <p class="post-sidebar-wechat-name">中年工程师苟活指南</p>
+            <p class="post-sidebar-wechat-desc">微信扫码关注，获取更多新文章和实战折腾记录。</p>
+          </div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="knktc"
+      src="/en/images/sonic_avatar.png">
+  <p class="site-author-name" itemprop="name">knktc</p>
+  <div class="site-description" itemprop="description">Notes on Python, Linux, and cloud infrastructure.</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/en/archives/">
+        
+          <span class="site-state-item-count">89</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">252</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/knktc" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/knktc" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;knktc" rel="noopener" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+  </div>
+
+<div class="wechat-mp-widget motion-element">
+  <img
+    class="wechat-mp-widget-image"
+    src="/images/wechat-mp-qrcode.png"
+    alt="微信扫码关注我的公众号"
+    loading="lazy"
+  >
+  <p class="wechat-mp-widget-name">中年工程师苟活指南</p>
+  <p class="wechat-mp-widget-desc">微信扫码关注，第一时间看到新文章和折腾记录。</p>
+</div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/en/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+  <div class="beian"><a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">鄂ICP备2021019593号-1 </a>
+      <img src="/en/images/beian.png" style="display: inline-block;"><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=42018502005554" rel="noopener" target="_blank">鄂公网安备 42018502005554号 </a>
+  </div>
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">knktc</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a>
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/en/lib/anime.min.js"></script>
+
+<script src="/en/js/utils.js"></script>
+
+
+<script src="/en/js/schemes/pisces.js"></script>
+
+
+<script src="/en/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
